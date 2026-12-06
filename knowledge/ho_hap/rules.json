@@ -3,74 +3,83 @@
   "group": "ho_hap",
   "rules": [
     {
-      "id": "R_HH_INT_01",
-      "name": "Nghi ngờ nhiễm trùng đường hô hấp dưới qua ho kèm đau ngực hoặc khó thở",
+      "id": "R_HH_INT_00",
+      "name": "Ghi nhận biểu hiện ho hoặc khạc đờm (tầng trung gian 1)",
       "if": {
-        "all": ["dau_nguc"],
+        "all": [],
         "any": ["ho", "co_dom"],
         "not": []
       },
       "then": {
         "type": "intermediate",
-        "fact_id": "nghi_nhiem_trung_ho_hap_duoi"
+        "fact_id": "trieu_chung_ho"
       },
-      "cf": 0.7,
-      "priority": 6,
+      "cf": 0.85,
+      "priority": 7,
       "source": {
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
-      "evidence": "Symptoms include: a cough – you may cough up mucus; chest pain when coughing; shortness of breath; a sore throat; a runny nose; a high temperature",
+      "evidence": "Symptoms include: a cough – you may cough up mucus",
       "status": "draft"
     },
     {
-      "id": "R_HH_INT_02",
-      "name": "Nghi ngờ nhiễm trùng đường hô hấp dưới qua khạc đờm kèm sốt hoặc khó thở",
+      "id": "R_HH_INT_01",
+      "name": "Nghi ngờ nhiễm trùng đường hô hấp dưới qua ho/đờm kèm đau ngực, khó thở hoặc sốt",
       "if": {
-        "all": ["co_dom"],
-        "any": ["sot", "kho_tho"],
+        "all": ["trieu_chung_ho"],
+        "any": ["dau_nguc", "kho_tho", "sot"],
         "not": []
       },
       "then": {
         "type": "intermediate",
         "fact_id": "nghi_nhiem_trung_ho_hap_duoi"
       },
-      "cf": 0.65,
-      "priority": 5,
+      "cf": 0.75,
+      "priority": 6,
       "source": {
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
-      "evidence": "Symptoms include: a cough – you may cough up mucus; chest pain when coughing; shortness of breath; a high temperature",
+      "evidence": [
+        "Symptoms include: a cough – you may cough up mucus",
+        "chest pain when coughing",
+        "shortness of breath",
+        "a high temperature"
+      ],
       "status": "draft"
     },
     {
       "id": "R_HH_CL_01",
-      "name": "Luật lõi Cảm lạnh thông thường (nghẹt/chảy mũi kèm hắt hơi, đau họng hoặc khàn tiếng)",
+      "name": "Luật lõi Cảm lạnh thông thường (nghẹt/chảy mũi kèm hắt hơi hoặc đau họng)",
       "if": {
         "all": ["nghet_chay_mui"],
-        "any": ["hat_hoi", "dau_hong", "khan_tieng"],
+        "any": ["hat_hoi", "dau_hong"],
         "not": []
       },
       "then": {
         "type": "disease",
         "fact_id": "cam_lanh"
       },
-      "cf": 0.75,
+      "cf": 0.7,
       "priority": 6,
       "source": {
         "title": "Common cold - NHS",
         "url": "https://www.nhs.uk/conditions/common-cold/"
       },
-      "evidence": "The main symptoms include: a blocked or runny nose; sneezing; a sore throat; a hoarse voice; a cough; feeling tired and unwell",
+      "evidence": [
+        "The main symptoms include: a blocked or runny nose",
+        "sneezing",
+        "a sore throat"
+      ],
       "status": "draft"
     },
     {
       "id": "R_HH_CL_02",
-      "name": "Luật phụ Cảm lạnh thông thường (khởi phát từ từ, hắt hơi, khàn tiếng hoặc triệu chứng kèm)",
+      "name": "Luật phụ Cảm lạnh thông thường (khởi phát từ từ, khàn tiếng, mất vị/khứu giác hoặc tức tai mặt)",
       "if": {
         "all": [],
-        "any": ["khoi_phat_tu_tu", "hat_hoi", "khan_tieng", "mat_vi_khuu_giac", "tuc_tai_mat"],
+        "any": ["khoi_phat_tu_tu", "khan_tieng", "mat_vi_khuu_giac", "tuc_tai_mat"],
         "not": []
       },
       "then": {
@@ -83,7 +92,12 @@
         "title": "Common cold - NHS",
         "url": "https://www.nhs.uk/conditions/common-cold/"
       },
-      "evidence": "Cold symptoms come on gradually over 2 to 3 days. ... You may also have: a high temperature; aching muscles; a loss of taste and smell; a feeling of pressure in your ears and face",
+      "evidence": [
+        "Cold symptoms come on gradually over 2 to 3 days.",
+        "a hoarse voice",
+        "a loss of taste and smell",
+        "a feeling of pressure in your ears and face"
+      ],
       "status": "draft"
     },
     {
@@ -104,7 +118,10 @@
         "title": "Common cold - NHS",
         "url": "https://www.nhs.uk/conditions/common-cold/"
       },
-      "evidence": "Cold and flu symptoms are similar, but flu tends to be more severe. Appears gradually / Appears quickly within a few hours ... Makes you feel exhausted and too unwell to carry on as normal",
+      "evidence": [
+        "Appears quickly within a few hours",
+        "Makes you feel exhausted and too unwell to carry on as normal"
+      ],
       "status": "draft"
     },
     {
@@ -125,15 +142,19 @@
         "title": "Flu - NHS",
         "url": "https://www.nhs.uk/conditions/flu/"
       },
-      "evidence": "Flu symptoms come on very quickly and can include: a sudden high temperature; an aching body; feeling tired or exhausted; a dry cough; a sore throat; a headache; difficulty sleeping; loss of appetite",
+      "evidence": [
+        "Flu symptoms come on very quickly and can include:",
+        "a sudden high temperature",
+        "an aching body"
+      ],
       "status": "draft"
     },
     {
       "id": "R_HH_CM_02",
-      "name": "Luật phụ Cúm mùa (mệt kiệt sức kèm ho khan, đau đầu, khó ngủ hoặc chán ăn)",
+      "name": "Luật phụ Cúm mùa (mệt kiệt sức kèm ho khan, đau họng, đau đầu, khó ngủ hoặc chán ăn)",
       "if": {
         "all": ["met_kiet_suc"],
-        "any": ["ho_khan", "dau_dau", "mat_ngu", "chan_an"],
+        "any": ["ho_khan", "dau_hong", "dau_dau", "mat_ngu", "chan_an"],
         "not": []
       },
       "then": {
@@ -146,28 +167,14 @@
         "title": "Flu - NHS",
         "url": "https://www.nhs.uk/conditions/flu/"
       },
-      "evidence": "Flu symptoms come on very quickly and can include: feeling tired or exhausted; a dry cough; a headache; difficulty sleeping; loss of appetite",
-      "status": "draft"
-    },
-    {
-      "id": "R_HH_CM_03",
-      "name": "Luật phụ Cúm mùa (ho khan kèm đau họng hoặc sốt cao đột ngột)",
-      "if": {
-        "all": ["ho_khan"],
-        "any": ["sot_cao_dot_ngot", "dau_hong"],
-        "not": []
-      },
-      "then": {
-        "type": "disease",
-        "fact_id": "cum_mua"
-      },
-      "cf": 0.4,
-      "priority": 4,
-      "source": {
-        "title": "Flu - NHS",
-        "url": "https://www.nhs.uk/conditions/flu/"
-      },
-      "evidence": "Flu symptoms come on very quickly and can include: a sudden high temperature; a dry cough; a sore throat",
+      "evidence": [
+        "feeling tired or exhausted",
+        "a dry cough",
+        "a sore throat",
+        "a headache",
+        "difficulty sleeping",
+        "loss of appetite"
+      ],
       "status": "draft"
     },
     {
@@ -188,7 +195,10 @@
         "title": "Flu - NHS",
         "url": "https://www.nhs.uk/conditions/flu/"
       },
-      "evidence": "Appears gradually over 1 to 2 days. Affects mainly your nose and throat. Makes you feel unwell, but you still feel well enough to do your normal activities.",
+      "evidence": [
+        "Appears gradually over 1 to 2 days.",
+        "Makes you feel unwell, but you still feel well enough to do your normal activities."
+      ],
       "status": "draft"
     },
     {
@@ -196,7 +206,7 @@
       "name": "Luật lõi Viêm phế quản cấp từ hội chứng nhiễm trùng hô hấp dưới",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
-        "any": ["co_dom", "dau_nguc", "sot"],
+        "any": [],
         "not": []
       },
       "then": {
@@ -209,15 +219,15 @@
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
-      "evidence": "Symptoms include: a cough – you may cough up mucus; chest pain when coughing; shortness of breath; a high temperature",
+      "evidence": "The symptoms of bronchitis can be similar to a cold or flu.",
       "status": "draft"
     },
     {
       "id": "R_HH_VPQ_02",
-      "name": "Luật phụ Viêm phế quản cấp (khạc đờm kèm sốt, đau họng hoặc chảy mũi)",
+      "name": "Luật phụ Viêm phế quản cấp (triệu chứng hô hấp trên kèm theo: đau họng hoặc chảy nước mũi)",
       "if": {
-        "all": ["co_dom"],
-        "any": ["sot", "dau_hong", "nghet_chay_mui"],
+        "all": ["nghi_nhiem_trung_ho_hap_duoi"],
+        "any": ["dau_hong", "nghet_chay_mui"],
         "not": []
       },
       "then": {
@@ -230,7 +240,11 @@
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
-      "evidence": "Symptoms include: a cough – you may cough up mucus; a sore throat; a runny nose; a high temperature",
+      "evidence": [
+        "Symptoms include:",
+        "a sore throat",
+        "a runny nose"
+      ],
       "status": "draft"
     },
     {
@@ -238,7 +252,7 @@
       "name": "Luật lõi Viêm phổi từ hội chứng nhiễm trùng hô hấp dưới",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
-        "any": ["sot", "dau_nguc", "kho_tho"],
+        "any": [],
         "not": []
       },
       "then": {
@@ -251,15 +265,15 @@
         "title": "Pneumonia - NHS",
         "url": "https://www.nhs.uk/conditions/pneumonia/"
       },
-      "evidence": "They can include: a cough; shortness of breath; a high temperature; chest pain",
+      "evidence": "Pneumonia is inflammation of the lungs, usually caused by an infection.",
       "status": "draft"
     },
     {
       "id": "R_HH_VP_02",
-      "name": "Luật phụ Viêm phổi (biểu hiện toàn thân nặng hoặc khò khè, chán ăn, lú lẫn)",
+      "name": "Luật phụ Viêm phổi (biểu hiện riêng: thở khò khè, lú lẫn, đau nhức cơ thể, chán ăn hoặc rất mệt)",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
-        "any": ["tho_kho_khe", "lu_lan", "chan_an", "met_kiet_suc", "dau_nhuc_co_the"],
+        "any": ["tho_kho_khe", "lu_lan", "dau_nhuc_co_the", "chan_an", "met_kiet_suc"],
         "not": []
       },
       "then": {
@@ -272,28 +286,13 @@
         "title": "Pneumonia - NHS",
         "url": "https://www.nhs.uk/conditions/pneumonia/"
       },
-      "evidence": "They can include: an aching body; feeling very tired; loss of appetite; making wheezing noises when you breathe – babies may also make grunting noises; feeling confused – this is common in older people",
-      "status": "draft"
-    },
-    {
-      "id": "R_HH_VP_03",
-      "name": "Luật phụ Viêm phổi (ho hoặc khạc đờm kèm sốt và đau ngực)",
-      "if": {
-        "all": ["sot", "dau_nguc"],
-        "any": ["ho", "co_dom"],
-        "not": []
-      },
-      "then": {
-        "type": "disease",
-        "fact_id": "viem_phoi"
-      },
-      "cf": 0.45,
-      "priority": 4,
-      "source": {
-        "title": "Pneumonia - NHS",
-        "url": "https://www.nhs.uk/conditions/pneumonia/"
-      },
-      "evidence": "They can include: a cough; shortness of breath; a high temperature; chest pain",
+      "evidence": [
+        "an aching body",
+        "feeling very tired",
+        "loss of appetite",
+        "making wheezing noises when you breathe – babies may also make grunting noises",
+        "feeling confused – this is common in older people"
+      ],
       "status": "draft"
     }
   ]

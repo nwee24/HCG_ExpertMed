@@ -1,6 +1,6 @@
 """Định nghĩa schema dữ liệu cho cơ sở tri thức và kết quả kiểm tra."""
 
-from typing import Literal, Optional
+from typing import Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -132,7 +132,7 @@ class ProductionRule(BaseModel):
     cf: float
     priority: int = 5
     source: Optional[SourceRef] = None
-    evidence: str = ""
+    evidence: Union[str, list[str]] = ""
     status: Literal["draft", "verified"] = "draft"
     group: Optional[str] = None
 
@@ -156,7 +156,7 @@ class RedFlagRule(BaseModel):
     message: str
     department: str = "Khoa Cấp cứu"
     source: Optional[SourceRef] = None
-    evidence: str = ""
+    evidence: Union[str, list[str]] = ""
     status: Literal["draft", "verified"] = "draft"
 
 

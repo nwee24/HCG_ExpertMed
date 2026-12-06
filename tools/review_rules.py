@@ -56,6 +56,11 @@ def format_group_rules(kb: KnowledgeBase, group: Optional[str] = None) -> str:
             cond_parts.append(f"ANY={rule.if_.any}")
         if rule.if_.not_:
             cond_parts.append(f"NOT={rule.if_.not_}")
+        if isinstance(rule.evidence, list):
+            ev_lines = "\n    - ".join(rule.evidence)
+            ev_str = f"\n    - {ev_lines}"
+        else:
+            ev_str = rule.evidence
         lines.append(
             "\n".join(
                 [
@@ -63,7 +68,7 @@ def format_group_rules(kb: KnowledgeBase, group: Optional[str] = None) -> str:
                     f"  Tên     : {rule.name}",
                     f"  Điều kiện: {' ; '.join(cond_parts)} -> {rule.then.type}:{rule.then.fact_id}",
                     f"  Nguồn   : {src_str}",
-                    f"  Evidence: {rule.evidence}",
+                    f"  Evidence: {ev_str}",
                 ]
             )
         )

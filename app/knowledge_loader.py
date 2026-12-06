@@ -3,7 +3,7 @@
 import json
 import re
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 from pydantic import ValidationError
 
@@ -167,13 +167,24 @@ def _detect_rule_cycles(rules: list[ProductionRule], errors: list[str]) -> None:
                 break
 
 
+def _is_valid_evidence(evidence: Union[str, list[str]]) -> bool:
+    """Kiểm tra evidence là một câu liền mạch hoặc danh sách các câu nguyên văn không rỗng."""
+    if isinstance(evidence, str):
+        return bool(evidence.strip())
+    if isinstance(evidence, list):
+        return len(evidence) > 0 and all(
+            isinstance(item, str) and bool(item.strip()) for item in evidence
+        )
+    return False
+
+
 def _validate_rule_common(
     rule_id: str,
     condition_all: list[str],
     condition_any: list[str],
     condition_not: list[str],
     source: Optional[SourceRef],
-    evidence: str,
+    evidence: Union[str, list[str]],
     known_premises: set[str],
     errors: list[str],
     label: str,
@@ -182,7 +193,7 @@ def _validate_rule_common(
     if not _is_valid_source(source):
         errors.append(f"{label} '{rule_id}' thiếu source hợp lệ (title và url http/https)")
 
-    if not evidence or not evidence.strip():
+    if not _is_valid_evidence(evidence):
         errors.append(
             f"{label} '{rule_id}' thiếu evidence (câu trích nguyên văn từ trang nguồn)"
         )
@@ -293,7 +304,33 @@ def _validate_loaded_kb(
             "RedFlag",
         )
 
+    _warn_shared_symptoms_same_target(rules, symptom_ids, warnings)
     _detect_rule_cycles(rules, errors)
+
+
+def _warn_shared_symptoms_same_target(
+    rules: list[ProductionRule],
+    symptom_ids: set[str],
+    warnings: list[str],
+) -> None:
+    """Cảnh báo nếu hai luật trở lên cùng sinh ra 1 bệnh/fact mà dùng chung symptom_id."""
+    usage: dict[tuple[str, str], list[str]] = {}
+    for rule in rules:
+        target_id = rule.then.fact_id
+        rule_symptoms = {
+            f
+            for f in (rule.if_.all + rule.if_.any + rule.if_.not_)
+            if f in symptom_ids
+        }
+        for sym_id in sorted(rule_symptoms):
+            usage.setdefault((target_id, sym_id), []).append(rule.id)
+
+    for (target_id, sym_id), rule_ids in sorted(usage.items()):
+        if len(rule_ids) >= 2:
+            warnings.append(
+                f"Trùng bằng chứng: các luật {rule_ids} cùng sinh ra '{target_id}' "
+                f"nhưng dùng chung symptom_id '{sym_id}'."
+            )
 
 
 def load_and_validate(

@@ -15,7 +15,10 @@
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
-      "evidence": "Immediate action required: Call 999 if: you are struggling to breathe – you are choking, gasping and unable to speak; your lips or skin are turning very pale, blue or grey",
+      "evidence": [
+        "Immediate action required: Call 999 if: you are struggling to breathe – you are choking, gasping and unable to speak",
+        "your lips or skin are turning very pale, blue or grey"
+      ],
       "status": "draft"
     },
     {
@@ -43,13 +46,16 @@
         "any": ["non_ra_mau", "phan_den"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Nôn ra máu/chất nôn như bã cà phê hoặc đi ngoài phân đen dính sệt là dấu hiệu nghi xuất huyết tiêu hóa. Hãy gọi cấp cứu 115 hoặc đến A&E/Cấp cứu ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Nôn ra máu/chất nôn như bã cà phê hoặc đi ngoài phân đen dính sệt là dấu hiệu nghi xuất huyết tiêu hóa. Hãy gọi cấp cứu 115 hoặc đến ngay khoa Cấp cứu.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Gastritis - NHS",
         "url": "https://www.nhs.uk/conditions/gastritis/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if: you're vomiting bright red blood or your vomit looks like ground coffee; your poo is black, sticky and extremely smelly",
+      "evidence": [
+        "Immediate action required: Call 999 or go to A&E if: you're vomiting bright red blood or your vomit looks like ground coffee",
+        "your poo is black, sticky and extremely smelly"
+      ],
       "status": "draft"
     },
     {
@@ -66,41 +72,47 @@
         "title": "Hives - NHS",
         "url": "https://www.nhs.uk/conditions/hives/"
       },
-      "evidence": "Immediate action required: Call 999 if: your lips, mouth, throat or tongue suddenly become swollen; your throat feels tight or you're struggling to swallow",
+      "evidence": [
+        "Immediate action required: Call 999 if: your lips, mouth, throat or tongue suddenly become swollen",
+        "your throat feels tight or you're struggling to swallow"
+      ],
       "status": "draft"
     },
     {
       "id": "RF_05",
-      "name": "Cảnh báo co giật, yếu liệt chi hoặc ngất xỉu",
+      "name": "Cảnh báo co giật hoặc yếu liệt thần kinh khu trú",
       "if": {
         "all": [],
-        "any": ["co_giat", "yeu_liet_chi", "ngat"],
+        "any": ["co_giat", "yeu_liet_chi"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Co giật, yếu liệt một bên cơ thể/mặt hoặc ngất không đánh thức được là dấu hiệu cấp cứu thần kinh/tuần hoàn. Hãy gọi cấp cứu 115 ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Co giật hoặc yếu liệt một bên cơ thể hay một bên mặt là dấu hiệu cấp cứu thần kinh. Hãy gọi cấp cứu 115 ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Migraine - NHS",
         "url": "https://www.nhs.uk/conditions/migraine/"
       },
-      "evidence": "Immediate action required: Call 999 if you or your child: have a seizure or fit; cannot move or have weakness in the arms or legs on 1 side of your body, or 1 side of your face",
+      "evidence": [
+        "Immediate action required: Call 999 if you or your child: have a seizure or fit",
+        "cannot move or have weakness in the arms or legs on 1 side of your body, or 1 side of your face"
+      ],
       "status": "draft"
     },
     {
       "id": "RF_06",
-      "name": "Cảnh báo lú lẫn đột ngột kèm triệu chứng cấp",
+      "name": "Cảnh báo ngất không đánh thức được",
       "if": {
-        "all": ["lu_lan"],
-        "any": ["kho_tho", "dau_dau", "tieu_chay", "non_mua", "ngua_da"],
+        "all": [],
+        "any": ["ngat"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột kèm triệu chứng hô hấp, tiêu hóa hoặc dị ứng là dấu hiệu nặng cần cấp cứu ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Ngất xỉu không đánh thức được là dấu hiệu đe dọa tính mạng. Hãy gọi cấp cứu 115 ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Pneumonia - NHS",
         "url": "https://www.nhs.uk/conditions/pneumonia/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if: you suddenly feel confused – for example, you do not know where you are",
+      "evidence": "Immediate action required: Call 999 or go to A&E if: you cannot wake your baby or they feel floppy",
       "status": "draft"
     },
     {
@@ -117,24 +129,30 @@
         "title": "Tension headaches - NHS",
         "url": "https://www.nhs.uk/conditions/tension-headaches/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if you or your child: have a head injury – for example, from a fall or accident; have a very high temperature and symptoms of meningitis",
+      "evidence": [
+        "Immediate action required: Call 999 or go to A&E if you or your child: have a head injury – for example, from a fall or accident",
+        "You or your child have an extremely painful headache and: a very high temperature and symptoms of meningitis"
+      ],
       "status": "draft"
     },
     {
       "id": "RF_08",
-      "name": "Cảnh báo chóng mặt quay cuồng kèm dấu hiệu thần kinh cấp",
+      "name": "Cảnh báo lú lẫn đột ngột, nói khó hoặc rối loạn thị lực cấp",
       "if": {
-        "all": ["chong_mat_quay_cuong"],
-        "any": ["roi_loan_thi_giac", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
+        "all": [],
+        "any": ["roi_loan_thi_giac", "noi_kho", "lu_lan"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Chóng mặt kèm nhìn đôi/mất thị lực, mất thính lực, nói khó hoặc yếu tê chi cần đến cấp cứu ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột, nói khó hoặc mất thị lực/nhìn đôi là dấu hiệu cảnh báo thần kinh hoặc nhiễm trùng nặng cần cấp cứu ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Vertigo - NHS",
         "url": "https://www.nhs.uk/conditions/vertigo/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if: You have vertigo and: double vision or loss of vision; hearing loss; trouble speaking; leg or arm weakness, numbness or tingling",
+      "evidence": [
+        "Immediate action required: Call 999 or go to A&E if: You have vertigo and: double vision or loss of vision",
+        "trouble speaking"
+      ],
       "status": "draft"
     }
   ]

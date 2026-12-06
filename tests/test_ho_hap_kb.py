@@ -36,7 +36,7 @@ def test_real_kb_shared_and_ho_hap_valid_without_warnings():
     kb, result = load_and_validate(KNOWLEDGE_DIR, strict=True)
     assert result.is_valid is True
     assert result.errors == []
-    assert result.warnings == []  # không luật nào dùng "not"
+    assert result.warnings == []  # không dùng "not", không trùng symptom_id giữa các luật cùng đích
     assert "ho_hap" in kb.groups
     assert all(rule.status == "draft" for rule in kb.rules)
     assert all(rf.status == "draft" for rf in kb.red_flags)
@@ -48,6 +48,13 @@ def test_ho_hap_common_cold_scenario():
     assert conc.insufficient_evidence is False
     assert fc.used_draft is True
     assert conc.diseases[0].fact_id == "cam_lanh"
+
+
+def test_ho_hap_two_cold_symptoms_must_not_reach_stop_threshold():
+    _, _, extracted, fc, _ = _run_text_query("nghẹt mũi, hắt hơi")
+    assert extracted == {"nghet_chay_mui": 1.0, "hat_hoi": 1.0}
+    cam_lanh = next(d for d in fc.diseases if d.fact_id == "cam_lanh")
+    assert cam_lanh.cf < 0.8
 
 
 def test_ho_hap_flu_scenario():
@@ -69,7 +76,6 @@ def test_ho_hap_bronchitis_vs_pneumonia_ambiguous_needs_xray():
     top_two_ids = {conc.diseases[0].fact_id, conc.diseases[1].fact_id}
     assert top_two_ids == {"viem_phe_quan_cap", "viem_phoi"}
 
-    # Chênh lệch CF nhỏ (< stop_margin_threshold) nên KHÔNG dừng để chốt chắc chắn
     cf1 = conc.diseases[0].cf
     cf2 = conc.diseases[1].cf
     assert (cf1 - cf2) < kb.config.stop_margin_threshold
@@ -97,7 +103,7 @@ def test_review_rules_tool_prints_stats_and_ho_hap_rules():
     assert result.is_valid is True
     stats_out = format_stats(kb)
     rules_out = format_group_rules(kb, group="ho_hap")
-    assert "ho_hap: tổng 14 luật (draft: 14, verified: 0)" in stats_out
+    assert "ho_hap: tổng 12 luật (draft: 12, verified: 0)" in stats_out
     assert "red_flags: tổng 8 cảnh báo (draft: 8, verified: 0)" in stats_out
     assert "[R_HH_CL_01]" in rules_out
     assert "Evidence:" in rules_out

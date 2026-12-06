@@ -371,3 +371,49 @@ def test_validate_detects_missing_evidence(tmp_path: Path):
     _, result_rf = load_and_validate(kb_dir_rf)
     assert result_rf.is_valid is False
     assert any("thiếu evidence" in err.lower() for err in result_rf.errors)
+
+    # Danh sách rỗng hoặc chứa phần tử rỗng cũng báo lỗi; danh sách câu hợp lệ được chấp nhận
+    kb_dir_list = _copy_fixture_kb(tmp_path / "ev_list")
+    _mutate_json(
+        kb_dir_list / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("evidence", ["Cau 1.", "Cau 2."]),
+    )
+    _, result_ok_list = load_and_validate(kb_dir_list, strict=True)
+    assert result_ok_list.is_valid is True
+
+    _mutate_json(
+        kb_dir_list / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("evidence", []),
+    )
+    _, result_empty_list = load_and_validate(kb_dir_list)
+    assert result_empty_list.is_valid is False
+    assert any("thiếu evidence" in err.lower() for err in result_empty_list.errors)
+
+
+def test_validate_warns_when_same_target_rules_share_symptom(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"].append(
+            {
+                "id": "R_T1_SHARED",
+                "name": "Luật thêm trùng tc_a",
+                "if": {"all": ["tc_a"], "any": [], "not": []},
+                "then": {"type": "intermediate", "fact_id": "trung_gian_1"},
+                "cf": 0.4,
+                "priority": 4,
+                "source": {"title": "Src", "url": "https://example.org/shared"},
+                "evidence": "Sample shared symptom evidence.",
+                "status": "draft",
+            }
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir, strict=True)
+    assert result.is_valid is True
+    assert any(
+        "trùng bằng chứng" in w.lower()
+        and "trung_gian_1" in w
+        and "tc_a" in w
+        for w in result.warnings
+    )
