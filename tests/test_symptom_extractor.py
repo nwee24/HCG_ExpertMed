@@ -106,3 +106,41 @@ def test_later_clause_overrides_earlier_opposite_clause_for_same_symptom(
 def test_word_boundary_prevents_substring_false_positives(extractor: SymptomExtractor):
     assert extractor.extract("học bài") == {}
     assert extractor.extract("nhỏ bé") == {}
+
+
+def test_symptom_implies_propagates_positive_but_not_negative():
+    from app.schemas import Symptom
+
+    ext = SymptomExtractor(
+        [
+            Symptom(id="ho", name="Ho", synonyms=["ho"], question="Bạn có ho không?"),
+            Symptom(
+                id="ho_khan",
+                name="Ho khan",
+                synonyms=["ho khan"],
+                question="Bạn có ho khan không?",
+                implies=["ho"],
+            ),
+            Symptom(id="sot", name="Sốt", synonyms=["sốt"], question="Bạn có sốt không?"),
+            Symptom(
+                id="sot_cao_dot_ngot",
+                name="Sốt cao đột ngột",
+                synonyms=["sốt cao đột ngột"],
+                question="Bạn có sốt cao đột ngột không?",
+                implies=["sot"],
+            ),
+        ]
+    )
+
+    # Dương tính -> tự động kéo theo triệu chứng rộng hơn
+    assert ext.extract("ho khan và sốt cao đột ngột") == {
+        "ho_khan": 1.0,
+        "ho": 1.0,
+        "sot_cao_dot_ngot": 1.0,
+        "sot": 1.0,
+    }
+
+    # Phủ định -> KHÔNG suy ra phủ định cho triệu chứng rộng hơn
+    neg_res = ext.extract("không ho khan")
+    assert neg_res == {"ho_khan": -1.0}
+    assert "ho" not in neg_res

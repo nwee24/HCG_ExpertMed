@@ -1,0 +1,233 @@
+{
+  "version": "1.0",
+  "group": "tieu_hoa",
+  "rules": [
+    {
+      "id": "R_TH_GERD_01",
+      "name": "Luật lõi Trào ngược dạ dày thực quản (ợ nóng hoặc vị chua trong miệng)",
+      "if": {
+        "all": [],
+        "any": ["o_nong", "vi_chua_mieng"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "trao_nguoc_da_day"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Heartburn and acid reflux - NHS",
+        "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+      },
+      "evidence": [
+        "The main symptoms of acid reflux are:",
+        "heartburn – a burning sensation in the middle of your chest",
+        "an unpleasant sour taste in your mouth, caused by stomach acid"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_GERD_02",
+      "name": "Luật phụ Trào ngược dạ dày thực quản (nặng hơn khi nằm/sau ăn, nấc tái diễn, hôi miệng hoặc khàn tiếng)",
+      "if": {
+        "all": [],
+        "any": ["nang_hon_khi_nam", "nac_tai_dien", "hoi_mieng", "khan_tieng"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "trao_nguoc_da_day"
+      },
+      "cf": 0.45,
+      "priority": 5,
+      "source": {
+        "title": "Heartburn and acid reflux - NHS",
+        "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+      },
+      "evidence": [
+        "a cough or hiccups that keep coming back",
+        "a hoarse voice",
+        "bad breath",
+        "Symptoms are often worse after eating, when lying down and when bending over."
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_VDD_01",
+      "name": "Luật lõi Viêm dạ dày (đau bụng hoặc khó tiêu)",
+      "if": {
+        "all": [],
+        "any": ["dau_bung", "kho_tieu"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_da_day"
+      },
+      "cf": 0.65,
+      "priority": 6,
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      },
+      "evidence": [
+        "Symptoms of gastritis include:",
+        "tummy pain",
+        "indigestion"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_VDD_02",
+      "name": "Luật phụ Viêm dạ dày (đầy chướng bụng, nhanh no hoặc kém ăn)",
+      "if": {
+        "all": [],
+        "any": ["day_chuong_bung", "nhanh_no", "chan_an"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_da_day"
+      },
+      "cf": 0.4,
+      "priority": 5,
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      },
+      "evidence": [
+        "feeling full and bloated",
+        "not feeling as hungry as usual",
+        "you feel full after a very small meal"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_VDD_03",
+      "name": "Luật phụ Viêm dạ dày (buồn nôn hoặc nôn mửa)",
+      "if": {
+        "all": [],
+        "any": ["buon_non", "non_mua"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_da_day"
+      },
+      "cf": 0.35,
+      "priority": 4,
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      },
+      "evidence": [
+        "feeling sick (nausea)",
+        "being sick (vomiting)"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_VDDR_01",
+      "name": "Luật lõi Viêm dạ dày ruột cấp (tiêu chảy kèm nôn mửa hoặc buồn nôn)",
+      "if": {
+        "all": ["tieu_chay"],
+        "any": ["non_mua", "buon_non"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_da_day_ruot_cap"
+      },
+      "cf": 0.75,
+      "priority": 6,
+      "source": {
+        "title": "Norovirus (vomiting bug) - NHS",
+        "url": "https://www.nhs.uk/conditions/norovirus/"
+      },
+      "evidence": [
+        "The main symptoms of norovirus usually start suddenly and may include:",
+        "feeling sick",
+        "being sick (vomiting)",
+        "diarrhoea"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_VDDR_02",
+      "name": "Luật phụ Viêm dạ dày ruột cấp (khởi phát đột ngột kèm sốt, đau đầu hoặc đau nhức cơ thể)",
+      "if": {
+        "all": ["khoi_phat_dot_ngot"],
+        "any": ["sot", "dau_dau", "dau_nhuc_co_the"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_da_day_ruot_cap"
+      },
+      "cf": 0.45,
+      "priority": 5,
+      "source": {
+        "title": "Norovirus (vomiting bug) - NHS",
+        "url": "https://www.nhs.uk/conditions/norovirus/"
+      },
+      "evidence": [
+        "The main symptoms of norovirus usually start suddenly and may include:",
+        "a high temperature",
+        "a headache",
+        "body aches and pains"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_IBS_01",
+      "name": "Luật lõi Hội chứng ruột kích thích IBS (đau quặn bụng đỡ sau đi tiêu hoặc kèm táo bón)",
+      "if": {
+        "all": ["dau_bung"],
+        "any": ["dau_giam_sau_di_tieu", "tao_bon"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "hoi_chung_ruot_kich_thich"
+      },
+      "cf": 0.75,
+      "priority": 6,
+      "source": {
+        "title": "Symptoms of IBS - NHS",
+        "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/symptoms/"
+      },
+      "evidence": [
+        "The main symptoms of IBS (irritable bowel syndrome) are:",
+        "stomach pain or cramps – usually worse after eating and better after doing a poo",
+        "constipation – you may strain when pooing and feel like you cannot empty your bowels fully"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TH_IBS_02",
+      "name": "Luật phụ Hội chứng ruột kích thích IBS (triệu chứng trên 4 tuần, đầy bụng hoặc tiêu chảy)",
+      "if": {
+        "all": [],
+        "any": ["trieu_chung_tren_4_tuan", "day_chuong_bung", "tieu_chay"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "hoi_chung_ruot_kich_thich"
+      },
+      "cf": 0.45,
+      "priority": 5,
+      "source": {
+        "title": "Symptoms of IBS - NHS",
+        "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/symptoms/"
+      },
+      "evidence": [
+        "bloating – your tummy may feel uncomfortably full and swollen",
+        "diarrhoea – you may have watery poo and sometimes need to poo suddenly",
+        "you think you might have IBS (irritable bowel syndrome) and have had symptoms for over 4 weeks"
+      ],
+      "status": "draft"
+    }
+  ]
+}

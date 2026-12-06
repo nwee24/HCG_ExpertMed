@@ -1,0 +1,172 @@
+{
+  "version": "1.0",
+  "group_id": "tieu_hoa",
+  "group_name": "Tiêu hóa",
+  "frames": [
+    {
+      "id": "nhom_tieu_hoa",
+      "is_frame_class": true,
+      "name": "Nhóm bệnh tiêu hóa",
+      "group": "tieu_hoa",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": ["dau_bung", "buon_non", "day_chuong_bung", "tieu_chay"],
+      "risk_level": "trung_binh",
+      "department": "Khoa Tiêu hóa",
+      "care_advice": [
+        "Uống đủ nước, tránh rượu bia, đồ ăn quá cay nóng hoặc nhiều dầu mỡ",
+        "Theo dõi diễn biến cơn đau bụng, nôn hoặc đi tiêu để đi khám kịp thời"
+      ],
+      "danger_signs_urgent": [
+        "Sụt cân không rõ nguyên nhân hoặc sờ thấy khối cứng/sưng vùng bụng"
+      ],
+      "danger_signs_emergency": [
+        "Đau bụng dữ dội khởi phát đột ngột"
+      ],
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      }
+    },
+    {
+      "id": "trao_nguoc_da_day",
+      "is_frame_class": false,
+      "name": "Trào ngược dạ dày thực quản (GERD)",
+      "group": "tieu_hoa",
+      "is_a": "nhom_tieu_hoa",
+      "typical_symptoms": [
+        "o_nong",
+        "vi_chua_mieng",
+        "nang_hon_khi_nam",
+        "nac_tai_dien",
+        "hoi_mieng",
+        "khan_tieng",
+        "day_chuong_bung",
+        "buon_non"
+      ],
+      "risk_level": "thap",
+      "department": "Khoa Tiêu hóa",
+      "care_advice": [
+        "Chia nhỏ bữa ăn, không ăn trong vòng 3–4 giờ trước khi đi ngủ",
+        "Kê cao đầu giường khoảng 10–20cm thay vì chồng nhiều gối (tránh tăng áp lực bụng)",
+        "Hạn chế cà phê, rượu bia, sô-cô-la, cà chua, đồ cay béo; bỏ thuốc lá nếu đang hút",
+        "Nếu kéo dài hoặc có dấu hiệu cảnh báo, cần khám bác sĩ để cân nhắc nội soi thực quản–dạ dày"
+      ],
+      "danger_signs_urgent": [
+        "Thay đổi lối sống và thuốc không kê đơn không cải thiện hoặc ợ nóng hầu hết các ngày",
+        "Thức ăn mắc nghẹn ở cổ họng hoặc nôn thường xuyên"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Heartburn and acid reflux - NHS",
+        "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+      }
+    },
+    {
+      "id": "viem_da_day",
+      "is_frame_class": false,
+      "name": "Viêm dạ dày",
+      "group": "tieu_hoa",
+      "is_a": "nhom_tieu_hoa",
+      "typical_symptoms": [
+        "dau_bung",
+        "kho_tieu",
+        "day_chuong_bung",
+        "buon_non",
+        "non_mua",
+        "chan_an",
+        "nhanh_no"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Tiêu hóa",
+      "care_advice": [
+        "Giảm đồ uống chứa caffeine, tránh nước có ga, đồ chua, cay hoặc nhiều dầu mỡ",
+        "Không ăn trong vòng 3–4 giờ trước khi ngủ; không uống rượu bia và không hút thuốc",
+        "Trao đổi với bác sĩ nếu đang dùng thuốc giảm đau kháng viêm (như ibuprofen, aspirin)",
+        "Cần nội soi dạ dày và xét nghiệm H. pylori theo chỉ định bác sĩ để chẩn đoán xác định"
+      ],
+      "danger_signs_urgent": [
+        "Đau bụng hoặc khó tiêu kéo dài hơn 1 tuần, nặng lên hoặc tái diễn",
+        "Nhanh no sau bữa rất nhỏ, mất cảm giác thèm ăn, nuốt đau/khó hoặc nôn liên tục"
+      ],
+      "danger_signs_emergency": [
+        "Nôn ra máu đỏ tươi hoặc chất nôn như bã cà phê",
+        "Đi ngoài phân đen, dính sệt và rất hôi",
+        "Đau ngực dữ dội khởi phát đột ngột"
+      ],
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      }
+    },
+    {
+      "id": "viem_da_day_ruot_cap",
+      "is_frame_class": false,
+      "name": "Viêm dạ dày ruột cấp",
+      "group": "tieu_hoa",
+      "is_a": "nhom_tieu_hoa",
+      "typical_symptoms": [
+        "khoi_phat_dot_ngot",
+        "buon_non",
+        "non_mua",
+        "tieu_chay",
+        "sot",
+        "dau_dau",
+        "dau_bung",
+        "dau_nhuc_co_the"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Tiêu hóa / Truyền nhiễm",
+      "care_advice": [
+        "Ở nhà nghỉ ngơi và bù nước từng ngụm nhỏ (nước lọc hoặc dung dịch oresol theo hướng dẫn)",
+        "Tránh nước ép trái cây hoặc nước ngọt có ga vì có thể làm tiêu chảy nặng hơn",
+        "Không cho trẻ dưới 12 tuổi dùng thuốc cầm tiêu chảy; rửa tay bằng xà phòng và nước",
+        "Cần xét nghiệm phân nếu tiêu chảy ra máu, sốt cao hoặc kéo dài để tìm tác nhân cụ thể"
+      ],
+      "danger_signs_urgent": [
+        "Tiêu chảy kéo dài hơn 7 ngày hoặc nôn kéo dài hơn 2 ngày; nôn liên tục không giữ được nước",
+        "Tiêu chảy ra máu hoặc chảy máu hậu môn; còn dấu hiệu mất nước sau khi uống oresol",
+        "Trẻ dưới 12 tháng tuổi, trẻ ngừng bú hoặc trẻ dưới 5 tuổi ít tiểu/ít tã ướt"
+      ],
+      "danger_signs_emergency": [
+        "Nôn ra máu hoặc chất nôn như bã cà phê; nôn dịch xanh lục (người lớn) hoặc vàng-xanh (trẻ em)",
+        "Cứng cổ kèm đau khi nhìn ánh sáng chói hoặc đau đầu dữ dội đột ngột",
+        "Da, môi, lưỡi xanh/xám/nhợt, khó thở nặng hoặc lú lẫn"
+      ],
+      "source": {
+        "title": "Norovirus (vomiting bug) - NHS",
+        "url": "https://www.nhs.uk/conditions/norovirus/"
+      }
+    },
+    {
+      "id": "hoi_chung_ruot_kich_thich",
+      "is_frame_class": false,
+      "name": "Hội chứng ruột kích thích (IBS)",
+      "group": "tieu_hoa",
+      "is_a": "nhom_tieu_hoa",
+      "typical_symptoms": [
+        "dau_bung",
+        "dau_giam_sau_di_tieu",
+        "day_chuong_bung",
+        "tieu_chay",
+        "tao_bon",
+        "trieu_chung_tren_4_tuan"
+      ],
+      "risk_level": "thap",
+      "department": "Khoa Tiêu hóa",
+      "care_advice": [
+        "Theo dõi và hạn chế các yếu tố kích phát như căng thẳng, rượu, caffeine, thức ăn cay hoặc béo",
+        "Theo NHS không có xét nghiệm đặc hiệu cho IBS; cần bác sĩ làm xét nghiệm máu/phân hoặc nội soi để loại trừ bệnh lý thực thể khác"
+      ],
+      "danger_signs_urgent": [
+        "Triệu chứng nghi ngờ IBS kéo dài hơn 4 tuần",
+        "Chảy máu hậu môn hoặc tiêu chảy ra máu",
+        "Khó thở kèm hồi hộp đánh trống ngực và da xanh nhợt hơn bình thường"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Symptoms of IBS - NHS",
+        "url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/symptoms/"
+      }
+    }
+  ]
+}

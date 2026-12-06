@@ -1,6 +1,6 @@
 """Động cơ suy diễn: CF, giải quyết xung đột và suy diễn tiến theo tầng DAG."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from typing import Literal, Optional, Union
 
@@ -301,22 +301,75 @@ def forward_chain(
     )
 
 
+def expand_symptom_implies(
+    wm: WorkingMemory,
+    symptom_id: str,
+    cf: float,
+    symptoms: Optional[dict[str, Symptom]] = None,
+) -> None:
+    """Lan truyền CF dương theo chuỗi implies sang triệu chứng rộng hơn nếu CF hiện thấp hơn."""
+    if cf <= 0.0 or not symptoms:
+        return
+    visited: set[str] = {symptom_id}
+    queue: deque[str] = deque([symptom_id])
+    while queue:
+        current_id = queue.popleft()
+        sym = symptoms.get(current_id)
+        if sym is None:
+            continue
+        for implied_id in sym.implies:
+            if implied_id not in symptoms:
+                continue
+            if wm.get_cf(implied_id, default=0.0) < cf:
+                wm.set_fact(
+                    implied_id,
+                    cf,
+                    fact_type="symptom",
+                    source_type="user",
+                )
+            if implied_id not in visited:
+                visited.add(implied_id)
+                queue.append(implied_id)
+
+
+def apply_extracted_symptoms(
+    wm: WorkingMemory,
+    extracted: dict[str, float],
+    symptoms: Optional[dict[str, Symptom]] = None,
+) -> None:
+    """Đưa các triệu chứng trích xuất vào WM và lan truyền implies cho giá trị dương."""
+    for sym_id, cf_val in extracted.items():
+        wm.set_fact(sym_id, cf_val, fact_type="symptom", source_type="user")
+    for sym_id, cf_val in extracted.items():
+        if cf_val > 0.0:
+            expand_symptom_implies(wm, sym_id, cf_val, symptoms=symptoms)
+
+
 def apply_user_answer(
     wm: WorkingMemory,
     symptom_id: str,
     answer: Literal["yes", "no", "unknown"],
+    symptoms: Optional[dict[str, Symptom]] = None,
 ) -> None:
-    """Ghi câu trả lời suy diễn lùi vào bộ nhớ làm việc và đánh dấu đã hỏi."""
+    """Ghi câu trả lời suy diễn lùi vào bộ nhớ làm việc và đánh dấu đã hỏi.
+
+    Nếu trả lời 'yes' (+1.0), tự động lan truyền qua `implies` cho triệu chứng rộng hơn
+    (nếu CF hiện đang thấp hơn); triệu chứng được implied có source_type='user' nên sẽ
+    không bị hỏi lại. Nếu trả lời 'no' (-1.0), KHÔNG suy ra phủ định cho triệu chứng rộng hơn.
+    """
     answer_cf_map = {"yes": 1.0, "no": -1.0, "unknown": 0.0}
     if answer not in answer_cf_map:
         raise ValueError(f"Câu trả lời không hợp lệ: {answer}")
+    cf_val = answer_cf_map[answer]
     wm.set_fact(
         symptom_id,
-        answer_cf_map[answer],
+        cf_val,
         fact_type="symptom",
         source_type="user",
     )
     wm.mark_asked(symptom_id)
+    if cf_val > 0.0:
+        expand_symptom_implies(wm, symptom_id, cf_val, symptoms=symptoms)
 
 
 def conclude(

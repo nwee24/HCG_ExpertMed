@@ -15,6 +15,7 @@ Quy ước xử lý chính:
   `"sốt ruột"`, `"sốt sắng"`, `"giật mình"` bị loại trừ để tránh nhận nhầm.
 """
 
+from collections import deque
 import re
 import unicodedata
 from typing import Iterable, Optional
@@ -183,12 +184,43 @@ class SymptomExtractor:
         return [re.compile(rf"(?<!\w){re.escape(p)}(?!\w)") for p in unique]
 
     def extract(self, text: str) -> dict[str, float]:
-        """Trích xuất từ điển {symptom_id: cf} từ mô tả triệu chứng tự nhiên."""
+        """Trích xuất từ điển {symptom_id: cf} từ mô tả triệu chứng tự nhiên.
+
+        Khi một triệu chứng được trích xuất dương tính (CF > 0) và có khai báo
+        `implies`, các triệu chứng kéo theo cũng được gán CF tương ứng nếu CF hiện
+        tại của triệu chứng kéo theo đang thấp hơn. Phủ định (CF < 0) không lan
+        truyền ngược lên triệu chứng rộng hơn.
+        """
         results: dict[str, float] = {}
         for item in self.extract_details(text):
             # Cùng một triệu chứng xuất hiện lại ở mệnh đề sau sẽ ghi đè mệnh đề trước.
             results[item.symptom_id] = item.cf
+            if item.cf > 0.0:
+                self._expand_positive_implies(results, item.symptom_id, item.cf)
         return results
+
+    def _expand_positive_implies(
+        self,
+        results: dict[str, float],
+        start_id: str,
+        cf: float,
+    ) -> None:
+        """Lan truyền CF dương theo quan hệ implies nếu CF hiện tại đang thấp hơn."""
+        visited: set[str] = {start_id}
+        queue: deque[str] = deque([start_id])
+        while queue:
+            current_id = queue.popleft()
+            sym = self.symptoms_by_id.get(current_id)
+            if sym is None:
+                continue
+            for implied_id in sym.implies:
+                if implied_id not in self.symptoms_by_id:
+                    continue
+                if results.get(implied_id, 0.0) < cf:
+                    results[implied_id] = cf
+                if implied_id not in visited:
+                    visited.add(implied_id)
+                    queue.append(implied_id)
 
     def extract_details(self, text: str) -> list[ExtractedSymptom]:
         """Trích xuất danh sách chi tiết theo đúng thứ tự mệnh đề trong văn bản."""

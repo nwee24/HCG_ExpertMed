@@ -1,8 +1,13 @@
-"""Kiểm thử cơ sở tri thức thật dùng chung + nhóm ho_hap và tools/review_rules.py."""
+"""Kiểm thử cơ sở tri thức thật dùng chung, red flags, implies và nhóm ho_hap."""
 
 from pathlib import Path
 
-from app.inference_engine import conclude, forward_chain, should_stop_asking
+from app.inference_engine import (
+    apply_extracted_symptoms,
+    conclude,
+    forward_chain,
+    should_stop_asking,
+)
 from app.knowledge_loader import load_and_validate
 from app.symptom_extractor import SymptomExtractor
 from app.working_memory import WorkingMemory
@@ -18,8 +23,7 @@ def _run_text_query(text: str):
     extracted = extractor.extract(text)
 
     wm = WorkingMemory()
-    for sym_id, cf_val in extracted.items():
-        wm.set_fact(sym_id, cf_val, fact_type="symptom", source_type="user")
+    apply_extracted_symptoms(wm, extracted, symptoms=kb.symptoms)
 
     fc = forward_chain(
         wm,
@@ -32,11 +36,11 @@ def _run_text_query(text: str):
     return kb, wm, extracted, fc, conc
 
 
-def test_real_kb_shared_and_ho_hap_valid_without_warnings():
+def test_real_kb_valid_without_warnings():
     kb, result = load_and_validate(KNOWLEDGE_DIR, strict=True)
     assert result.is_valid is True
     assert result.errors == []
-    assert result.warnings == []  # không dùng "not", không trùng symptom_id giữa các luật cùng đích
+    assert result.warnings == []
     assert "ho_hap" in kb.groups
     assert all(rule.status == "draft" for rule in kb.rules)
     assert all(rf.status == "draft" for rf in kb.red_flags)
@@ -61,9 +65,15 @@ def test_ho_hap_flu_scenario():
     _, _, extracted, fc, conc = _run_text_query(
         "sốt cao đột ngột, đau nhức cơ thể, ho khan, mệt kiệt sức"
     )
-    assert {"sot_cao_dot_ngot", "dau_nhuc_co_the", "ho_khan", "met_kiet_suc"} <= set(
-        extracted.keys()
-    )
+    assert {
+        "sot_cao_dot_ngot",
+        "sot",
+        "dau_nhuc_co_the",
+        "ho_khan",
+        "ho",
+        "met_kiet_suc",
+        "met_moi",
+    } <= set(extracted.keys())
     assert conc.insufficient_evidence is False
     assert fc.used_draft is True
     assert conc.diseases[0].fact_id == "cum_mua"
@@ -71,7 +81,7 @@ def test_ho_hap_flu_scenario():
 
 def test_ho_hap_bronchitis_vs_pneumonia_ambiguous_needs_xray():
     kb, wm, extracted, fc, conc = _run_text_query("ho có đờm, đau ngực khi ho, sốt")
-    assert {"co_dom", "dau_nguc", "sot"} <= set(extracted.keys())
+    assert {"co_dom", "ho", "dau_nguc", "sot"} <= set(extracted.keys())
     assert len(conc.diseases) >= 2
     top_two_ids = {conc.diseases[0].fact_id, conc.diseases[1].fact_id}
     assert top_two_ids == {"viem_phe_quan_cap", "viem_phoi"}
@@ -89,13 +99,39 @@ def test_ho_hap_out_of_scope_hungry_insufficient_evidence():
     assert conc.diseases == []
 
 
-def test_ho_hap_emergency_red_flag_triggers_immediately():
+def test_ho_hap_emergency_red_flag_and_mild_shortness_of_breath():
+    # Khó thở nhẹ KHÔNG kích hoạt red flag
+    _, _, ex_mild, fc_mild, _ = _run_text_query("khó thở nhẹ")
+    assert ex_mild == {"kho_tho": 1.0}
+    assert fc_mild.red_flags == []
+
+    # Khó thở nặng + môi tím kích hoạt RF_01 ngay
     _, _, extracted, fc, _ = _run_text_query("khó thở nặng, môi tím")
-    assert extracted == {"kho_tho": 1.0, "tim_tai": 1.0}
-    assert len(fc.red_flags) >= 1
-    assert fc.red_flags[0].red_flag.id == "RF_01"
-    assert fc.red_flags[0].unverified is True
-    assert fc.red_flags[0].label == "chưa kiểm duyệt"
+    assert extracted["kho_tho_nang"] == 1.0
+    assert extracted["tim_tai"] == 1.0
+    assert any(rf.red_flag.id == "RF_01" and rf.label == "chưa kiểm duyệt" for rf in fc.red_flags)
+
+
+def test_ho_hap_implies_sot_cao_dot_ngot_va_ho_co_dom():
+    _, wm, extracted, fc, _ = _run_text_query("sốt cao đột ngột và ho có đờm")
+    assert extracted["sot_cao_dot_ngot"] == 1.0
+    assert extracted["sot"] == 1.0
+    assert extracted["co_dom"] == 1.0
+    assert extracted["ho"] == 1.0
+    assert wm.get_cf("nghi_nhiem_trung_ho_hap_duoi") > 0.2
+    assert {d.fact_id for d in fc.diseases} >= {"viem_phe_quan_cap", "viem_phoi"}
+
+
+def test_red_flag_tho_doc_khong_noi_duoc_without_cyanosis():
+    _, _, extracted, fc, _ = _run_text_query("thở dốc không nói được")
+    assert extracted["kho_tho_nang"] == 1.0
+    assert any(rf.red_flag.id == "RF_01" for rf in fc.red_flags)
+
+
+def test_red_flag_vertigo_with_trouble_speaking():
+    _, _, extracted, fc, _ = _run_text_query("chóng mặt quay cuồng, nói khó")
+    assert extracted == {"chong_mat_quay_cuong": 1.0, "noi_kho": 1.0}
+    assert any(rf.red_flag.id == "RF_08" for rf in fc.red_flags)
 
 
 def test_review_rules_tool_prints_stats_and_ho_hap_rules():
@@ -104,6 +140,6 @@ def test_review_rules_tool_prints_stats_and_ho_hap_rules():
     stats_out = format_stats(kb)
     rules_out = format_group_rules(kb, group="ho_hap")
     assert "ho_hap: tổng 12 luật (draft: 12, verified: 0)" in stats_out
-    assert "red_flags: tổng 8 cảnh báo (draft: 8, verified: 0)" in stats_out
+    assert "red_flags: tổng 13 cảnh báo (draft: 13, verified: 0)" in stats_out
     assert "[R_HH_CL_01]" in rules_out
     assert "Evidence:" in rules_out

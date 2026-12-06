@@ -417,3 +417,26 @@ def test_validate_warns_when_same_target_rules_share_symptom(tmp_path: Path):
         and "tc_a" in w
         for w in result.warnings
     )
+
+
+def test_validate_rejects_unknown_implies_and_implies_cycle(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path / "unknown_imp")
+    _mutate_json(
+        kb_dir / "symptoms.json",
+        lambda d: d["symptoms"][0].__setitem__("implies", ["khong_ton_tai"]),
+    )
+    _, res_unknown = load_and_validate(kb_dir)
+    assert res_unknown.is_valid is False
+    assert any("implies='khong_ton_tai'" in err for err in res_unknown.errors)
+
+    kb_cyc = _copy_fixture_kb(tmp_path / "cyc_imp")
+    _mutate_json(
+        kb_cyc / "symptoms.json",
+        lambda d: (
+            d["symptoms"][0].__setitem__("implies", ["tc_b"]),
+            d["symptoms"][1].__setitem__("implies", ["tc_a"]),
+        ),
+    )
+    _, res_cyc = load_and_validate(kb_cyc)
+    assert res_cyc.is_valid is False
+    assert any("chu trình" in err.lower() and "implies" in err.lower() for err in res_cyc.errors)

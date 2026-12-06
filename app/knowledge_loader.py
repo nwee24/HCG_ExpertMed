@@ -137,6 +137,38 @@ def resolve_all_frames(
     return resolved
 
 
+def _detect_implies_cycles(
+    symptoms: dict[str, Symptom],
+    errors: list[str],
+) -> None:
+    """Kiểm tra đồ thị quan hệ implies giữa các triệu chứng không được có chu trình."""
+    state: dict[str, int] = {}
+
+    def dfs(sym_id: str, path: list[str]) -> bool:
+        state[sym_id] = 1
+        sym = symptoms.get(sym_id)
+        if sym is not None:
+            for nxt in sym.implies:
+                if nxt not in symptoms:
+                    continue
+                nxt_state = state.get(nxt, 0)
+                if nxt_state == 1:
+                    start = path.index(nxt) if nxt in path else 0
+                    cycle_str = " -> ".join(path[start:] + [nxt])
+                    errors.append(
+                        f"Phát hiện chu trình trong quan hệ implies triệu chứng: {cycle_str}"
+                    )
+                    return True
+                if nxt_state == 0 and dfs(nxt, path + [nxt]):
+                    return True
+        state[sym_id] = 2
+        return False
+
+    for sym_id in sorted(symptoms.keys()):
+        if state.get(sym_id, 0) == 0 and dfs(sym_id, [sym_id]):
+            break
+
+
 def _detect_rule_cycles(rules: list[ProductionRule], errors: list[str]) -> None:
     """Kiểm tra đồ thị phụ thuộc giữa các luật phải là DAG (không có chu trình)."""
     adjacency: dict[str, set[str]] = {}
@@ -228,13 +260,19 @@ def _validate_loaded_kb(
     produced_ids = {rule.then.fact_id for rule in rules}
     rule_ids = {rule.id for rule in rules}
 
-    for sym_id in symptom_ids:
+    for sym_id, sym in symptoms.items():
         if not SNAKE_CASE_ASCII_RE.match(sym_id):
             errors.append(
                 f"Triệu chứng '{sym_id}' phải dùng ASCII không dấu dạng snake_case"
             )
         if sym_id in raw_frames:
             errors.append(f"ID '{sym_id}' bị trùng giữa triệu chứng và Frame")
+        for implied_id in sym.implies:
+            if implied_id not in symptom_ids:
+                errors.append(
+                    f"Triệu chứng '{sym_id}' khai báo implies='{implied_id}' không tồn tại"
+                )
+    _detect_implies_cycles(symptoms, errors)
 
     for fid, frame in raw_frames.items():
         if not frame.is_frame_class:

@@ -32,6 +32,7 @@ class Symptom(BaseModel):
     name: str
     synonyms: list[str] = Field(default_factory=list)
     question: str
+    implies: list[str] = Field(default_factory=list)
 
 
 class SymptomsFile(BaseModel):

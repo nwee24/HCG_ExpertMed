@@ -427,3 +427,38 @@ def test_session_store_max_sessions_limit_and_thread_safety():
 
     assert thread_errors == []
     assert len(concurrent_store) <= 50
+
+
+def test_backward_yes_propagates_implies_and_never_asks_implied_symptom_again():
+    config = EngineConfig()
+    symptoms = {
+        "ho": _sym("ho"),
+        "ho_khan": Symptom(
+            id="ho_khan",
+            name="Ho khan",
+            synonyms=["ho khan"],
+            question="Bạn có ho khan không?",
+            implies=["ho"],
+        ),
+        "met_moi": _sym("met_moi"),
+    }
+    frames = {"D": _frame("D", typical=["ho", "met_moi"])}
+    rules = [_rule("R_D", "D", "disease", all_facts=["ho", "met_moi"], cf=0.8)]
+
+    wm = WorkingMemory()
+    apply_user_answer(wm, "ho_khan", "yes", symptoms=symptoms)
+    assert wm.get_cf("ho_khan") == 1.0
+    assert wm.get_cf("ho") == 1.0
+    assert wm.get_source("ho") == "user"
+
+    # Triệu chứng 'ho' đã được implied nên suy diễn lùi không hỏi lại 'ho', chỉ hỏi 'met_moi'
+    q = backward_next_question(wm, rules, frames, symptoms, [], config)
+    assert q is not None
+    assert q.symptom_id == "met_moi"
+
+    # Trả lời "no" cho ho_khan KHÔNG được gán ho = -1.0
+    wm_no = WorkingMemory()
+    apply_user_answer(wm_no, "ho_khan", "no", symptoms=symptoms)
+    assert wm_no.get_cf("ho_khan") == -1.0
+    assert wm_no.get_cf("ho") == 0.0
+    assert wm_no.get_source("ho") is None

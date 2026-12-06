@@ -3,21 +3,22 @@
   "red_flags": [
     {
       "id": "RF_01",
-      "name": "Cảnh báo suy hô hấp nặng kèm tím tái",
+      "name": "Cảnh báo suy hô hấp nặng hoặc tím tái",
       "if": {
-        "all": ["kho_tho", "tim_tai"],
-        "any": [],
+        "all": [],
+        "any": ["kho_tho_nang", "tim_tai"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Khó thở kèm môi/da tím tái hoặc nhợt nhạt là dấu hiệu suy hô hấp nguy hiểm. Hãy gọi cấp cứu 115 hoặc đến ngay khoa Cấp cứu gần nhất.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Khó thở nặng (thở dốc, nghẹt, không nói được) hoặc môi/da tím tái là dấu hiệu suy hô hấp nguy hiểm. Hãy gọi cấp cứu 115 ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
       },
       "evidence": [
-        "Immediate action required: Call 999 if: you are struggling to breathe – you are choking, gasping and unable to speak",
-        "your lips or skin are turning very pale, blue or grey"
+        "Immediate action required: Call 999 if:",
+        "you are struggling to breathe – you are choking, gasping and unable to speak",
+        "your lips or skin are turning very pale, blue or grey – on brown or black skin this may be easier to see on the palms of the hands, on the lips, tongue or gums, under the nails or around the eyes"
       ],
       "status": "draft"
     },
@@ -35,7 +36,10 @@
         "title": "Pneumonia - NHS",
         "url": "https://www.nhs.uk/conditions/pneumonia/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if: you're coughing up blood",
+      "evidence": [
+        "Immediate action required: Call 999 or go to A&E if:",
+        "you're coughing up blood"
+      ],
       "status": "draft"
     },
     {
@@ -53,7 +57,8 @@
         "url": "https://www.nhs.uk/conditions/gastritis/"
       },
       "evidence": [
-        "Immediate action required: Call 999 or go to A&E if: you're vomiting bright red blood or your vomit looks like ground coffee",
+        "Immediate action required: Call 999 or go to A&E if:",
+        "you're vomiting bright red blood or your vomit looks like ground coffee",
         "your poo is black, sticky and extremely smelly"
       ],
       "status": "draft"
@@ -73,7 +78,8 @@
         "url": "https://www.nhs.uk/conditions/hives/"
       },
       "evidence": [
-        "Immediate action required: Call 999 if: your lips, mouth, throat or tongue suddenly become swollen",
+        "Immediate action required: Call 999 if:",
+        "your lips, mouth, throat or tongue suddenly become swollen",
         "your throat feels tight or you're struggling to swallow"
       ],
       "status": "draft"
@@ -93,65 +99,172 @@
         "url": "https://www.nhs.uk/conditions/migraine/"
       },
       "evidence": [
-        "Immediate action required: Call 999 if you or your child: have a seizure or fit",
+        "Immediate action required: Call 999 if you or your child:",
+        "have a seizure or fit",
         "cannot move or have weakness in the arms or legs on 1 side of your body, or 1 side of your face"
       ],
       "status": "draft"
     },
     {
       "id": "RF_06",
-      "name": "Cảnh báo ngất không đánh thức được",
+      "name": "Cảnh báo ngất và không đánh thức được",
       "if": {
         "all": [],
         "any": ["ngat"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Ngất xỉu không đánh thức được là dấu hiệu đe dọa tính mạng. Hãy gọi cấp cứu 115 ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Ngất xỉu và không đánh thức được là dấu hiệu đe dọa tính mạng. Hãy gọi cấp cứu 115 ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
-        "title": "Pneumonia - NHS",
-        "url": "https://www.nhs.uk/conditions/pneumonia/"
+        "title": "Hives - NHS",
+        "url": "https://www.nhs.uk/conditions/hives/"
       },
-      "evidence": "Immediate action required: Call 999 or go to A&E if: you cannot wake your baby or they feel floppy",
+      "evidence": [
+        "Immediate action required: Call 999 if:",
+        "someone faints and cannot be woken up"
+      ],
       "status": "draft"
     },
     {
       "id": "RF_07",
-      "name": "Cảnh báo đau đầu kèm cứng cổ hoặc chấn thương đầu",
+      "name": "Cảnh báo chấn thương đầu kèm đau đầu",
       "if": {
-        "all": ["dau_dau"],
-        "any": ["cung_co", "chan_thuong_dau"],
+        "all": ["dau_dau", "chan_thuong_dau"],
+        "any": [],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu kèm cứng cổ hoặc sau chấn thương đầu cần được kiểm tra cấp cứu ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu mới xuất hiện hoặc kèm chấn thương đầu cần được kiểm tra cấp cứu ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Tension headaches - NHS",
         "url": "https://www.nhs.uk/conditions/tension-headaches/"
       },
       "evidence": [
-        "Immediate action required: Call 999 or go to A&E if you or your child: have a head injury – for example, from a fall or accident",
-        "You or your child have an extremely painful headache and: a very high temperature and symptoms of meningitis"
+        "Immediate action required: Call 999 or go to A&E if you or your child:",
+        "have a head injury – for example, from a fall or accident"
       ],
       "status": "draft"
     },
     {
       "id": "RF_08",
-      "name": "Cảnh báo lú lẫn đột ngột, nói khó hoặc rối loạn thị lực cấp",
+      "name": "Cảnh báo chóng mặt quay cuồng kèm dấu hiệu thần kinh cấp",
       "if": {
-        "all": [],
-        "any": ["roi_loan_thi_giac", "noi_kho", "lu_lan"],
+        "all": ["chong_mat_quay_cuong"],
+        "any": ["roi_loan_thi_giac", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
         "not": []
       },
-      "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột, nói khó hoặc mất thị lực/nhìn đôi là dấu hiệu cảnh báo thần kinh hoặc nhiễm trùng nặng cần cấp cứu ngay.",
+      "message": "CẢNH BÁO CẤP CỨU 115: Chóng mặt quay cuồng kèm nhìn đôi/mất thị lực, mất thính lực, nói khó hoặc yếu tê chi cần gọi cấp cứu 115 ngay.",
       "department": "Khoa Cấp cứu",
       "source": {
         "title": "Vertigo - NHS",
         "url": "https://www.nhs.uk/conditions/vertigo/"
       },
       "evidence": [
-        "Immediate action required: Call 999 or go to A&E if: You have vertigo and: double vision or loss of vision",
-        "trouble speaking"
+        "Immediate action required: Call 999 or go to A&E if:",
+        "double vision or loss of vision",
+        "hearing loss",
+        "trouble speaking",
+        "leg or arm weakness, numbness or tingling"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_09",
+      "name": "Cảnh báo sốt rất cao kèm cứng cổ nghi viêm màng não",
+      "if": {
+        "all": ["sot_cao", "cung_co"],
+        "any": ["dau_dau", "dau_dau_du_doi"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu kèm sốt rất cao và cứng cổ là dấu hiệu cảnh báo viêm màng não cần cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": [
+        "Immediate action required: Call 999 if you or your child:",
+        "have a very high temperature and symptoms of meningitis"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_10",
+      "name": "Cảnh báo đau đầu cực kỳ dữ dội khởi phát đột ngột",
+      "if": {
+        "all": [],
+        "any": ["dau_dau_du_doi"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu cực kỳ dữ dội khởi phát đột ngột là dấu hiệu nguy hiểm cần cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": [
+        "Immediate action required: Call 999 if you or your child:",
+        "have a headache that came on suddenly and is extremely painful"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_11",
+      "name": "Cảnh báo đau bụng hoặc đau ngực dữ dội khởi phát đột ngột",
+      "if": {
+        "all": [],
+        "any": ["dau_nguc_du_doi", "dau_bung_du_doi"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Đau bụng hoặc đau ngực dữ dội khởi phát đột ngột là dấu hiệu cấp cứu ngoại khoa/tim mạch. Hãy gọi cấp cứu 115 ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      },
+      "evidence": [
+        "Immediate action required: Call 999 or go to A&E if:",
+        "you have severe tummy or chest pain that started suddenly"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_12",
+      "name": "Cảnh báo lú lẫn đột ngột",
+      "if": {
+        "all": [],
+        "any": ["lu_lan"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột (không nhận biết xung quanh) là dấu hiệu nguy hiểm cần gọi cấp cứu 115 ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Bronchitis - NHS",
+        "url": "https://www.nhs.uk/conditions/bronchitis/"
+      },
+      "evidence": [
+        "Immediate action required: Call 999 if:",
+        "you suddenly feel confused – for example, you do not know where you are"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_13",
+      "name": "Cảnh báo mất thị lực, nhìn mờ hoặc nhìn đôi cấp tính",
+      "if": {
+        "all": [],
+        "any": ["roi_loan_thi_giac"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Mất thị lực, nhìn mờ hoặc nhìn đôi đột ngột là dấu hiệu cấp cứu cần gọi 115 hoặc đi cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": [
+        "Immediate action required: Call 999 if you or your child:",
+        "lose your vision, or have blurred or double vision"
       ],
       "status": "draft"
     }

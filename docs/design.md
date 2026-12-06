@@ -64,6 +64,7 @@ flowchart TD
    - Chuẩn hóa văn bản: chữ thường, chuẩn hóa khoảng trắng/dấu câu, tạo song song bản **có dấu** và **không dấu**.
    - **Tách mệnh đề theo ranh giới câu:** tách thành từng mệnh đề độc lập tại dấu phẩy (`,`), dấu chấm (`.`), chấm phẩy (`;`), chấm than/hỏi và các liên từ chuyển ý (`nhưng`, `mà`, `tuy nhiên`, `song`, `còn`) thay vì dùng cửa sổ cố định 3–4 từ.
    - **Ngoại lệ trước khi xét phủ định:** khớp cụm dài và danh sách ngoại lệ trước; đặc biệt các cụm `"không ngủ được"`, `"không thể ngủ"`, `"khó ngủ"` (và bản không dấu) ánh xạ thẳng sang `mat_ngu` (`CF = +1.0`), **không** coi là phủ định của `"ngủ"`.
+   - **Liên kết kéo theo (`implies`):** khi triệu chứng có `implies` (ví dụ `ho_khan -> ho`, `co_dom -> ho`, `sot_cao_dot_ngot -> sot`) đạt `CF > 0`, các triệu chứng kéo theo được đặt CF tương ứng nếu CF hiện tại đang thấp hơn; khi phủ định (`"không"`), **không** suy ra phủ định cho triệu chứng rộng hơn. Triệu chứng đã được `implies` không bị hỏi lại ở suy diễn lùi.
    - **Khớp ranh giới từ/cụm từ & phủ định trong phạm vi mệnh đề:** ưu tiên cụm dài trước, không khớp chuỗi con thô. Nếu trong cùng mệnh đề ngay trước cụm triệu chứng có từ phủ định (`không`, `không bị`, `không có`, `chưa`, `chả`, `chẳng`, `hết`, `hết bị` và bản không dấu; **không** dùng từ `"đỡ"` làm từ phủ định) thì gán `CF = -1.0`, ngược lại gán `+1.0`. Ví dụ: `"tôi không sốt nhưng ho"` → tách thành `["tôi không sốt", "ho"]` → `sot = -1.0`, `ho = +1.0`.
 3. **Bộ nhớ làm việc (`WorkingMemory`) & Kho Session RAM**:
    - `WorkingMemory` lưu: `facts` (`fact_id -> cf, source_type, trace`), `asked_symptoms`, `fired_rules` (chống lặp mỗi lần chạy).
@@ -116,8 +117,16 @@ Mọi nhóm dùng chung danh mục này, không trùng `id`.
     {
       "id": "sot",
       "name": "Sốt",
-      "synonyms": ["sốt", "người nóng", "thân nhiệt cao", "cảm thấy nóng sốt", "sốt nhẹ", "sốt cao"],
-      "question": "Bạn có đang bị sốt (thân nhiệt từ 37.5°C trở lên) hoặc cảm thấy người nóng bất thường không?"
+      "synonyms": ["sốt", "người nóng", "thân nhiệt cao", "cảm thấy nóng sốt", "sốt nhẹ"],
+      "question": "Bạn có đang bị sốt (thân nhiệt từ 37.5°C trở lên) hoặc cảm thấy người nóng bất thường không?",
+      "implies": []
+    },
+    {
+      "id": "sot_cao_dot_ngot",
+      "name": "Sốt cao đột ngột",
+      "synonyms": ["sốt cao đột ngột", "đột ngột sốt cao"],
+      "question": "Bạn có bị sốt cao xuất hiện đột ngột không?",
+      "implies": ["sot"]
     }
   ]
 }
@@ -610,8 +619,10 @@ HÀM BACKWARD_NEXT_QUESTION(WM, rules, frames, symptoms, kết_quả_bệnh, con
     Trả về NULL   // Hết câu hỏi
 
 // Khi người dùng trả lời câu hỏi suy diễn lùi:
-// - "yes"     -> WM.set_fact(sym_id, cf = +1.0, source_type = "user"); thêm sym_id vào WM.asked_symptoms
+// - "yes"     -> WM.set_fact(sym_id, cf = +1.0, source_type = "user"); thêm sym_id vào WM.asked_symptoms;
+//                lan truyền dương qua danh sách sym.implies (đặt CF = +1.0 nếu hiện đang thấp hơn; KHÔNG hỏi lại triệu chứng đã implied)
 // - "no"      -> WM.set_fact(sym_id, cf = -1.0, source_type = "user"); thêm sym_id vào WM.asked_symptoms
+//                (KHÔNG suy ra phủ định cho triệu chứng rộng hơn trong implies)
 // - "unknown" -> WM.set_fact(sym_id, cf =  0.0, source_type = "user"); thêm sym_id vào WM.asked_symptoms (không hỏi lại)
 ```
 
