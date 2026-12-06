@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "symptoms": [
+    {
+      "id": "sot",
+      "name": "Sốt",
+      "synonyms": ["sốt", "sốt cao", "người nóng"],
+      "question": "Bạn có bị sốt không?"
+    },
+    {
+      "id": "ho",
+      "name": "Ho",
+      "synonyms": ["ho", "ho khan", "ho có đờm"],
+      "question": "Bạn có bị ho không?"
+    },
+    {
+      "id": "mat_ngu",
+      "name": "Mất ngủ",
+      "synonyms": ["mất ngủ", "khó ngủ", "không ngủ được"],
+      "question": "Bạn có bị khó ngủ hoặc mất ngủ không?"
+    },
+    {
+      "id": "co_giat",
+      "name": "Co giật",
+      "synonyms": ["co giật", "lên cơn co giật"],
+      "question": "Bạn có bị co giật không?"
+    },
+    {
+      "id": "dau_dau",
+      "name": "Đau đầu",
+      "synonyms": ["đau đầu", "nhức đầu"],
+      "question": "Bạn có bị đau đầu không?"
+    }
+  ]
+}
