@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "red_flags": [
+    {
+      "id": "RF_01",
+      "name": "Cảnh báo suy hô hấp nặng kèm tím tái",
+      "if": {
+        "all": ["kho_tho", "tim_tai"],
+        "any": [],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Khó thở kèm môi/da tím tái hoặc nhợt nhạt là dấu hiệu suy hô hấp nguy hiểm. Hãy gọi cấp cứu 115 hoặc đến ngay khoa Cấp cứu gần nhất.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Bronchitis - NHS",
+        "url": "https://www.nhs.uk/conditions/bronchitis/"
+      },
+      "evidence": "Immediate action required: Call 999 if: you are struggling to breathe – you are choking, gasping and unable to speak; your lips or skin are turning very pale, blue or grey",
+      "status": "draft"
+    },
+    {
+      "id": "RF_02",
+      "name": "Cảnh báo ho ra máu",
+      "if": {
+        "all": [],
+        "any": ["ho_ra_mau"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Ho ra máu là dấu hiệu cần xử trí khẩn cấp. Không tự lái xe đến bệnh viện; hãy gọi cấp cứu 115 ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Pneumonia - NHS",
+        "url": "https://www.nhs.uk/conditions/pneumonia/"
+      },
+      "evidence": "Immediate action required: Call 999 or go to A&E if: you're coughing up blood",
+      "status": "draft"
+    },
+    {
+      "id": "RF_03",
+      "name": "Cảnh báo xuất huyết tiêu hóa cấp",
+      "if": {
+        "all": [],
+        "any": ["non_ra_mau", "phan_den"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Nôn ra máu/chất nôn như bã cà phê hoặc đi ngoài phân đen dính sệt là dấu hiệu nghi xuất huyết tiêu hóa. Hãy gọi cấp cứu 115 hoặc đến A&E/Cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Gastritis - NHS",
+        "url": "https://www.nhs.uk/conditions/gastritis/"
+      },
+      "evidence": "Immediate action required: Call 999 or go to A&E if: you're vomiting bright red blood or your vomit looks like ground coffee; your poo is black, sticky and extremely smelly",
+      "status": "draft"
+    },
+    {
+      "id": "RF_04",
+      "name": "Cảnh báo phù mạch / sốc phản vệ đường thở",
+      "if": {
+        "all": [],
+        "any": ["sung_moi_luoi_hong"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Sưng đột ngột môi, miệng, lưỡi, họng hoặc thít chặt cổ họng khó nuốt là dấu hiệu phản ứng dị ứng nghiêm trọng đe dọa đường thở. Hãy gọi cấp cứu 115 ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Hives - NHS",
+        "url": "https://www.nhs.uk/conditions/hives/"
+      },
+      "evidence": "Immediate action required: Call 999 if: your lips, mouth, throat or tongue suddenly become swollen; your throat feels tight or you're struggling to swallow",
+      "status": "draft"
+    },
+    {
+      "id": "RF_05",
+      "name": "Cảnh báo co giật, yếu liệt chi hoặc ngất xỉu",
+      "if": {
+        "all": [],
+        "any": ["co_giat", "yeu_liet_chi", "ngat"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Co giật, yếu liệt một bên cơ thể/mặt hoặc ngất không đánh thức được là dấu hiệu cấp cứu thần kinh/tuần hoàn. Hãy gọi cấp cứu 115 ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": "Immediate action required: Call 999 if you or your child: have a seizure or fit; cannot move or have weakness in the arms or legs on 1 side of your body, or 1 side of your face",
+      "status": "draft"
+    },
+    {
+      "id": "RF_06",
+      "name": "Cảnh báo lú lẫn đột ngột kèm triệu chứng cấp",
+      "if": {
+        "all": ["lu_lan"],
+        "any": ["kho_tho", "dau_dau", "tieu_chay", "non_mua", "ngua_da"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột kèm triệu chứng hô hấp, tiêu hóa hoặc dị ứng là dấu hiệu nặng cần cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Pneumonia - NHS",
+        "url": "https://www.nhs.uk/conditions/pneumonia/"
+      },
+      "evidence": "Immediate action required: Call 999 or go to A&E if: you suddenly feel confused – for example, you do not know where you are",
+      "status": "draft"
+    },
+    {
+      "id": "RF_07",
+      "name": "Cảnh báo đau đầu kèm cứng cổ hoặc chấn thương đầu",
+      "if": {
+        "all": ["dau_dau"],
+        "any": ["cung_co", "chan_thuong_dau"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu kèm cứng cổ hoặc sau chấn thương đầu cần được kiểm tra cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      },
+      "evidence": "Immediate action required: Call 999 or go to A&E if you or your child: have a head injury – for example, from a fall or accident; have a very high temperature and symptoms of meningitis",
+      "status": "draft"
+    },
+    {
+      "id": "RF_08",
+      "name": "Cảnh báo chóng mặt quay cuồng kèm dấu hiệu thần kinh cấp",
+      "if": {
+        "all": ["chong_mat_quay_cuong"],
+        "any": ["roi_loan_thi_giac", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Chóng mặt kèm nhìn đôi/mất thị lực, mất thính lực, nói khó hoặc yếu tê chi cần đến cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Vertigo - NHS",
+        "url": "https://www.nhs.uk/conditions/vertigo/"
+      },
+      "evidence": "Immediate action required: Call 999 or go to A&E if: You have vertigo and: double vision or loss of vision; hearing loss; trouble speaking; leg or arm weakness, numbness or tingling",
+      "status": "draft"
+    }
+  ]
+}

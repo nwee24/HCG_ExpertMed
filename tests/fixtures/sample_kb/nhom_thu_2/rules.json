@@ -20,6 +20,7 @@
         "title": "Sample Rule 2",
         "url": "https://example.org/rule3"
       },
+      "evidence": "Sample symptom C evidence.",
       "status": "draft"
     }
   ]

@@ -15,6 +15,7 @@
         "title": "Sample Source",
         "url": "https://example.org/red-flag"
       },
+      "evidence": "Sample emergency symptom evidence.",
       "status": "draft"
     }
   ]

@@ -132,6 +132,7 @@ class ProductionRule(BaseModel):
     cf: float
     priority: int = 5
     source: Optional[SourceRef] = None
+    evidence: str = ""
     status: Literal["draft", "verified"] = "draft"
     group: Optional[str] = None
 
@@ -155,6 +156,7 @@ class RedFlagRule(BaseModel):
     message: str
     department: str = "Khoa Cấp cứu"
     source: Optional[SourceRef] = None
+    evidence: str = ""
     status: Literal["draft", "verified"] = "draft"
 
 

@@ -109,6 +109,7 @@ def test_dynamic_third_group_discovered_without_code_change(tmp_path: Path):
                         "then": {"type": "disease", "fact_id": "benh_gia_3"},
                         "cf": 0.5,
                         "source": {"title": "Nguon R3", "url": "https://example.org/r3"},
+                        "evidence": "Sample evidence 3.",
                         "status": "draft",
                     }
                 ],
@@ -150,6 +151,7 @@ def test_validate_detects_rule_cycle(tmp_path: Path):
                     "then": {"type": "intermediate", "fact_id": "tg_x"},
                     "cf": 0.5,
                     "source": {"title": "Src", "url": "https://example.org/c1"},
+                    "evidence": "Cycle evidence 1.",
                     "status": "draft",
                 },
                 {
@@ -159,6 +161,7 @@ def test_validate_detects_rule_cycle(tmp_path: Path):
                     "then": {"type": "intermediate", "fact_id": "tg_y"},
                     "cf": 0.5,
                     "source": {"title": "Src", "url": "https://example.org/c2"},
+                    "evidence": "Cycle evidence 2.",
                     "status": "draft",
                 },
             ]
@@ -347,3 +350,24 @@ def test_validate_rejects_premise_not_symptom_and_not_produced_by_any_rule(tmp_p
     _, result_unproduced = load_and_validate(kb_dir)
     assert result_unproduced.is_valid is False
     assert any("benh_gia_2" in err and "chưa được khai báo" in err for err in result_unproduced.errors)
+
+
+def test_validate_detects_missing_evidence(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("evidence", "   "),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("thiếu evidence" in err.lower() for err in result.errors)
+
+    kb_dir_rf = _copy_fixture_kb(tmp_path / "rf")
+    _mutate_json(
+        kb_dir_rf / "red_flags.json",
+        lambda d: d["red_flags"][0].__setitem__("evidence", ""),
+    )
+    _, result_rf = load_and_validate(kb_dir_rf)
+    assert result_rf.is_valid is False
+    assert any("thiếu evidence" in err.lower() for err in result_rf.errors)

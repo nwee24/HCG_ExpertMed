@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "defaults": {
+    "risk_level": "trung_binh",
+    "department": "Khoa Khám bệnh / Nội tổng quát",
+    "care_advice": [
+      "Theo dõi diễn biến triệu chứng trong những ngày tiếp theo",
+      "Không tự ý dùng thuốc kê đơn khi chưa có tư vấn của bác sĩ hoặc dược sĩ"
+    ],
+    "danger_signs_urgent": [
+      "Triệu chứng nặng lên rõ rệt hoặc không cải thiện sau vài ngày tự chăm sóc"
+    ],
+    "danger_signs_emergency": [
+      "Bất tỉnh, khó thở nặng, tím tái hoặc đau dữ dội đột ngột: gọi cấp cứu 115 ngay"
+    ]
+  },
+  "frames": [
+    {
+      "id": "benh_tong_quat",
+      "is_frame_class": true,
+      "name": "Bệnh tổng quát",
+      "group": null,
+      "is_a": null,
+      "typical_symptoms": [],
+      "risk_level": "trung_binh",
+      "department": "Khoa Khám bệnh / Nội tổng quát",
+      "care_advice": [
+        "Thông tin gợi ý chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ",
+        "Nghỉ ngơi hợp lý và uống đủ nước trong thời gian theo dõi"
+      ],
+      "danger_signs_urgent": [],
+      "danger_signs_emergency": [],
+      "source": null
+    }
+  ]
+}

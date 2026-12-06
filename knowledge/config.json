@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "premise_cf_threshold": 0.2,
+  "stop_cf_threshold": 0.8,
+  "stop_margin_threshold": 0.2,
+  "min_conclusion_cf": 0.35,
+  "max_questions": 10,
+  "session_ttl_seconds": 1800,
+  "max_sessions": 1000
+}

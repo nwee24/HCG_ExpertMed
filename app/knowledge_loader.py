@@ -173,6 +173,7 @@ def _validate_rule_common(
     condition_any: list[str],
     condition_not: list[str],
     source: Optional[SourceRef],
+    evidence: str,
     known_premises: set[str],
     errors: list[str],
     label: str,
@@ -180,6 +181,11 @@ def _validate_rule_common(
     """Kiểm tra phần dùng chung cho ProductionRule và RedFlagRule."""
     if not _is_valid_source(source):
         errors.append(f"{label} '{rule_id}' thiếu source hợp lệ (title và url http/https)")
+
+    if not evidence or not evidence.strip():
+        errors.append(
+            f"{label} '{rule_id}' thiếu evidence (câu trích nguyên văn từ trang nguồn)"
+        )
 
     if not condition_all and not condition_any:
         errors.append(
@@ -250,6 +256,7 @@ def _validate_loaded_kb(
             rule.if_.any,
             rule.if_.not_,
             rule.source,
+            rule.evidence,
             known_premises,
             errors,
             "Luật",
@@ -280,6 +287,7 @@ def _validate_loaded_kb(
             rf.if_.any,
             rf.if_.not_,
             rf.source,
+            rf.evidence,
             known_premises,
             errors,
             "RedFlag",

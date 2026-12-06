@@ -1,0 +1,178 @@
+{
+  "version": "1.0",
+  "group_id": "ho_hap",
+  "group_name": "Hô hấp",
+  "frames": [
+    {
+      "id": "nhom_ho_hap",
+      "is_frame_class": true,
+      "name": "Nhóm bệnh hô hấp",
+      "group": "ho_hap",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": ["ho", "sot", "dau_hong", "kho_tho"],
+      "risk_level": "trung_binh",
+      "department": "Khoa Hô hấp",
+      "care_advice": [
+        "Uống nhiều nước ấm và nghỉ ngơi đầy đủ",
+        "Tránh khói thuốc lá và môi trường khói bụi"
+      ],
+      "danger_signs_urgent": [
+        "Khó thở hoặc đau ngực khi thở hoặc ho"
+      ],
+      "danger_signs_emergency": [
+        "Vật lộn để thở (thở dốc, nghẹt thở, không nói thành lời)"
+      ],
+      "source": {
+        "title": "Bronchitis - NHS",
+        "url": "https://www.nhs.uk/conditions/bronchitis/"
+      }
+    },
+    {
+      "id": "cam_lanh",
+      "is_frame_class": false,
+      "name": "Cảm lạnh thông thường",
+      "group": "ho_hap",
+      "is_a": "nhom_ho_hap",
+      "typical_symptoms": [
+        "khoi_phat_tu_tu",
+        "nghet_chay_mui",
+        "hat_hoi",
+        "dau_hong",
+        "khan_tieng",
+        "ho",
+        "met_moi"
+      ],
+      "risk_level": "thap",
+      "department": "Khoa Tai Mũi Họng / Khám bệnh",
+      "care_advice": [
+        "Súc miệng nước muối ấm làm dịu họng (không dùng cho trẻ nhỏ)",
+        "Uống nước chanh mật ong ấm (không cho trẻ dưới 12 tháng tuổi uống mật ong)",
+        "Không cho trẻ dưới 16 tuổi dùng aspirin"
+      ],
+      "danger_signs_urgent": [
+        "Sốt kéo dài hơn 3 ngày hoặc sốt rất cao kèm nóng lạnh rét run",
+        "Triệu chứng nặng lên hoặc không đỡ sau 10 ngày",
+        "Ho kéo dài hơn 3 tuần",
+        "Có bệnh nền mạn tính hoặc suy giảm miễn dịch"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Common cold - NHS",
+        "url": "https://www.nhs.uk/conditions/common-cold/"
+      }
+    },
+    {
+      "id": "cum_mua",
+      "is_frame_class": false,
+      "name": "Cúm mùa",
+      "group": "ho_hap",
+      "is_a": "nhom_ho_hap",
+      "typical_symptoms": [
+        "khoi_phat_dot_ngot",
+        "sot_cao_dot_ngot",
+        "dau_nhuc_co_the",
+        "met_kiet_suc",
+        "ho_khan",
+        "dau_hong",
+        "dau_dau",
+        "mat_ngu",
+        "chan_an"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Hô hấp / Nội tổng quát",
+      "care_advice": [
+        "Nghỉ ngơi, giữ ấm và uống nhiều nước đến khi nước tiểu vàng nhạt hoặc trong",
+        "Không dùng cùng lúc nhiều sản phẩm chứa paracetamol; không cho trẻ dưới 16 tuổi dùng aspirin",
+        "Cân nhắc test nhanh hoặc RT-PCR tại cơ sở y tế nếu cần khẳng định virus cúm"
+      ],
+      "danger_signs_urgent": [
+        "Cảm thấy rất mệt nặng hoặc triệu chứng không cải thiện sau 7 ngày",
+        "Thuộc nhóm nguy cơ cao (trẻ nhỏ, từ 65 tuổi trở lên, mang thai/mới sinh, bệnh nền mạn tính, suy giảm miễn dịch)"
+      ],
+      "danger_signs_emergency": [
+        "Đau ngực đột ngột",
+        "Ho ra máu"
+      ],
+      "source": {
+        "title": "Flu - NHS",
+        "url": "https://www.nhs.uk/conditions/flu/"
+      }
+    },
+    {
+      "id": "viem_phe_quan_cap",
+      "is_frame_class": false,
+      "name": "Viêm phế quản cấp",
+      "group": "ho_hap",
+      "is_a": "nhom_ho_hap",
+      "typical_symptoms": [
+        "ho",
+        "co_dom",
+        "dau_nguc",
+        "kho_tho",
+        "dau_hong",
+        "nghet_chay_mui",
+        "sot"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Hô hấp",
+      "care_advice": [
+        "Che miệng mũi bằng khăn giấy khi ho/hắt hơi và rửa tay thường xuyên bằng xà phòng",
+        "Nghỉ ngơi tại nhà nếu sốt hoặc quá mệt không sinh hoạt bình thường được",
+        "Cần bác sĩ nghe phổi hoặc chụp X-quang ngực nếu sốt cao/khó thở để loại trừ viêm phổi"
+      ],
+      "danger_signs_urgent": [
+        "Ho kéo dài hơn 3 tuần không đỡ",
+        "Ho ra máu hoặc đờm lẫn máu",
+        "Quá mệt không làm được sinh hoạt thường ngày"
+      ],
+      "danger_signs_emergency": [
+        "Môi hoặc da chuyển rất nhợt, xanh tím hoặc xám",
+        "Lú lẫn đột ngột",
+        "Không đánh thức được trẻ nhỏ hoặc trẻ mềm nhũn"
+      ],
+      "source": {
+        "title": "Bronchitis - NHS",
+        "url": "https://www.nhs.uk/conditions/bronchitis/"
+      }
+    },
+    {
+      "id": "viem_phoi",
+      "is_frame_class": false,
+      "name": "Viêm phổi",
+      "group": "ho_hap",
+      "is_a": "nhom_ho_hap",
+      "typical_symptoms": [
+        "ho",
+        "co_dom",
+        "kho_tho",
+        "sot",
+        "dau_nguc",
+        "dau_nhuc_co_the",
+        "met_kiet_suc",
+        "chan_an",
+        "tho_kho_khe",
+        "lu_lan"
+      ],
+      "risk_level": "cao",
+      "department": "Khoa Hô hấp",
+      "care_advice": [
+        "Không tự ý dùng thuốc giảm ho vì phản xạ ho giúp tống xuất dịch nhiễm trùng",
+        "Chụp X-quang ngực và làm xét nghiệm máu/đờm theo chỉ định bác sĩ để xác định chẩn đoán",
+        "Nếu được kê kháng sinh, cần uống đủ liệu trình và liên hệ bác sĩ nếu không đỡ sau 2–3 ngày"
+      ],
+      "danger_signs_urgent": [
+        "Ho kéo dài tới 3 tuần hoặc khạc đờm màu vàng/xanh",
+        "Nhóm nguy cơ dễ trở nặng (trên 65 tuổi, trẻ nhỏ, bệnh tim mạch hoặc phổi mạn tính) cần đi khám sớm"
+      ],
+      "danger_signs_emergency": [
+        "Da, môi hoặc lưỡi nhợt nhạt, xanh tím hoặc nổi vân loang",
+        "Ho ra máu",
+        "Lú lẫn đột ngột hoặc không đánh thức được trẻ nhỏ"
+      ],
+      "source": {
+        "title": "Pneumonia - NHS",
+        "url": "https://www.nhs.uk/conditions/pneumonia/"
+      }
+    }
+  ]
+}

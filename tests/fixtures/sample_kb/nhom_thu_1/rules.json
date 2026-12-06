@@ -20,6 +20,7 @@
         "title": "Sample Rule Source",
         "url": "https://example.org/rule1"
       },
+      "evidence": "Sample symptoms A and B.",
       "status": "draft"
     },
     {
@@ -40,6 +41,7 @@
         "title": "Sample Rule Source",
         "url": "https://example.org/rule2"
       },
+      "evidence": "Sample intermediate rule evidence.",
       "status": "draft"
     }
   ]
