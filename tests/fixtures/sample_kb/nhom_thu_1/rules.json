@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "group": "nhom_thu_1",
+  "rules": [
+    {
+      "id": "R_T1_INT_01",
+      "name": "Fact trung gian giả 1",
+      "if": {
+        "all": ["tc_a", "tc_b"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "intermediate",
+        "fact_id": "trung_gian_1"
+      },
+      "cf": 0.65,
+      "priority": 5,
+      "source": {
+        "title": "Sample Rule Source",
+        "url": "https://example.org/rule1"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "R_T1_01",
+      "name": "Suy ra bệnh giả 1",
+      "if": {
+        "all": ["trung_gian_1"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "benh_gia_1"
+      },
+      "cf": 0.70,
+      "priority": 6,
+      "source": {
+        "title": "Sample Rule Source",
+        "url": "https://example.org/rule2"
+      },
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "symptoms": [
+    {
+      "id": "tc_a",
+      "name": "Triệu chứng giả A",
+      "synonyms": ["triệu chứng a"],
+      "question": "Bạn có triệu chứng A không?"
+    },
+    {
+      "id": "tc_b",
+      "name": "Triệu chứng giả B",
+      "synonyms": ["triệu chứng b"],
+      "question": "Bạn có triệu chứng B không?"
+    },
+    {
+      "id": "tc_c",
+      "name": "Triệu chứng giả C",
+      "synonyms": ["triệu chứng c"],
+      "question": "Bạn có triệu chứng C không?"
+    },
+    {
+      "id": "tc_cap_cuu",
+      "name": "Triệu chứng nguy hiểm giả",
+      "synonyms": ["nguy hiểm giả"],
+      "question": "Bạn có triệu chứng nguy hiểm giả không?"
+    }
+  ]
+}

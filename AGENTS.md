@@ -1,0 +1,11 @@
+# Dự án: Hệ chuyên gia chẩn đoán bệnh (đồ án môn Hệ chuyên gia)
+- Trả lời và comment bằng tiếng Việt, từ ngữ đơn giản.
+- Python 3.10+, FastAPI, pytest. Giao diện HTML/CSS/JS thuần.
+- Tri thức nằm trong knowledge/*.json. Cấm viết cứng bệnh hay luật trong code.
+- Động cơ suy diễn tự viết, không gọi LLM hay mô hình học máy để chẩn đoán.
+- Không bịa kiến thức y khoa. Mỗi luật có source (tên tài liệu + URL) và status: draft | verified.
+- Không kê liều thuốc. Chỉ nêu hướng chăm sóc, khoa nên khám, khi nào cần cấp cứu.
+- Mọi kết quả kèm cảnh báo: chỉ tham khảo, không thay thế bác sĩ.
+- Thư mục _reference/ chỉ để đọc: không sửa, không commit, không push.
+- Trước khi code: nêu kế hoạch và chờ tôi duyệt. Sau khi code: chạy test, báo kết quả thật.
+- Không hardcode khóa bí mật. Không thêm thư viện khi chưa hỏi.

@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "defaults": {
+    "risk_level": "thap",
+    "department": "Khoa Khám bệnh mặc định",
+    "care_advice": ["Nghỉ ngơi tại nhà"],
+    "danger_signs_urgent": ["Không giảm sau 7 ngày"],
+    "danger_signs_emergency": ["Ngất xỉu đột ngột"]
+  },
+  "frames": [
+    {
+      "id": "benh_tong_quat",
+      "is_frame_class": true,
+      "name": "Bệnh tổng quát",
+      "group": null,
+      "is_a": null,
+      "typical_symptoms": [],
+      "risk_level": "thap",
+      "department": null,
+      "care_advice": ["Uống đủ nước mỗi ngày", "Không tự ý dùng thuốc quá liều"],
+      "danger_signs_urgent": ["Triệu chứng nặng lên nhanh"],
+      "danger_signs_emergency": ["Khó thở dữ dội"],
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "red_flags": [
+    {
+      "id": "RF_SAMPLE_01",
+      "name": "Cảnh báo mẫu",
+      "if": {
+        "all": ["tc_cap_cuu"],
+        "any": [],
+        "not": []
+      },
+      "message": "CẢNH BÁO MẪU: Đi cấp cứu ngay.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Sample Source",
+        "url": "https://example.org/red-flag"
+      },
+      "status": "draft"
+    }
+  ]
+}

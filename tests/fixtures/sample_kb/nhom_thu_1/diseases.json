@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "group_id": "nhom_thu_1",
+  "group_name": "Nhóm thử 1",
+  "frames": [
+    {
+      "id": "frame_nhom_1",
+      "is_frame_class": true,
+      "name": "Nhóm bệnh thử 1",
+      "group": "nhom_thu_1",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": ["tc_a"],
+      "risk_level": "trung_binh",
+      "department": "Khoa Thử 1",
+      "care_advice": ["Uống đủ nước mỗi ngày", "Giữ ấm cơ thể"],
+      "danger_signs_urgent": ["Sốt cao kéo dài"],
+      "danger_signs_emergency": ["Tím tái"],
+      "source": {
+        "title": "Sample Group 1",
+        "url": "https://example.org/group1"
+      }
+    },
+    {
+      "id": "benh_gia_1",
+      "is_frame_class": false,
+      "name": "Bệnh giả 1",
+      "group": "nhom_thu_1",
+      "is_a": "frame_nhom_1",
+      "typical_symptoms": ["tc_a", "tc_b"],
+      "risk_level": null,
+      "department": null,
+      "care_advice": ["Giữ ấm cơ thể", "Theo dõi thân nhiệt"],
+      "danger_signs_urgent": ["Sốt cao kéo dài", "Mệt lả nhiều"],
+      "danger_signs_emergency": ["Khó thở dữ dội", "Lú lẫn đột ngột"],
+      "source": {
+        "title": "Sample Disease 1",
+        "url": "https://example.org/disease1"
+      }
+    }
+  ]
+}

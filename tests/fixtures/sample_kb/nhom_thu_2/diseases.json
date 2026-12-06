@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "group_id": "nhom_thu_2",
+  "group_name": "Nhóm thử 2",
+  "frames": [
+    {
+      "id": "frame_nhom_2",
+      "is_frame_class": true,
+      "name": "Nhóm bệnh thử 2",
+      "group": "nhom_thu_2",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": ["tc_c"],
+      "risk_level": null,
+      "department": null,
+      "care_advice": [],
+      "danger_signs_urgent": [],
+      "danger_signs_emergency": [],
+      "source": null
+    },
+    {
+      "id": "benh_gia_2",
+      "is_frame_class": false,
+      "name": "Bệnh giả 2",
+      "group": "nhom_thu_2",
+      "is_a": "frame_nhom_2",
+      "typical_symptoms": ["tc_c"],
+      "risk_level": null,
+      "department": null,
+      "care_advice": ["Ăn nhẹ"],
+      "danger_signs_urgent": [],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Sample Disease 2",
+        "url": "https://example.org/disease2"
+      }
+    }
+  ]
+}

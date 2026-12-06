@@ -1,0 +1,349 @@
+"""Kiểm thử nạp động cơ sở tri thức, kế thừa Frame và bộ kiểm tra validate."""
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from app.knowledge_loader import KnowledgeValidationError, load_and_validate
+
+FIXTURE_KB = Path(__file__).parent / "fixtures" / "sample_kb"
+
+
+def _copy_fixture_kb(tmp_path: Path) -> Path:
+    """Sao chép cơ sở tri thức giả sang thư mục tạm để test từng ca lỗi."""
+    target = tmp_path / "kb"
+    shutil.copytree(FIXTURE_KB, target)
+    return target
+
+
+def _mutate_json(path: Path, modifier) -> None:
+    """Đọc, sửa và ghi lại tệp JSON trong thư mục test tạm."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    modifier(data)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def test_load_valid_fixture_kb_and_dynamic_groups():
+    kb, result = load_and_validate(FIXTURE_KB, strict=True)
+
+    assert result.is_valid is True
+    assert result.errors == []
+    assert result.warnings == []
+    assert set(kb.groups.keys()) == {"nhom_thu_1", "nhom_thu_2"}
+    assert set(kb.symptoms.keys()) == {"tc_a", "tc_b", "tc_c", "tc_cap_cuu"}
+    assert len(kb.rules) == 3
+    assert len(kb.red_flags) == 1
+
+
+def test_frame_inheritance_merges_lists_and_falls_back_to_defaults():
+    kb, result = load_and_validate(FIXTURE_KB, strict=True)
+    assert result.is_valid is True
+
+    # benh_gia_1 kế thừa risk_level, department từ frame_nhom_1; gộp cha + con và khử trùng
+    f1 = kb.frames["benh_gia_1"]
+    assert f1.inheritance_chain == ["benh_tong_quat", "frame_nhom_1", "benh_gia_1"]
+    assert f1.risk_level == "trung_binh"
+    assert f1.department == "Khoa Thử 1"
+    assert f1.care_advice == [
+        "Uống đủ nước mỗi ngày",
+        "Không tự ý dùng thuốc quá liều",
+        "Giữ ấm cơ thể",
+        "Theo dõi thân nhiệt",
+    ]
+    assert f1.danger_signs_urgent == [
+        "Triệu chứng nặng lên nhanh",
+        "Sốt cao kéo dài",
+        "Mệt lả nhiều",
+    ]
+    assert f1.danger_signs_emergency == [
+        "Khó thở dữ dội",
+        "Tím tái",
+        "Lú lẫn đột ngột",
+    ]
+
+    # benh_gia_2 fallback department từ defaults (vì benh_tong_quat và frame_nhom_2 đều null)
+    f2 = kb.frames["benh_gia_2"]
+    assert f2.department == "Khoa Khám bệnh mặc định"
+    assert f2.risk_level == "thap"
+
+
+def test_dynamic_third_group_discovered_without_code_change(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    grp3 = kb_dir / "nhom_thu_3"
+    grp3.mkdir()
+    (grp3 / "diseases.json").write_text(
+        json.dumps(
+            {
+                "version": "1.0",
+                "group_id": "nhom_thu_3",
+                "group_name": "Nhóm thử 3",
+                "frames": [
+                    {
+                        "id": "benh_gia_3",
+                        "is_frame_class": False,
+                        "name": "Bệnh giả 3",
+                        "group": "nhom_thu_3",
+                        "is_a": "benh_tong_quat",
+                        "typical_symptoms": ["tc_a"],
+                        "department": "Khoa Mới",
+                        "source": {"title": "Nguon 3", "url": "https://example.org/d3"},
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (grp3 / "rules.json").write_text(
+        json.dumps(
+            {
+                "version": "1.0",
+                "group": "nhom_thu_3",
+                "rules": [
+                    {
+                        "id": "R_T3_01",
+                        "name": "Luật giả 3",
+                        "if": {"all": ["tc_a"], "any": [], "not": []},
+                        "then": {"type": "disease", "fact_id": "benh_gia_3"},
+                        "cf": 0.5,
+                        "source": {"title": "Nguon R3", "url": "https://example.org/r3"},
+                        "status": "draft",
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    kb, result = load_and_validate(kb_dir, strict=True)
+    assert result.is_valid is True
+    assert "nhom_thu_3" in kb.groups
+    assert kb.groups["nhom_thu_3"].department == "Khoa Khám bệnh mặc định"
+    assert kb.frames["benh_gia_3"].department == "Khoa Mới"
+
+
+def test_validate_detects_duplicate_ids(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"].append({**d["rules"][0], "id": "R_T1_01"}),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("Trùng rule id 'R_T1_01'" in err for err in result.errors)
+
+
+def test_validate_detects_rule_cycle(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"].extend(
+            [
+                {
+                    "id": "R_CYC_1",
+                    "name": "Chu trình 1",
+                    "if": {"all": ["tg_y"], "any": [], "not": []},
+                    "then": {"type": "intermediate", "fact_id": "tg_x"},
+                    "cf": 0.5,
+                    "source": {"title": "Src", "url": "https://example.org/c1"},
+                    "status": "draft",
+                },
+                {
+                    "id": "R_CYC_2",
+                    "name": "Chu trình 2",
+                    "if": {"all": ["tg_x"], "any": [], "not": []},
+                    "then": {"type": "intermediate", "fact_id": "tg_y"},
+                    "cf": 0.5,
+                    "source": {"title": "Src", "url": "https://example.org/c2"},
+                    "status": "draft",
+                },
+            ]
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("chu trình phụ thuộc" in err.lower() for err in result.errors)
+
+
+def test_validate_detects_missing_source(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("source", None),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("thiếu source" in err.lower() for err in result.errors)
+
+
+def test_validate_rejects_rule_with_empty_all_and_any(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__(
+            "if", {"all": [], "any": [], "not": ["tc_c"]}
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("'all' và 'any' không được đồng thời rỗng" in err for err in result.errors)
+
+
+def test_validate_warns_when_diagnostic_rule_uses_not(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__(
+            "if", {"all": ["tc_c"], "any": [], "not": ["tc_a"]}
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir, strict=True)
+    assert result.is_valid is True
+    assert result.errors == []
+    assert any("đang dùng 'not'" in w for w in result.warnings)
+
+
+def test_validate_detects_bad_reference_and_strict_raises(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__(
+            "if", {"all": ["khong_ton_tai"], "any": [], "not": []}
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("khong_ton_tai" in err for err in result.errors)
+
+    with pytest.raises(KnowledgeValidationError):
+        load_and_validate(kb_dir, strict=True)
+
+
+def test_validate_rejects_non_ascii_symptom_id(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "symptoms.json",
+        lambda d: d["symptoms"].append(
+            {
+                "id": "sốt_cao",
+                "name": "Sốt cao",
+                "synonyms": ["sốt cao"],
+                "question": "Bạn có sốt cao không?",
+            }
+        ),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("snake_case" in err for err in result.errors)
+
+
+def test_validate_detects_frame_is_a_cycle(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "diseases.json",
+        lambda d: d["frames"][0].__setitem__("is_a", "benh_gia_1"),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("vòng lặp kế thừa Frame" in err for err in result.errors)
+
+
+def test_validate_rejects_rule_cf_out_of_range(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("cf", 1.2),
+    )
+    _, result_high = load_and_validate(kb_dir)
+    assert result_high.is_valid is False
+    assert any("nằm ngoài [-1.0, 1.0]" in err for err in result_high.errors)
+
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("cf", -1.5),
+    )
+    _, result_low = load_and_validate(kb_dir)
+    assert result_low.is_valid is False
+    assert any("nằm ngoài [-1.0, 1.0]" in err for err in result_low.errors)
+
+
+def test_validate_detects_duplicate_frame_id_across_groups(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "diseases.json",
+        lambda d: d["frames"].append({**d["frames"][1], "id": "benh_gia_1"}),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("Trùng frame id 'benh_gia_1'" in err for err in result.errors)
+
+
+def test_validate_rejects_invalid_then_type(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0]["then"].__setitem__("type", "invalid_type"),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert len(result.errors) >= 1
+
+
+def test_validate_rejects_disease_consequence_without_disease_frame(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0]["then"].__setitem__("fact_id", "benh_khong_ton_tai"),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("benh_khong_ton_tai" in err and "không tồn tại" in err for err in result.errors)
+
+    # Trỏ tới frame lớp (is_frame_class=True) cũng không hợp lệ làm kết luận bệnh
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0]["then"].__setitem__("fact_id", "frame_nhom_1"),
+    )
+    _, result_class = load_and_validate(kb_dir)
+    assert result_class.is_valid is False
+    assert any("frame_nhom_1" in err for err in result_class.errors)
+
+
+def test_validate_rejects_premise_not_symptom_and_not_produced_by_any_rule(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path)
+    # Tham chiếu trung gian chưa có luật sinh
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("if", {"all": ["fact_chua_sinh"], "any": [], "not": []}),
+    )
+
+    _, result = load_and_validate(kb_dir)
+    assert result.is_valid is False
+    assert any("fact_chua_sinh" in err and "chưa được khai báo" in err for err in result.errors)
+
+    # Tham chiếu một disease frame tồn tại nhưng KHÔNG có luật nào sinh ra nó
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"].clear(),
+    )
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"][1].__setitem__("if", {"all": ["trung_gian_1", "benh_gia_2"], "any": [], "not": []}),
+    )
+    _, result_unproduced = load_and_validate(kb_dir)
+    assert result_unproduced.is_valid is False
+    assert any("benh_gia_2" in err and "chưa được khai báo" in err for err in result_unproduced.errors)

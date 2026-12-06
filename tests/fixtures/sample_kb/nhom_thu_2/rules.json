@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "group": "nhom_thu_2",
+  "rules": [
+    {
+      "id": "R_T2_01",
+      "name": "Suy ra bệnh giả 2",
+      "if": {
+        "all": ["tc_c"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "benh_gia_2"
+      },
+      "cf": 0.60,
+      "priority": 5,
+      "source": {
+        "title": "Sample Rule 2",
+        "url": "https://example.org/rule3"
+      },
+      "status": "draft"
+    }
+  ]
+}
