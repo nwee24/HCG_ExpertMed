@@ -15,6 +15,7 @@ class EngineConfig(BaseModel):
     min_conclusion_cf: float = 0.35
     max_questions: int = 10
     session_ttl_seconds: int = 1800
+    max_sessions: int = 1000
 
 
 class SourceRef(BaseModel):

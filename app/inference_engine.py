@@ -1,11 +1,18 @@
 """Động cơ suy diễn: CF, giải quyết xung đột và suy diễn tiến theo tầng DAG."""
 
 from collections import defaultdict
-from typing import Optional, Union
+from dataclasses import dataclass, field
+from typing import Literal, Optional, Union
 
 from pydantic import BaseModel, Field
 
-from app.schemas import ProductionRule, RedFlagRule
+from app.schemas import (
+    EngineConfig,
+    ProductionRule,
+    RedFlagRule,
+    ResolvedDiseaseFrame,
+    Symptom,
+)
 from app.working_memory import InferenceTraceStep, WorkingMemory
 
 RuleLike = Union[ProductionRule, RedFlagRule]
@@ -33,6 +40,39 @@ class ForwardChainResult(BaseModel):
     red_flags: list[RedFlagAlert] = Field(default_factory=list)
     diseases: list[DiseaseCandidate] = Field(default_factory=list)
     used_draft: bool = False
+
+
+class MissingSymptomChoice(BaseModel):
+    """Triệu chứng ứng viên tốt nhất cho một mục tiêu kèm điểm ưu tiên."""
+
+    sym_id: str
+    score: tuple[int, int, int]
+
+
+class BackwardQuestion(BaseModel):
+    """Câu hỏi đơn (1 symptom_id) được chọn bởi suy diễn lùi."""
+
+    symptom_id: str
+    question: str
+    goal_disease: str
+    why: str
+
+
+class ConclusionResult(BaseModel):
+    """Kết quả kết luận cuối cùng sau khi lọc theo min_conclusion_cf."""
+
+    diseases: list[DiseaseCandidate] = Field(default_factory=list)
+    insufficient_evidence: bool = True
+    message: Optional[str] = None
+
+
+@dataclass
+class _SymptomCollectInfo:
+    """Thông tin tổng hợp tạm cho một triệu chứng thiếu trong cây luật."""
+
+    polarities: set[str] = field(default_factory=set)
+    rule_count: int = 0
+    max_priority: int = 0
 
 
 def combine_cf(cf1: float, cf2: float) -> float:
@@ -259,3 +299,330 @@ def forward_chain(
         diseases=diseases,
         used_draft=used_draft,
     )
+
+
+def apply_user_answer(
+    wm: WorkingMemory,
+    symptom_id: str,
+    answer: Literal["yes", "no", "unknown"],
+) -> None:
+    """Ghi câu trả lời suy diễn lùi vào bộ nhớ làm việc và đánh dấu đã hỏi."""
+    answer_cf_map = {"yes": 1.0, "no": -1.0, "unknown": 0.0}
+    if answer not in answer_cf_map:
+        raise ValueError(f"Câu trả lời không hợp lệ: {answer}")
+    wm.set_fact(
+        symptom_id,
+        answer_cf_map[answer],
+        fact_type="symptom",
+        source_type="user",
+    )
+    wm.mark_asked(symptom_id)
+
+
+def conclude(
+    forward_result: ForwardChainResult,
+    config: EngineConfig,
+) -> ConclusionResult:
+    """Lọc các bệnh đạt ngưỡng min_conclusion_cf; báo không đủ cơ sở nếu rỗng."""
+    qualified = [
+        item for item in forward_result.diseases if item.cf >= config.min_conclusion_cf
+    ]
+    qualified.sort(key=lambda item: (-item.cf, item.fact_id))
+    if not qualified:
+        return ConclusionResult(
+            diseases=[],
+            insufficient_evidence=True,
+            message=(
+                "Không đủ cơ sở để gợi ý bệnh cụ thể. "
+                "Vui lòng đến cơ sở y tế để được bác sĩ thăm khám trực tiếp."
+            ),
+        )
+    return ConclusionResult(
+        diseases=qualified,
+        insufficient_evidence=False,
+        message=None,
+    )
+
+
+def should_stop_asking(
+    wm: WorkingMemory,
+    diseases: list[DiseaseCandidate],
+    config: EngineConfig,
+) -> bool:
+    """Kiểm tra điều kiện dừng hỏi suy diễn lùi theo ngưỡng cấu hình."""
+    if len(wm.asked_symptoms) >= config.max_questions:
+        return True
+    if diseases:
+        cf1 = diseases[0].cf
+        cf2 = diseases[1].cf if len(diseases) > 1 else 0.0
+        if (
+            cf1 >= config.stop_cf_threshold
+            and round(cf1 - cf2, 9) >= config.stop_margin_threshold
+        ):
+            return True
+    return False
+
+
+def _collect_rule_tree_all_facts(
+    goal_id: str,
+    rules_by_target: dict[str, list[ProductionRule]],
+    symptoms: dict[str, Symptom],
+    visited: set[str],
+) -> set[str]:
+    """Thu thập toàn bộ symptom_id xuất hiện trong cây luật của một bệnh."""
+    if goal_id in visited:
+        return set()
+    next_visited = visited | {goal_id}
+    found: set[str] = set()
+    for rule in rules_by_target.get(goal_id, []):
+        for fact_id in _rule_premises(rule):
+            if fact_id in symptoms:
+                found.add(fact_id)
+            else:
+                found.update(
+                    _collect_rule_tree_all_facts(
+                        fact_id, rules_by_target, symptoms, next_visited
+                    )
+                )
+    return found
+
+
+def select_related_candidate_goals(
+    wm: WorkingMemory,
+    rules: list[ProductionRule],
+    frames: dict[str, ResolvedDiseaseFrame],
+    symptoms: dict[str, Symptom],
+    config: EngineConfig,
+) -> list[str]:
+    """Chỉ chọn các bệnh ứng viên có liên quan tới triệu chứng đã có."""
+    positive_facts = {
+        fact_id
+        for fact_id, state in wm.facts.items()
+        if state.cf > config.premise_cf_threshold
+    }
+    if not positive_facts:
+        return []
+
+    rules_by_target: dict[str, list[ProductionRule]] = defaultdict(list)
+    for rule in rules:
+        rules_by_target[rule.then.fact_id].append(rule)
+
+    candidates: list[tuple[str, float, int]] = []
+    for frame in frames.values():
+        if frame.is_frame_class:
+            continue
+        cf_now = wm.get_cf(frame.id, default=0.0)
+        if cf_now <= -0.5:
+            continue
+        tree_symptoms = _collect_rule_tree_all_facts(
+            frame.id, rules_by_target, symptoms, set()
+        )
+        related_set = set(frame.typical_symptoms) | tree_symptoms
+        matched_count = len(positive_facts & related_set)
+        if cf_now > 0.0 or matched_count > 0:
+            candidates.append((frame.id, cf_now, matched_count))
+
+    candidates.sort(key=lambda item: (-item[1], -item[2], item[0]))
+    return [item[0] for item in candidates]
+
+
+def rule_is_blocked(
+    rule: ProductionRule,
+    wm: WorkingMemory,
+    threshold: float = 0.2,
+) -> bool:
+    """Luật chỉ bị khóa khi dữ liệu người dùng mâu thuẫn trực tiếp (unknown 0.0 không khóa)."""
+    for fact_id in rule.if_.all:
+        if (
+            wm.get_source(fact_id) == "user"
+            and wm.get_cf(fact_id, default=0.0) < -threshold
+        ):
+            return True
+    for fact_id in rule.if_.not_:
+        if (
+            wm.get_source(fact_id) == "user"
+            and wm.get_cf(fact_id, default=0.0) > threshold
+        ):
+            return True
+    return False
+
+
+def collect_rule_symptoms(
+    goal_id: str,
+    wm: WorkingMemory,
+    rules: list[ProductionRule],
+    symptoms: dict[str, Symptom],
+    visited: set[str],
+    threshold: float = 0.2,
+) -> dict[str, _SymptomCollectInfo]:
+    """Thu thập triệu chứng chưa hỏi và chưa do người dùng nhập trong cây luật goal_id."""
+    if goal_id in visited:
+        return {}
+    next_visited = visited | {goal_id}
+
+    collected: dict[str, _SymptomCollectInfo] = {}
+    for rule in rules:
+        if rule.then.fact_id != goal_id:
+            continue
+        if rule_is_blocked(rule, wm, threshold=threshold):
+            continue
+
+        rule_sign = 1 if rule.cf >= 0.0 else -1
+        branches = [
+            (rule.if_.all, 1),
+            (rule.if_.any, 1),
+            (rule.if_.not_, -1),
+        ]
+        for fact_list, branch_sign in branches:
+            polarity = "+" if (rule_sign * branch_sign) > 0 else "-"
+            for fact_id in fact_list:
+                if fact_id in symptoms:
+                    unasked = (
+                        fact_id not in wm.asked_symptoms
+                        and wm.get_source(fact_id) != "user"
+                    )
+                    if unasked:
+                        info = collected.setdefault(fact_id, _SymptomCollectInfo())
+                        info.polarities.add(polarity)
+                        info.rule_count += 1
+                        if rule.priority > info.max_priority:
+                            info.max_priority = rule.priority
+                else:
+                    sub = collect_rule_symptoms(
+                        fact_id, wm, rules, symptoms, next_visited, threshold
+                    )
+                    for sub_sym, sub_info in sub.items():
+                        info = collected.setdefault(sub_sym, _SymptomCollectInfo())
+                        info.polarities.update(sub_info.polarities)
+                        info.rule_count += sub_info.rule_count
+                        if sub_info.max_priority > info.max_priority:
+                            info.max_priority = sub_info.max_priority
+    return collected
+
+
+def find_missing_symptom_for_goal(
+    goal_id: str,
+    wm: WorkingMemory,
+    rules: list[ProductionRule],
+    symptoms: dict[str, Symptom],
+    visited: set[str],
+    top_two_goals: list[str],
+    config: EngineConfig,
+) -> Optional[MissingSymptomChoice]:
+    """Tìm triệu chứng thiếu tốt nhất cho goal, ưu tiên phân biệt 2 bệnh đứng đầu."""
+    threshold = config.premise_cf_threshold
+    candidates = collect_rule_symptoms(
+        goal_id, wm, rules, symptoms, visited, threshold=threshold
+    )
+    if not candidates:
+        return None
+
+    map_top1 = (
+        collect_rule_symptoms(
+            top_two_goals[0], wm, rules, symptoms, set(), threshold=threshold
+        )
+        if len(top_two_goals) >= 1
+        else {}
+    )
+    map_top2 = (
+        collect_rule_symptoms(
+            top_two_goals[1], wm, rules, symptoms, set(), threshold=threshold
+        )
+        if len(top_two_goals) >= 2
+        else {}
+    )
+
+    ranked: list[MissingSymptomChoice] = []
+    for sym_id, info in candidates.items():
+        in_top1 = sym_id in map_top1
+        in_top2 = sym_id in map_top2
+        is_discriminating = 0
+        if len(top_two_goals) >= 2:
+            if in_top1 != in_top2:
+                is_discriminating = 1
+            elif in_top1 and in_top2 and map_top1[sym_id].polarities != map_top2[sym_id].polarities:
+                is_discriminating = 1
+
+        ranked.append(
+            MissingSymptomChoice(
+                sym_id=sym_id,
+                score=(is_discriminating, info.rule_count, info.max_priority),
+            )
+        )
+
+    ranked.sort(
+        key=lambda item: (
+            -item.score[0],
+            -item.score[1],
+            -item.score[2],
+            item.sym_id,
+        )
+    )
+    return ranked[0]
+
+
+def backward_next_question(
+    wm: WorkingMemory,
+    rules: list[ProductionRule],
+    frames: dict[str, ResolvedDiseaseFrame],
+    symptoms: dict[str, Symptom],
+    diseases: list[DiseaseCandidate],
+    config: EngineConfig,
+    include_draft: bool = False,
+) -> Optional[BackwardQuestion]:
+    """Chọn đúng 1 câu hỏi (1 symptom_id) tiếp theo theo suy diễn lùi."""
+    if should_stop_asking(wm, diseases, config):
+        return None
+
+    active_rules = [
+        rule for rule in rules if rule.status == "verified" or include_draft
+    ]
+    goals = select_related_candidate_goals(wm, active_rules, frames, symptoms, config)
+    if not goals:
+        return None
+
+    top_two = (
+        [item.fact_id for item in diseases[:2]]
+        if len(diseases) >= 2
+        else goals[:2]
+    )
+
+    top2_choices: list[tuple[int, str, MissingSymptomChoice]] = []
+    for rank, goal_id in enumerate(top_two):
+        choice = find_missing_symptom_for_goal(
+            goal_id, wm, active_rules, symptoms, set(), top_two, config
+        )
+        if choice is not None:
+            top2_choices.append((rank, goal_id, choice))
+
+    if top2_choices:
+        top2_choices.sort(
+            key=lambda item: (
+                -item[2].score[0],
+                -item[2].score[1],
+                -item[2].score[2],
+                item[2].sym_id,
+                item[0],
+            )
+        )
+        _, chosen_goal, chosen = top2_choices[0]
+        return BackwardQuestion(
+            symptom_id=chosen.sym_id,
+            question=symptoms[chosen.sym_id].question,
+            goal_disease=chosen_goal,
+            why=f"Phân biệt / kiểm chứng khả năng {frames[chosen_goal].name}",
+        )
+
+    for goal_id in goals:
+        choice = find_missing_symptom_for_goal(
+            goal_id, wm, active_rules, symptoms, set(), top_two, config
+        )
+        if choice is not None:
+            return BackwardQuestion(
+                symptom_id=choice.sym_id,
+                question=symptoms[choice.sym_id].question,
+                goal_disease=goal_id,
+                why=f"Kiểm chứng khả năng {frames[goal_id].name}",
+            )
+
+    return None
