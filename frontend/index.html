@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpertMed — Hệ chuyên gia sàng lọc triệu chứng</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>ExpertMed — Hỗ trợ sàng lọc triệu chứng</h1>
+      <a class="nav-link" href="/admin">Trang quản trị tri thức</a>
+    </header>
+
+    <div class="disclaimer-banner" id="disclaimerBox">
+      Cảnh báo: Kết quả chỉ tham khảo, không thay thế bác sĩ, không kê đơn hay liều thuốc.
+    </div>
+
+    <section class="card">
+      <h2>1. Nhập triệu chứng của bạn</h2>
+      <label for="symptomText">Mô tả ngắn bằng tiếng Việt (tối đa 2000 ký tự):</label>
+      <textarea id="symptomText" rows="3" maxlength="2000" placeholder="Ví dụ: đau một bên đầu kiểu mạch đập, buồn nôn, sợ ánh sáng"></textarea>
+
+      <div style="margin-top: 12px;">
+        <label for="symptomSearch">Hoặc chọn thêm triệu chứng từ danh sách (tối đa 50):</label>
+        <input id="symptomSearch" type="text" placeholder="Tìm nhanh triệu chứng..." />
+        <div id="symptomPicker" class="symptom-picker"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnDiagnose" class="btn-primary" type="button">Phân tích triệu chứng</button>
+        <button id="btnReset" class="btn-secondary" type="button">Làm lại</button>
+      </div>
+      <p id="errorBanner" class="muted hidden" style="color: #b91c1c; margin-top: 8px;"></p>
+    </section>
+
+    <section id="redFlagSection" class="red-flag-box hidden"></section>
+
+    <section id="questionSection" class="card hidden">
+      <h2>2. Hỏi thêm để làm rõ</h2>
+      <p id="questionCounter" class="muted"></p>
+      <p id="questionText" style="font-size: 1.05rem; font-weight: 600;"></p>
+      <div class="btn-row">
+        <button id="btnYes" class="btn-primary" type="button">Có</button>
+        <button id="btnNo" class="btn-secondary" type="button">Không</button>
+        <button id="btnUnknown" class="btn-secondary" type="button">Không rõ</button>
+        <button id="btnFinish" class="btn-danger" type="button">Kết thúc và xem kết quả</button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <h2 style="margin: 0;">3. Kết quả tham khảo</h2>
+        <span id="unverifiedBadge" class="badge badge-draft hidden">chưa kiểm duyệt</span>
+      </div>
+      <p id="insufficientBox" class="muted hidden" style="margin-top: 10px;"></p>
+      <div id="diseasesContainer" style="margin-top: 12px;"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
