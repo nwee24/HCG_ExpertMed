@@ -38,6 +38,8 @@
   const errorBanner = document.getElementById("errorBanner");
 
   const confirmChipsContainer = document.getElementById("confirmChipsContainer");
+  const thirdPersonStep2 = document.getElementById("thirdPersonStep2");
+  const vagueNoticeStep2 = document.getElementById("vagueNoticeStep2");
   const ignoredContainer = document.getElementById("ignoredContainer");
   const suggestedContainer = document.getElementById("suggestedContainer");
   const unrecognizedContainer = document.getElementById("unrecognizedContainer");
@@ -53,6 +55,8 @@
   const btnFinish = document.getElementById("btnFinish");
 
   const unverifiedBadge = document.getElementById("unverifiedBadge");
+  const priorityEmergencyNote = document.getElementById("priorityEmergencyNote");
+  const thirdPersonStep4 = document.getElementById("thirdPersonStep4");
   const insufficientBox = document.getElementById("insufficientBox");
   const diseasesContainer = document.getElementById("diseasesContainer");
   const btnPrint = document.getElementById("btnPrint");
@@ -276,6 +280,20 @@
     pendingConfirmed = { ...(data.confirmed_symptoms || {}) };
     renderRedFlags(data.red_flags || []);
 
+    if (data.third_person_notice) {
+      thirdPersonStep2.textContent = data.third_person_notice;
+      thirdPersonStep2.classList.remove("hidden");
+    } else {
+      thirdPersonStep2.classList.add("hidden");
+    }
+
+    if (data.vague_notice) {
+      vagueNoticeStep2.textContent = data.vague_notice;
+      vagueNoticeStep2.classList.remove("hidden");
+    } else {
+      vagueNoticeStep2.classList.add("hidden");
+    }
+
     const drawStep2 = () => {
       clearChildren(confirmChipsContainer);
       clearChildren(ignoredContainer);
@@ -437,6 +455,27 @@
     return "Mức độ phù hợp: Thấp (tham khảo)";
   }
 
+  function renderCollapsibleWatchBox(parent, title, items) {
+    if (!items || items.length === 0) return;
+    const details = document.createElement("details");
+    details.className = "neutral-watch-box";
+    const summary = createEl("summary", null);
+    summary.style.cursor = "pointer";
+    summary.style.fontWeight = "600";
+    summary.style.display = "inline-flex";
+    summary.style.alignItems = "center";
+    summary.style.gap = "6px";
+    summary.appendChild(createSvgIcon("info"));
+    summary.appendChild(createEl("span", title));
+    details.appendChild(summary);
+
+    const ul = document.createElement("ul");
+    ul.style.margin = "8px 0 0 20px";
+    items.forEach((line) => ul.appendChild(createEl("li", line)));
+    details.appendChild(ul);
+    parent.appendChild(details);
+  }
+
   function renderStep4Results(data) {
     clearChildren(diseasesContainer);
     if (data.uses_unverified_rules) {
@@ -446,9 +485,20 @@
       unverifiedBadge.classList.add("hidden");
     }
 
+    const hasRedFlags = (data.red_flags || []).length > 0;
+    priorityEmergencyNote.classList.toggle("hidden", !hasRedFlags);
+
+    if (data.third_person_notice) {
+      thirdPersonStep4.textContent = data.third_person_notice;
+      thirdPersonStep4.classList.remove("hidden");
+    } else {
+      thirdPersonStep4.classList.add("hidden");
+    }
+
     if (data.insufficient_evidence || !data.explanation || data.explanation.length === 0) {
       insufficientBox.textContent =
         data.out_of_scope_notice ||
+        data.vague_notice ||
         data.message ||
         "Không đủ cơ sở để gợi ý bệnh cụ thể. Vui lòng đến cơ sở y tế để được bác sĩ thăm khám trực tiếp.";
       insufficientBox.classList.remove("hidden");
@@ -485,20 +535,25 @@
       card.appendChild(createEl("p", cfLevelLabel(exp.cf_percent), "muted"));
       card.appendChild(createEl("p", exp.summary_text));
 
-      renderListBox(
+      renderCollapsibleWatchBox(
         card,
-        "Dấu hiệu cần gọi cấp cứu 115 ngay:",
-        exp.danger_signs_emergency,
-        "emergency-box",
-        "alert",
-        true
+        "Gọi 115 nếu xuất hiện:",
+        exp.danger_signs_emergency
       );
       renderListBox(
         card,
-        "Dấu hiệu cần đi khám sớm:",
+        "Nên đi khám sớm nếu:",
         exp.danger_signs_urgent,
         "urgent-box",
         "clock",
+        false
+      );
+      renderListBox(
+        card,
+        "Nhóm cần thận trọng hơn:",
+        exp.risk_groups,
+        "risk-group-box",
+        "info",
         false
       );
       renderListBox(

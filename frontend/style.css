@@ -513,13 +513,32 @@ button,
   margin-top: 10px;
 }
 
-.emergency-box {
+.neutral-watch-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.risk-group-box {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-fg);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.priority-notice-box {
   background: var(--danger-bg);
   border: 1px solid var(--danger-border);
   color: var(--danger-fg);
   border-radius: var(--radius-control);
-  padding: 12px 14px;
+  padding: 10px 14px;
   margin-top: 10px;
+  font-weight: 600;
 }
 
 .advice-box {
