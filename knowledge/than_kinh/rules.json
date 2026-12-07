@@ -1,0 +1,249 @@
+{
+  "version": "1.0",
+  "group": "than_kinh",
+  "rules": [
+    {
+      "id": "R_TK_MIG_01",
+      "name": "Luật lõi Đau nửa đầu Migraine (đau một bên đầu, kiểu mạch đập hoặc nặng hơn khi cử động)",
+      "if": {
+        "all": [],
+        "any": ["dau_mot_ben_dau", "dau_kieu_mach_dap", "dau_nang_khi_van_dong"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "migraine"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": [
+        "The main symptoms of a migraine attack are:",
+        "a throbbing headache – this can be severe, often on 1 side of the head and can be worse when you move around"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_MIG_02",
+      "name": "Luật phụ Đau nửa đầu Migraine (sợ ánh sáng, sợ tiếng ồn hoặc kèm buồn nôn, nôn)",
+      "if": {
+        "all": [],
+        "any": ["so_anh_sang", "so_tieng_on", "buon_non", "non_mua"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "migraine"
+      },
+      "cf": 0.5,
+      "priority": 5,
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      },
+      "evidence": [
+        "The main symptoms of a migraine attack are:",
+        "feeling or being sick (nausea and vomiting)",
+        "being very sensitive to light and sounds"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_MIG_NEG_01",
+      "name": "Giảm khả năng Migraine khi đau cả hai bên đầu và vẫn sinh hoạt bình thường (đối chiếu Đau đầu căng thẳng)",
+      "if": {
+        "all": ["dau_hai_ben_dau", "van_sinh_hoat_binh_thuong"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "migraine"
+      },
+      "cf": -0.5,
+      "priority": 7,
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      },
+      "evidence": [
+        "Common symptoms of tension headaches include:",
+        "pain on both sides of your head, face or neck",
+        "You should be able to continue doing daily activities without making the headache worse."
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_TH_01",
+      "name": "Luật lõi Đau đầu căng thẳng (đau hai bên đầu/mặt/cổ hoặc cảm giác đè ép, siết chặt)",
+      "if": {
+        "all": [],
+        "any": ["dau_hai_ben_dau", "dau_ep_siet_dau"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "dau_dau_cang_thang"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      },
+      "evidence": [
+        "Common symptoms of tension headaches include:",
+        "pain on both sides of your head, face or neck",
+        "feeling like something is pressing on your head or being tightened around it"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_TH_02",
+      "name": "Luật phụ Đau đầu căng thẳng (nhạy cảm đau khi chạm da đầu hoặc vẫn sinh hoạt bình thường)",
+      "if": {
+        "all": [],
+        "any": ["dau_cham_da_dau", "van_sinh_hoat_binh_thuong"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "dau_dau_cang_thang"
+      },
+      "cf": 0.45,
+      "priority": 5,
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      },
+      "evidence": [
+        "the affected area may feel tender and your head may hurt more when touched",
+        "You should be able to continue doing daily activities without making the headache worse."
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_TH_NEG_01",
+      "name": "Giảm khả năng Đau đầu căng thẳng khi đau một bên kèm buồn nôn hoặc sợ ánh sáng (đối chiếu Migraine)",
+      "if": {
+        "all": ["dau_mot_ben_dau"],
+        "any": ["buon_non", "so_anh_sang"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "dau_dau_cang_thang"
+      },
+      "cf": -0.5,
+      "priority": 7,
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      },
+      "evidence": [
+        "Non-urgent advice: See a GP if:",
+        "you have a throbbing pain at the front, or on 1 side of, your head",
+        "you feel sick, vomit and find light or noise painful",
+        "These can be signs of a different type of headache, such as a migraine or cluster headache ."
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_VD_01",
+      "name": "Luật lõi Chóng mặt / Rối loạn tiền đình (cảm giác quay cuồng mất thăng bằng)",
+      "if": {
+        "all": ["chong_mat_quay_cuong"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "chong_mat_tien_dinh"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Vertigo - NHS",
+        "url": "https://www.nhs.uk/conditions/vertigo/"
+      },
+      "evidence": "Vertigo feels like you or everything around you is spinning – enough to affect your balance. It's more than just feeling dizzy.",
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_VD_02",
+      "name": "Luật phụ Chóng mặt / Rối loạn tiền đình (triệu chứng tai trong kèm theo: ù tai hoặc giảm thính lực)",
+      "if": {
+        "all": [],
+        "any": ["u_tai", "giam_thinh_luc"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "chong_mat_tien_dinh"
+      },
+      "cf": 0.4,
+      "priority": 5,
+      "source": {
+        "title": "Vertigo - NHS",
+        "url": "https://www.nhs.uk/conditions/vertigo/"
+      },
+      "evidence": "Ménière's disease – a rare inner ear condition, which sometimes involves ringing in the ear ( tinnitus ) or loss of hearing",
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_MN_01",
+      "name": "Luật lõi Mất ngủ (khó ngủ, thức giấc nhiều lần ban đêm hoặc thức dậy sớm)",
+      "if": {
+        "all": [],
+        "any": ["mat_ngu", "thuc_giac_ban_dem", "thuc_day_som"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "benh_mat_ngu"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Insomnia - NHS",
+        "url": "https://www.nhs.uk/conditions/insomnia/"
+      },
+      "evidence": [
+        "You have insomnia if you regularly:",
+        "find it hard to go to sleep",
+        "wake up several times during the night",
+        "wake up early and cannot go back to sleep"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_TK_MN_02",
+      "name": "Luật phụ Mất ngủ (mệt mỏi, cáu gắt hoặc khó tập trung ban ngày)",
+      "if": {
+        "all": [],
+        "any": ["cau_gat_ban_ngay", "met_moi"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "benh_mat_ngu"
+      },
+      "cf": 0.4,
+      "priority": 5,
+      "source": {
+        "title": "Insomnia - NHS",
+        "url": "https://www.nhs.uk/conditions/insomnia/"
+      },
+      "evidence": [
+        "You have insomnia if you regularly:",
+        "still feel tired after waking up",
+        "feel tired and irritable during the day",
+        "find it difficult to concentrate during the day because you're tired"
+      ],
+      "status": "draft"
+    }
+  ]
+}

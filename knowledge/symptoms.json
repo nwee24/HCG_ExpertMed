@@ -312,7 +312,7 @@
     {
       "id": "dau_kieu_mach_dap",
       "name": "Đau đầu kiểu mạch đập",
-      "synonyms": ["đau kiểu mạch đập", "đau giật nhói", "đau nhói theo nhịp tim", "giật giật ở đầu"],
+      "synonyms": ["đau kiểu mạch đập", "kiểu mạch đập", "đau giật nhói", "đau nhói theo nhịp tim", "giật giật ở đầu"],
       "question": "Bạn có cảm giác đau giật nhói theo nhịp mạch đập ở vùng đầu không?",
       "implies": []
     },
@@ -375,7 +375,7 @@
     {
       "id": "dau_ep_siet_dau",
       "name": "Cảm giác đè ép hoặc siết chặt quanh đầu",
-      "synonyms": ["đè lên đầu", "siết chặt quanh đầu", "nặng đầu như đeo vòng siết"],
+      "synonyms": ["đè lên đầu", "siết chặt quanh đầu", "như bị siết chặt", "bị siết chặt", "nặng đầu như đeo vòng siết"],
       "question": "Bạn có cảm giác như có vật gì đè ép hoặc siết chặt quanh đầu không?",
       "implies": []
     },
@@ -417,7 +417,7 @@
     {
       "id": "thuc_giac_ban_dem",
       "name": "Thức giấc nhiều lần hoặc thao thức ban đêm",
-      "synonyms": ["thức giấc giữa đêm", "hay tỉnh giấc", "nằm thao thức", "trằn trọc cả đêm"],
+      "synonyms": ["thức giấc nhiều lần", "thức giấc giữa đêm", "hay tỉnh giấc", "nằm thao thức", "trằn trọc cả đêm"],
       "question": "Bạn có thường xuyên thức giấc nhiều lần hoặc nằm thao thức ban đêm không?",
       "implies": []
     },
@@ -431,7 +431,7 @@
     {
       "id": "cau_gat_ban_ngay",
       "name": "Cáu gắt hoặc khó tập trung ban ngày vì mệt",
-      "synonyms": ["cáu gắt ban ngày", "khó tập trung", "mệt sau thức dậy"],
+      "synonyms": ["mệt ban ngày", "cáu gắt ban ngày", "khó tập trung", "mệt sau thức dậy"],
       "question": "Bạn có thấy mệt, cáu gắt hoặc khó tập trung vào ban ngày do thiếu ngủ không?",
       "implies": []
     },

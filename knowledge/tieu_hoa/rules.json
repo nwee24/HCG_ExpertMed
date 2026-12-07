@@ -29,10 +29,10 @@
     },
     {
       "id": "R_TH_GERD_02",
-      "name": "Luật phụ Trào ngược dạ dày thực quản (nặng hơn khi nằm/sau ăn, nấc tái diễn, hôi miệng hoặc khàn tiếng)",
+      "name": "Luật phụ Trào ngược dạ dày thực quản (triệu chứng nặng hơn sau ăn, khi nằm hoặc cúi người)",
       "if": {
-        "all": [],
-        "any": ["nang_hon_khi_nam", "nac_tai_dien", "hoi_mieng", "khan_tieng"],
+        "all": ["nang_hon_khi_nam"],
+        "any": [],
         "not": []
       },
       "then": {
@@ -45,12 +45,7 @@
         "title": "Heartburn and acid reflux - NHS",
         "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
       },
-      "evidence": [
-        "a cough or hiccups that keep coming back",
-        "a hoarse voice",
-        "bad breath",
-        "Symptoms are often worse after eating, when lying down and when bending over."
-      ],
+      "evidence": "Symptoms are often worse after eating, when lying down and when bending over.",
       "status": "draft"
     },
     {

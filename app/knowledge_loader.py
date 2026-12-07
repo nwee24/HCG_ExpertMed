@@ -280,10 +280,10 @@ def _validate_loaded_kb(
             effective_source = resolved.source if resolved else frame.source
             if not _is_valid_source(effective_source):
                 errors.append(f"Bệnh '{fid}' thiếu source hợp lệ (title và url http/https)")
-        for sym_id in frame.typical_symptoms:
+        for sym_id in frame.typical_symptoms + frame.secondary_symptoms:
             if sym_id not in symptom_ids:
                 errors.append(
-                    f"Frame '{fid}' tham chiếu typical_symptoms '{sym_id}' không tồn tại"
+                    f"Frame '{fid}' tham chiếu triệu chứng '{sym_id}' không tồn tại"
                 )
 
     for group_id, group_file in group_folders.items():
@@ -343,7 +343,97 @@ def _validate_loaded_kb(
         )
 
     _warn_shared_symptoms_same_target(rules, symptom_ids, warnings)
+    common_symptoms = _compute_common_symptoms(rules, symptom_ids)
+    _warn_common_and_secondary_rules(rules, symptom_ids, common_symptoms, raw_frames, warnings)
     _detect_rule_cycles(rules, errors)
+
+
+def _compute_common_symptoms(
+    rules: list[ProductionRule],
+    symptom_ids: set[str],
+) -> set[str]:
+    """Tự động xác định symptom_id xuất hiện trong luật của >= 3 bệnh khác nhau."""
+    rules_by_target: dict[str, list[ProductionRule]] = {}
+    for rule in rules:
+        rules_by_target.setdefault(rule.then.fact_id, []).append(rule)
+
+    def collect_for_fact(fact_id: str, visited: set[str]) -> set[str]:
+        if fact_id in visited:
+            return set()
+        next_visited = visited | {fact_id}
+        found: set[str] = set()
+        for r in rules_by_target.get(fact_id, []):
+            if r.cf <= 0.0:
+                continue
+            for f in r.if_.all + r.if_.any + r.if_.not_:
+                if f in symptom_ids:
+                    found.add(f)
+                else:
+                    found.update(collect_for_fact(f, next_visited))
+        return found
+
+    sym_to_diseases: dict[str, set[str]] = {}
+    for rule in rules:
+        if rule.then.type != "disease" or rule.cf <= 0.0:
+            continue
+        disease_id = rule.then.fact_id
+        for sym_id in collect_for_fact(disease_id, set()):
+            sym_to_diseases.setdefault(sym_id, set()).add(disease_id)
+
+    return {sym_id for sym_id, diseases in sym_to_diseases.items() if len(diseases) >= 3}
+
+
+def _warn_common_and_secondary_rules(
+    rules: list[ProductionRule],
+    symptom_ids: set[str],
+    common_symptoms: set[str],
+    raw_frames: dict[str, DiseaseFrame],
+    warnings: list[str],
+) -> None:
+    """Cảnh báo luật CF > 0.35 chỉ dùng triệu chứng chung hoặc luật chỉ dùng triệu chứng có thể kèm."""
+    secondary_markers = ("you may also have", "may also get", "can also cause", "có thể kèm")
+    primary_markers = (
+        "main symptoms",
+        "symptoms include",
+        "common symptoms",
+        "symptoms of",
+        "worse after eating",
+    )
+
+    for rule in rules:
+        pos_facts = rule.if_.all + rule.if_.any
+        pos_syms = [f for f in pos_facts if f in symptom_ids]
+        has_intermediate = any(f not in symptom_ids for f in pos_facts)
+        if not pos_syms or has_intermediate:
+            continue
+
+        if rule.cf > 0.35 and all(s in common_symptoms for s in pos_syms):
+            warnings.append(
+                f"Triệu chứng chung: luật '{rule.id}' có cf={rule.cf} > 0.35 "
+                f"nhưng mọi symptom_id trong all/any ({pos_syms}) đều xuất hiện ở >= 3 bệnh."
+            )
+
+        warned_secondary = False
+        if rule.then.type == "disease":
+            frame = raw_frames.get(rule.then.fact_id)
+            if frame is not None and frame.secondary_symptoms:
+                if all(s in frame.secondary_symptoms for s in pos_syms):
+                    warnings.append(
+                        f"Triệu chứng có thể kèm: luật '{rule.id}' chỉ dùng triệu chứng "
+                        f"trong secondary_symptoms của '{frame.id}' ({pos_syms})."
+                    )
+                    warned_secondary = True
+
+        if not warned_secondary:
+            ev_text = (
+                " ".join(rule.evidence) if isinstance(rule.evidence, list) else rule.evidence
+            ).lower()
+            if any(m in ev_text for m in secondary_markers) and not any(
+                m in ev_text for m in primary_markers
+            ):
+                warnings.append(
+                    f"Triệu chứng có thể kèm: luật '{rule.id}' có evidence chỉ trích mục 'may also have'."
+                )
 
 
 def _warn_shared_symptoms_same_target(

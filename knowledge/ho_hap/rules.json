@@ -76,10 +76,10 @@
     },
     {
       "id": "R_HH_CL_02",
-      "name": "Luật phụ Cảm lạnh thông thường (khởi phát từ từ, khàn tiếng, mất vị/khứu giác hoặc tức tai mặt)",
+      "name": "Luật phụ Cảm lạnh thông thường (khởi phát từ từ hoặc khàn tiếng)",
       "if": {
         "all": [],
-        "any": ["khoi_phat_tu_tu", "khan_tieng", "mat_vi_khuu_giac", "tuc_tai_mat"],
+        "any": ["khoi_phat_tu_tu", "khan_tieng"],
         "not": []
       },
       "then": {
@@ -94,9 +94,8 @@
       },
       "evidence": [
         "Cold symptoms come on gradually over 2 to 3 days.",
-        "a hoarse voice",
-        "a loss of taste and smell",
-        "a feeling of pressure in your ears and face"
+        "The main symptoms include: a blocked or runny nose",
+        "a hoarse voice"
       ],
       "status": "draft"
     },

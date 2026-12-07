@@ -12,7 +12,13 @@
 
 **Giới hạn trần:** Không đặt bất kỳ luật nào có `|cf| > 0.85` để tránh một luật đơn lẻ chốt cứng chẩn đoán khi chưa hỏi thêm triệu chứng phân biệt.
 
-## 2. Quy tắc sử dụng điều kiện phủ định (`not`) và luật CF âm
+## 2. Nguyên tắc "triệu chứng chung" và triệu chứng "có thể kèm" (`may also have`)
+
+- **Định nghĩa triệu chứng chung (tính tự động từ dữ liệu):** Một `symptom_id` được các luật của **>= 3 bệnh khác nhau** cùng sử dụng (trực tiếp hoặc gián tiếp qua fact trung gian) là **triệu chứng chung** (không khai báo tay).
+- **Giới hạn CF cho triệu chứng chung:** Một luật chỉ dựa vào các triệu chứng chung thì **`cf <= 0.35`**. Muốn luật có **`cf > 0.35`**, phần `all`/`any` phải có ít nhất một triệu chứng đặc trưng (không phải triệu chứng chung) hoặc đi qua fact trung gian mang bằng chứng đặc trưng.
+- **Triệu chứng "có thể kèm" (`may also have`):** Các triệu chứng được trang NHS ghi ở mục *"You may also have"* / *"can also cause"* không được làm điều kiện duy nhất của một luật (không viết luật chỉ đứng riêng mình các triệu chứng này).
+
+## 3. Quy tắc sử dụng điều kiện phủ định (`not`) và luật CF âm
 
 - Không dùng trường `not` trong các luật thông thường.
 - Chỉ viết luật CF âm cho **2 cặp bệnh có căn cứ đối chiếu trực tiếp trên trang nguồn NHS**:

@@ -42,6 +42,12 @@
         "ho",
         "met_moi"
       ],
+      "secondary_symptoms": [
+        "sot",
+        "dau_nhuc_co_the",
+        "mat_vi_khuu_giac",
+        "tuc_tai_mat"
+      ],
       "risk_level": "thap",
       "department": "Khoa Tai Mũi Họng / Khám bệnh",
       "care_advice": [

@@ -1,0 +1,176 @@
+{
+  "version": "1.0",
+  "group_id": "than_kinh",
+  "group_name": "Thần kinh",
+  "frames": [
+    {
+      "id": "nhom_than_kinh",
+      "is_frame_class": true,
+      "name": "Nhóm bệnh thần kinh",
+      "group": "than_kinh",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": ["dau_dau", "chong_mat_quay_cuong", "mat_ngu"],
+      "risk_level": "trung_binh",
+      "department": "Khoa Thần kinh",
+      "care_advice": [
+        "Nghỉ ngơi nơi yên tĩnh, thoáng mát và tránh thiếu ngủ kéo dài",
+        "Theo dõi tần suất, thời gian cơn đau đầu/chóng mặt để trao đổi với bác sĩ khi đi khám"
+      ],
+      "danger_signs_urgent": [
+        "Triệu chứng kéo dài, ngày càng nặng hoặc không đáp ứng với nghỉ ngơi và tự chăm sóc"
+      ],
+      "danger_signs_emergency": [
+        "Đau đầu khởi phát đột ngột cực kỳ dữ dội hoặc lú lẫn, nói khó, mất thị lực, co giật, yếu liệt nửa người"
+      ],
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      }
+    },
+    {
+      "id": "migraine",
+      "is_frame_class": false,
+      "name": "Đau nửa đầu (Migraine)",
+      "group": "than_kinh",
+      "is_a": "nhom_than_kinh",
+      "typical_symptoms": [
+        "dau_dau",
+        "dau_mot_ben_dau",
+        "dau_kieu_mach_dap",
+        "dau_nang_khi_van_dong",
+        "buon_non",
+        "non_mua",
+        "so_anh_sang",
+        "so_tieng_on"
+      ],
+      "secondary_symptoms": [
+        "met_moi",
+        "cung_co",
+        "roi_loan_thi_giac",
+        "te_bi",
+        "chong_mat_quay_cuong",
+        "noi_kho"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Thần kinh",
+      "care_advice": [
+        "Nghỉ ngơi hoặc nằm trong phòng tối, yên tĩnh khi đang lên cơn đau nửa đầu",
+        "Uống đủ nước, ăn uống đúng giờ, ngủ đủ giấc, hạn chế caffeine và rượu bia",
+        "Không dùng thuốc giảm đau quá 2 ngày mỗi tuần để tránh đau đầu do lạm dụng thuốc"
+      ],
+      "danger_signs_urgent": [
+        "Cơn đau nửa đầu kéo dài hơn 72 giờ hoặc aura kéo dài hơn 1 giờ mỗi lần",
+        "Cơn đau nhiều hơn 1 lần mỗi tuần, nặng dần hoặc xảy ra khi đang mang thai/mới sinh"
+      ],
+      "danger_signs_emergency": [
+        "Đau đầu khởi phát đột ngột cực kỳ dữ dội, nói khó/khó nhớ, mất thị lực/nhìn mờ/nhìn đôi",
+        "Lơ mơ, co giật, sốt rất cao kèm dấu hiệu viêm màng não, yếu liệt một bên cơ thể hoặc vừa chấn thương đầu"
+      ],
+      "source": {
+        "title": "Migraine - NHS",
+        "url": "https://www.nhs.uk/conditions/migraine/"
+      }
+    },
+    {
+      "id": "dau_dau_cang_thang",
+      "is_frame_class": false,
+      "name": "Đau đầu căng thẳng",
+      "group": "than_kinh",
+      "is_a": "nhom_than_kinh",
+      "typical_symptoms": [
+        "dau_dau",
+        "dau_hai_ben_dau",
+        "dau_ep_siet_dau",
+        "dau_cham_da_dau",
+        "van_sinh_hoat_binh_thuong"
+      ],
+      "secondary_symptoms": [],
+      "risk_level": "thap",
+      "department": "Khoa Thần kinh",
+      "care_advice": [
+        "Thư giãn, tập thể dục nhẹ, yoga hoặc massage vùng cổ vai gáy",
+        "Điều chỉnh thói quen ngủ đều đặn, dùng gối thấp vừa phải và chườm ấm/lạnh nếu đau cổ kèm theo",
+        "Hạn chế đồ uống chứa caffeine như trà, cà phê hoặc nước ngọt có ga; không tự ý dùng aspirin cho trẻ dưới 16 tuổi"
+      ],
+      "danger_signs_urgent": [
+        "Đau đầu nhiều lần mỗi tuần hoặc đau dữ dội kèm đau hàm khi ăn, nhìn mờ/nhìn đôi, đau rát da đầu, tê/yếu tay chân",
+        "Trẻ dưới 12 tuổi bị đau đầu đánh thức ban đêm/sáng sớm, nặng dần, kèm nôn hoặc tăng khi ho/hắt hơi"
+      ],
+      "danger_signs_emergency": [
+        "Đau đầu sau chấn thương đầu (hoặc trong vòng 5 ngày sau chấn thương đầu ở trẻ nhỏ)",
+        "Đau đầu cực độ kèm đỏ lòng trắng mắt, sốt rất cao và dấu hiệu viêm màng não"
+      ],
+      "source": {
+        "title": "Tension headaches - NHS",
+        "url": "https://www.nhs.uk/conditions/tension-headaches/"
+      }
+    },
+    {
+      "id": "chong_mat_tien_dinh",
+      "is_frame_class": false,
+      "name": "Chóng mặt / Rối loạn tiền đình",
+      "group": "than_kinh",
+      "is_a": "nhom_than_kinh",
+      "typical_symptoms": [
+        "chong_mat_quay_cuong",
+        "u_tai",
+        "giam_thinh_luc"
+      ],
+      "secondary_symptoms": [
+        "buon_non",
+        "non_mua"
+      ],
+      "risk_level": "trung_binh",
+      "department": "Khoa Thần kinh / Tai Mũi Họng",
+      "care_advice": [
+        "Nằm yên trong phòng tối, yên tĩnh để giảm cảm giác quay cuồng; ngồi xuống ngay khi thấy chóng mặt",
+        "Xoay đầu chậm rãi, ngồi dậy từ từ trên mép giường trước khi đứng lên và bật đèn khi đi lại ban đêm",
+        "Không cúi gập người để nhặt đồ (hãy khuỵu gối) và tránh ngửa cổ đột ngột",
+        "Cần bác sĩ làm nghiệm pháp vận động hoặc khám chuyên khoa Tai Mũi Họng / Thần kinh để tìm nguyên nhân"
+      ],
+      "danger_signs_urgent": [
+        "Chóng mặt quay cuồng không hết hoặc tái phát nhiều lần",
+        "Kèm đau đầu dữ dội, nôn/buồn nôn nhiều hoặc sốt rất cao rét run"
+      ],
+      "danger_signs_emergency": [
+        "Chóng mặt kèm nhìn đôi/mất thị lực, mất thính lực, nói khó, yếu tê châm chích tay chân hoặc không đánh thức được"
+      ],
+      "source": {
+        "title": "Vertigo - NHS",
+        "url": "https://www.nhs.uk/conditions/vertigo/"
+      }
+    },
+    {
+      "id": "benh_mat_ngu",
+      "is_frame_class": false,
+      "name": "Mất ngủ",
+      "group": "than_kinh",
+      "is_a": "nhom_than_kinh",
+      "typical_symptoms": [
+        "mat_ngu",
+        "thuc_giac_ban_dem",
+        "thuc_day_som",
+        "cau_gat_ban_ngay",
+        "met_moi"
+      ],
+      "secondary_symptoms": [],
+      "risk_level": "thap",
+      "department": "Khoa Thần kinh / Tâm thần",
+      "care_advice": [
+        "Giữ giờ đi ngủ và thức dậy cố định mỗi ngày, chỉ lên giường khi buồn ngủ; thư giãn ít nhất 1 giờ trước ngủ",
+        "Giữ phòng ngủ tối, yên tĩnh, thoải mái; không dùng điện thoại/TV ngay trước khi ngủ",
+        "Không hút thuốc hoặc uống rượu, trà, cà phê ít nhất 6 giờ trước ngủ; tránh ngủ trưa/ngày quá nhiều",
+        "Nếu nghi ngờ ngáy to kèm ngừng thở khi ngủ, cần khám chuyên khoa giấc ngủ"
+      ],
+      "danger_signs_urgent": [
+        "Thay đổi thói quen ngủ không giúp cải thiện hoặc mất ngủ kéo dài nhiều tháng",
+        "Mất ngủ ảnh hưởng sinh hoạt hằng ngày đến mức khó xoay xở hoặc có dấu hiệu ngừng thở khi ngủ"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Insomnia - NHS",
+        "url": "https://www.nhs.uk/conditions/insomnia/"
+      }
+    }
+  ]
+}

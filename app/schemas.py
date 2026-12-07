@@ -61,6 +61,7 @@ class DiseaseFrame(BaseModel):
     group: Optional[str] = None
     is_a: Optional[str] = None
     typical_symptoms: list[str] = Field(default_factory=list)
+    secondary_symptoms: list[str] = Field(default_factory=list)
     risk_level: Optional[str] = None
     department: Optional[str] = None
     care_advice: list[str] = Field(default_factory=list)

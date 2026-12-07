@@ -440,3 +440,79 @@ def test_validate_rejects_unknown_implies_and_implies_cycle(tmp_path: Path):
     _, res_cyc = load_and_validate(kb_cyc)
     assert res_cyc.is_valid is False
     assert any("chu trình" in err.lower() and "implies" in err.lower() for err in res_cyc.errors)
+
+
+def test_validate_warns_when_cf_gt_035_uses_only_common_symptoms(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path / "common_warn")
+    # Tạo thêm nhóm thứ 3 dùng tc_c -> tc_c xuất hiện ở >= 3 bệnh (benh_gia_1, benh_gia_2, benh_gia_3)
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "diseases.json",
+        lambda d: d["frames"].append(
+            {
+                "id": "benh_gia_1b",
+                "is_frame_class": False,
+                "name": "Bệnh giả 1b",
+                "group": "nhom_thu_1",
+                "is_a": "frame_nhom_1",
+                "typical_symptoms": ["tc_c"],
+                "source": {"title": "Src 1b", "url": "https://example.org/1b"},
+            }
+        ),
+    )
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"].extend(
+            [
+                {
+                    "id": "R_CM_1",
+                    "name": "Dùng tc_c 1",
+                    "if": {"all": ["tc_c"], "any": [], "not": []},
+                    "then": {"type": "disease", "fact_id": "benh_gia_1"},
+                    "cf": 0.35,
+                    "source": {"title": "Src", "url": "https://example.org/cm1"},
+                    "evidence": "Main symptom C.",
+                    "status": "draft",
+                },
+                {
+                    "id": "R_CM_1B",
+                    "name": "Dùng tc_c 1b với CF > 0.35",
+                    "if": {"all": ["tc_c"], "any": [], "not": []},
+                    "then": {"type": "disease", "fact_id": "benh_gia_1b"},
+                    "cf": 0.5,
+                    "source": {"title": "Src", "url": "https://example.org/cm1b"},
+                    "evidence": "Main symptom C.",
+                    "status": "draft",
+                },
+            ]
+        ),
+    )
+
+    _, res = load_and_validate(kb_dir, strict=True)
+    assert res.is_valid is True
+    assert any("Triệu chứng chung" in w and "R_CM_1B" in w for w in res.warnings)
+    assert any("Triệu chứng chung" in w and "R_T2_01" in w for w in res.warnings)
+    # R_CM_1 có cf == 0.35 thì không bị cảnh báo
+    assert not any("Triệu chứng chung" in w and "R_CM_1'" in w for w in res.warnings)
+
+
+def test_validate_warns_when_rule_uses_only_secondary_symptoms(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path / "sec_warn")
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "diseases.json",
+        lambda d: d["frames"][1].__setitem__("secondary_symptoms", ["tc_c"]),
+    )
+
+    _, res = load_and_validate(kb_dir, strict=True)
+    assert res.is_valid is True
+    assert any("có thể kèm" in w and "R_T2_01" in w for w in res.warnings)
+
+    # Kiểm tra nhận diện qua evidence chứa "You may also have" khi không khai báo secondary_symptoms
+    kb_dir2 = _copy_fixture_kb(tmp_path / "sec_ev_warn")
+    _mutate_json(
+        kb_dir2 / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__(
+            "evidence", "You may also have: mild symptom C."
+        ),
+    )
+    _, res2 = load_and_validate(kb_dir2, strict=True)
+    assert any("có thể kèm" in w and "R_T2_01" in w for w in res2.warnings)

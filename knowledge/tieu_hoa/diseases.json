@@ -36,12 +36,15 @@
       "typical_symptoms": [
         "o_nong",
         "vi_chua_mieng",
-        "nang_hon_khi_nam",
+        "nang_hon_khi_nam"
+      ],
+      "secondary_symptoms": [
         "nac_tai_dien",
         "hoi_mieng",
         "khan_tieng",
         "day_chuong_bung",
-        "buon_non"
+        "buon_non",
+        "ho"
       ],
       "risk_level": "thap",
       "department": "Khoa Tiêu hóa",
@@ -108,7 +111,9 @@
         "khoi_phat_dot_ngot",
         "buon_non",
         "non_mua",
-        "tieu_chay",
+        "tieu_chay"
+      ],
+      "secondary_symptoms": [
         "sot",
         "dau_dau",
         "dau_bung",
@@ -150,6 +155,10 @@
         "tieu_chay",
         "tao_bon",
         "trieu_chung_tren_4_tuan"
+      ],
+      "secondary_symptoms": [
+        "buon_non",
+        "met_moi"
       ],
       "risk_level": "thap",
       "department": "Khoa Tiêu hóa",
