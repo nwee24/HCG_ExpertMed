@@ -10,6 +10,7 @@ from app.inference_engine import (
     BackwardQuestion,
     DiseaseCandidate,
     RedFlagAlert,
+    _check_red_flags,
     apply_extracted_symptoms,
     apply_user_answer,
     backward_next_question,
@@ -19,9 +20,28 @@ from app.inference_engine import (
 )
 from app.runtime import DISCLAIMER_TEXT, AppRuntime, is_draft_enabled
 from app.session_store import SessionExpiredError, SessionNotFoundError
+from app.symptom_extractor import ExtractedSymptom
 from app.working_memory import WorkingMemory
 
 router = APIRouter(prefix="/api", tags=["diagnose"])
+
+
+class ExtractRequest(BaseModel):
+    """Dữ liệu đầu vào pha 1: trích xuất và kiểm tra an toàn trước khi xác nhận."""
+
+    text: str = Field(default="", max_length=2000)
+    selected_symptoms: list[str] = Field(default_factory=list, max_length=50)
+
+
+class ExtractResponse(BaseModel):
+    """Kết quả pha 1 cho bước xác nhận triệu chứng của người dùng."""
+
+    items: list[ExtractedSymptom] = Field(default_factory=list)
+    confirmed_symptoms: dict[str, float] = Field(default_factory=dict)
+    unrecognized_phrases: list[str] = Field(default_factory=list)
+    out_of_scope_notice: Optional[str] = None
+    red_flags: list[RedFlagAlert] = Field(default_factory=list)
+    disclaimer: str = DISCLAIMER_TEXT
 
 
 class DiagnoseRequest(BaseModel):
@@ -29,6 +49,7 @@ class DiagnoseRequest(BaseModel):
 
     text: str = Field(default="", max_length=2000)
     selected_symptoms: list[str] = Field(default_factory=list, max_length=50)
+    confirmed_symptoms: Optional[dict[str, float]] = None
     include_draft: Optional[bool] = None
 
 
@@ -55,11 +76,79 @@ class DiagnoseResponse(BaseModel):
     uses_unverified_rules: bool = False
     unverified_label: Optional[str] = None
     explanation: list[DiseaseExplanation] = Field(default_factory=list)
+    out_of_scope_notice: Optional[str] = None
     disclaimer: str = DISCLAIMER_TEXT
 
 
 def _get_runtime(request: Request) -> AppRuntime:
     return request.app.state.runtime
+
+
+def _collect_red_flag_symptom_ids(runtime: AppRuntime) -> set[str]:
+    rf_syms: set[str] = set()
+    for rf in runtime.kb.red_flags:
+        rf_syms.update(rf.if_.all)
+        rf_syms.update(rf.if_.any)
+    return rf_syms
+
+
+@router.post("/extract", response_model=ExtractResponse)
+def extract_symptoms(req: ExtractRequest, request: Request) -> ExtractResponse:
+    """Pha 1: phân tích câu mô tả, trả về các triệu chứng kèm trạng thái và cờ đỏ ngay lập tức."""
+    runtime = _get_runtime(request)
+    kb = runtime.kb
+
+    unknown_syms = [sid for sid in req.selected_symptoms if sid not in kb.symptoms]
+    if unknown_syms:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Triệu chứng không hợp lệ: {', '.join(unknown_syms)}",
+        )
+
+    analysis = runtime.extractor.analyze(req.text)
+    confirmed = dict(analysis.confirmed_symptoms)
+    items = list(analysis.items)
+    existing_ids = {item.symptom_id for item in items}
+
+    for sid in req.selected_symptoms:
+        confirmed[sid] = 1.0
+        runtime.extractor._expand_positive_implies(confirmed, sid, 1.0)
+        if sid not in existing_ids:
+            sym_obj = kb.symptoms[sid]
+            items.append(
+                ExtractedSymptom(
+                    symptom_id=sid,
+                    symptom_name=sym_obj.name,
+                    status="certain",
+                    cf=1.0,
+                    matched_phrase=sym_obj.name,
+                    clause="chọn từ danh sách",
+                )
+            )
+            existing_ids.add(sid)
+
+    # An toàn bất đối xứng: không bỏ sót triệu chứng thuộc nhóm red flag (kể cả gợi ý chính tả).
+    rf_sym_ids = _collect_red_flag_symptom_ids(runtime)
+    rf_input = dict(confirmed)
+    for item in items:
+        if item.status == "suggested" and item.symptom_id in rf_sym_ids:
+            rf_input.setdefault(item.symptom_id, 0.5)
+
+    wm_rf = WorkingMemory()
+    apply_extracted_symptoms(wm_rf, rf_input, symptoms=kb.symptoms)
+    alerts = _check_red_flags(
+        kb.red_flags, wm_rf, threshold=kb.config.premise_cf_threshold
+    )
+
+    oos_notice = analysis.out_of_scope_notice if not confirmed else None
+    return ExtractResponse(
+        items=items,
+        confirmed_symptoms=confirmed,
+        unrecognized_phrases=analysis.unrecognized_phrases,
+        out_of_scope_notice=oos_notice,
+        red_flags=alerts,
+        disclaimer=DISCLAIMER_TEXT,
+    )
 
 
 def build_diagnose_response(
@@ -186,7 +275,7 @@ def list_groups(request: Request) -> dict:
 
 @router.post("/diagnose", response_model=DiagnoseResponse)
 def diagnose(req: DiagnoseRequest, request: Request) -> DiagnoseResponse:
-    """Nhận mô tả triệu chứng tự nhiên và/hoặc danh sách triệu chứng chọn sẵn."""
+    """Pha 2: nhận danh sách triệu chứng đã xác nhận hoặc text trực tiếp để suy diễn."""
     runtime = _get_runtime(request)
     kb = runtime.kb
 
@@ -197,28 +286,60 @@ def diagnose(req: DiagnoseRequest, request: Request) -> DiagnoseResponse:
             detail=f"Triệu chứng không hợp lệ: {', '.join(unknown_syms)}",
         )
 
+    if req.confirmed_symptoms is not None:
+        if len(req.confirmed_symptoms) > 50:
+            raise HTTPException(
+                status_code=422,
+                detail="Số lượng triệu chứng xác nhận không vượt quá 50.",
+            )
+        for sid, cf_val in req.confirmed_symptoms.items():
+            if sid not in kb.symptoms:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Triệu chứng không hợp lệ: {sid}",
+                )
+            if not (-1.0 <= float(cf_val) <= 1.0):
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Giá trị CF cho '{sid}' phải nằm trong [-1.0, 1.0].",
+                )
+
     draft_allowed = is_draft_enabled()
     effective_include_draft = (
         draft_allowed if req.include_draft is None else (req.include_draft and draft_allowed)
     )
 
-    extracted = runtime.extractor.extract(req.text) if req.text.strip() else {}
-    combined_input = dict(extracted)
-    for sid in req.selected_symptoms:
-        combined_input[sid] = 1.0
+    oos_notice: Optional[str] = None
+    if req.confirmed_symptoms is not None:
+        combined_input = {k: float(v) for k, v in req.confirmed_symptoms.items()}
+        for sid in req.selected_symptoms:
+            combined_input[sid] = 1.0
+        if not combined_input and req.text.strip():
+            oos_notice = runtime.extractor.analyze(req.text).out_of_scope_notice
+    else:
+        analysis = runtime.extractor.analyze(req.text) if req.text.strip() else None
+        combined_input = dict(analysis.confirmed_symptoms) if analysis else {}
+        for sid in req.selected_symptoms:
+            combined_input[sid] = 1.0
+        if analysis and not combined_input:
+            oos_notice = analysis.out_of_scope_notice
 
     wm = WorkingMemory()
     apply_extracted_symptoms(wm, combined_input, symptoms=kb.symptoms)
     session = runtime.session_store.create_session(
         wm=wm, include_draft=effective_include_draft
     )
-    return build_diagnose_response(
+    resp = build_diagnose_response(
         runtime=runtime,
         session_id=session.session_id,
         wm=session.wm,
         extracted=combined_input,
         include_draft=session.include_draft,
     )
+    if oos_notice and resp.insufficient_evidence:
+        resp.out_of_scope_notice = oos_notice
+        resp.message = oos_notice
+    return resp
 
 
 @router.post("/session/{session_id}/answer", response_model=DiagnoseResponse)

@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "topics": [
+    {
+      "id": "chan_thuong_va_dap",
+      "name": "Chấn thương hoặc vết thương ngoài phạm vi",
+      "keywords": [
+        "đá bóng",
+        "bầm tím",
+        "vết thương",
+        "gãy xương",
+        "bong gân",
+        "trầy xước",
+        "té ngã",
+        "ngã xe",
+        "va đập",
+        "tai nạn",
+        "đau móng chân",
+        "rách da"
+      ],
+      "notice": "Hệ thống chưa hỗ trợ chấn thương hoặc vết thương. Nếu đau nhiều hoặc lo lắng, hãy đến cơ sở y tế để được khám."
+    }
+  ]
+}

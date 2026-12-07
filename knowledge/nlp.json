@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "teencode_accented": {
+    "k": "không",
+    "ko": "không",
+    "hok": "không",
+    "khong": "không",
+    "đc": "được",
+    "dc": "được",
+    "bt": "bình thường",
+    "vs": "với",
+    "bik": "biết",
+    "ng": "người"
+  },
+  "teencode_ascii": {
+    "k": "khong",
+    "ko": "khong",
+    "hok": "khong",
+    "dc": "duoc",
+    "bt": "binh thuong",
+    "vs": "voi",
+    "bik": "biet",
+    "ng": "nguoi"
+  },
+  "global_exclude_phrases": [
+    "tôi đá bóng",
+    "đá bóng",
+    "chườm đá",
+    "nước đá",
+    "sốt ruột",
+    "sốt sắng",
+    "sốt dẻo",
+    "nước sốt",
+    "sốt cà chua",
+    "sốt giá",
+    "cơn sốt giá",
+    "cơn sốt đất",
+    "nôn nóng",
+    "đầu bếp",
+    "đầu tư",
+    "đầu tuần",
+    "đầu tháng",
+    "đầu năm",
+    "đầu tiên",
+    "đầu gối",
+    "đau lòng",
+    "nhức nhối",
+    "tiêu tiền",
+    "tiêu chuẩn",
+    "mục tiêu",
+    "giật mình",
+    "họ nói",
+    "bọn họ",
+    "họ hàng",
+    "họ tên"
+  ],
+  "positive_exception_phrases": {
+    "không ngủ được": "mat_ngu",
+    "không thể ngủ": "mat_ngu",
+    "ngủ không được": "mat_ngu",
+    "chẳng ngủ được": "mat_ngu",
+    "khó ngủ": "mat_ngu",
+    "không sao ngủ được": "mat_ngu",
+    "trằn trọc không ngủ được": "mat_ngu"
+  },
+  "uncertainty_cues": [
+    "hình như",
+    "có vẻ",
+    "hơi",
+    "không chắc",
+    "chắc là",
+    "có lẽ",
+    "dường như",
+    "mang máng"
+  ],
+  "uncertainty_cf": 0.5,
+  "past_cues": [
+    "năm ngoái",
+    "hồi nhỏ",
+    "trước đây",
+    "từng bị",
+    "hôm qua đã hết",
+    "đã hết",
+    "đã khỏi",
+    "lúc trước",
+    "ngày xưa",
+    "tháng trước"
+  ],
+  "hypothetical_cues": [
+    "sợ bị",
+    "lo bị",
+    "nếu bị",
+    "giả sử",
+    "có phải",
+    "lỡ bị",
+    "ngộ nhỡ"
+  ],
+  "temporal_numeric_patterns": [
+    {
+      "id": "TEMPORAL_4_WEEKS",
+      "symptom_id": "trieu_chung_tren_4_tuan",
+      "pattern": "(?:kéo\\s+dài\\s+(?:hơn|trên)?\\s*(?:4\\s*tuần|1\\s*tháng|một\\s*tháng)|hơn\\s*(?:4\\s*tuần|1\\s*tháng|một\\s*tháng)|mấy\\s*tháng\\s*nay|vài\\s*tháng\\s*nay)",
+      "cf": 1.0,
+      "note": "Thời gian kéo dài >= 4 tuần"
+    },
+    {
+      "id": "TEMPORAL_SUDDEN",
+      "symptom_id": "khoi_phat_dot_ngot",
+      "pattern": "(?<!\\w)(?:đột\\s+nhiên|bỗng(?:\\s+nhiên|\\s+dưng)?|đột\\s+ngột)(?!\\w)",
+      "cf": 1.0,
+      "note": "Khởi phát đột ngột"
+    },
+    {
+      "id": "TEMPORAL_GRADUAL",
+      "symptom_id": "khoi_phat_tu_tu",
+      "pattern": "(?<!\\w)(?:từ\\s+từ|dần\\s+dần)(?!\\w)",
+      "cf": 1.0,
+      "note": "Khởi phát từ từ"
+    },
+    {
+      "id": "NUMERIC_FEVER_38_PLUS",
+      "symptom_id": "sot",
+      "pattern": "(?<!\\w)(?:sốt\\s+)?(?:3[89]|4[0-2])(?:[.,]\\d)?\\s*(?:độ(?:\\s*c)?|°\\s*c?)(?!\\w)",
+      "cf": 1.0,
+      "note": "High temperature (fever) in adults - NHS: A high temperature is usually considered to be 38C or above (https://www.nhs.uk/symptoms/fever-in-adults/)"
+    }
+  ],
+  "typo_config": {
+    "min_length": 5,
+    "min_ratio": 0.84,
+    "max_length_diff": 2
+  },
+  "stopwords": [
+    "tôi", "mình", "em", "anh", "chị", "bạn", "ông", "bà", "bé", "trẻ",
+    "bị", "thấy", "cảm", "cảm giác", "đang", "hay", "bỗng", "rất", "quá",
+    "nhiều", "ít", "vài", "và", "với", "hoặc", "ở", "vùng", "chỗ", "lúc",
+    "khi", "thì", "sao", "này", "đó", "của", "cho", "từ", "lên", "ra",
+    "vào", "trong", "ngoài", "trên", "dưới", "hiện", "nay", "chờ", "tin",
+    "kết quả", "nói chuyện", "rồi", "vậy", "thế", "ạ", "nhé", "ơi"
+  ]
+}

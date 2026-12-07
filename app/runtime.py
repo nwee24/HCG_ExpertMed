@@ -50,5 +50,9 @@ class AppRuntime:
             kb, result = load_and_validate(self.knowledge_dir, strict=True)
             self.kb = kb
             self.validation_result = result
-            self.extractor = SymptomExtractor(kb.symptoms.values())
+            self.extractor = SymptomExtractor(
+                kb.symptoms.values(),
+                nlp_config=kb.nlp,
+                out_of_scope=kb.out_of_scope,
+            )
             return result

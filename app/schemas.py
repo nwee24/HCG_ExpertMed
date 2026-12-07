@@ -31,6 +31,7 @@ class Symptom(BaseModel):
     id: str
     name: str
     synonyms: list[str] = Field(default_factory=list)
+    exclude_phrases: dict[str, list[str]] = Field(default_factory=dict)
     question: str
     implies: list[str] = Field(default_factory=list)
 
@@ -187,6 +188,57 @@ class ValidationResult(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class TemporalNumericRule(BaseModel):
+    """Quy tắc regex trích xuất thời gian hoặc chỉ số số học (không viết cứng trong code)."""
+
+    id: str
+    symptom_id: str
+    pattern: str
+    cf: float = 1.0
+    note: str = ""
+
+
+class TypoConfig(BaseModel):
+    """Cấu hình gợi ý lỗi chính tả bằng difflib."""
+
+    min_length: int = 5
+    min_ratio: float = 0.84
+    max_length_diff: int = 2
+
+
+class NlpConfig(BaseModel):
+    """Cấu trúc tệp knowledge/nlp.json."""
+
+    version: str = "1.0"
+    teencode_accented: dict[str, str] = Field(default_factory=dict)
+    teencode_ascii: dict[str, str] = Field(default_factory=dict)
+    global_exclude_phrases: list[str] = Field(default_factory=list)
+    positive_exception_phrases: dict[str, str] = Field(default_factory=dict)
+    uncertainty_cues: list[str] = Field(default_factory=list)
+    uncertainty_cf: float = 0.5
+    past_cues: list[str] = Field(default_factory=list)
+    hypothetical_cues: list[str] = Field(default_factory=list)
+    temporal_numeric_patterns: list[TemporalNumericRule] = Field(default_factory=list)
+    typo_config: TypoConfig = Field(default_factory=TypoConfig)
+    stopwords: list[str] = Field(default_factory=list)
+
+
+class OutOfScopeTopic(BaseModel):
+    """Một chủ đề ngoài phạm vi hỗ trợ."""
+
+    id: str
+    name: str
+    keywords: list[str] = Field(default_factory=list)
+    notice: str
+
+
+class OutOfScopeFile(BaseModel):
+    """Cấu trúc tệp knowledge/out_of_scope.json."""
+
+    version: str = "1.0"
+    topics: list[OutOfScopeTopic] = Field(default_factory=list)
+
+
 class KnowledgeBase(BaseModel):
     """Toàn bộ cơ sở tri thức đã nạp và gộp kế thừa Frame."""
 
@@ -198,3 +250,5 @@ class KnowledgeBase(BaseModel):
     rules: list[ProductionRule] = Field(default_factory=list)
     red_flags: list[RedFlagRule] = Field(default_factory=list)
     defaults: FrameDefaults = Field(default_factory=FrameDefaults)
+    nlp: NlpConfig = Field(default_factory=NlpConfig)
+    out_of_scope: OutOfScopeFile = Field(default_factory=OutOfScopeFile)

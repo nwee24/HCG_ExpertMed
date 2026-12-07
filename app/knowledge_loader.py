@@ -16,6 +16,8 @@ from app.schemas import (
     GroupRulesFile,
     GroupSummary,
     KnowledgeBase,
+    NlpConfig,
+    OutOfScopeFile,
     ProductionRule,
     RedFlagRule,
     RedFlagsFile,
@@ -707,6 +709,22 @@ def load_and_validate(
             disease_count=disease_count,
         )
 
+    nlp_cfg = NlpConfig()
+    nlp_path = base_path / "nlp.json"
+    if nlp_path.exists():
+        try:
+            nlp_cfg = NlpConfig.model_validate(_read_json(nlp_path))
+        except (ValidationError, json.JSONDecodeError) as exc:
+            errors.append(f"Lỗi đọc nlp.json: {exc}")
+
+    oos_cfg = OutOfScopeFile()
+    oos_path = base_path / "out_of_scope.json"
+    if oos_path.exists():
+        try:
+            oos_cfg = OutOfScopeFile.model_validate(_read_json(oos_path))
+        except (ValidationError, json.JSONDecodeError) as exc:
+            errors.append(f"Lỗi đọc out_of_scope.json: {exc}")
+
     kb = KnowledgeBase(
         config=config,
         symptoms=symptoms,
@@ -716,6 +734,8 @@ def load_and_validate(
         rules=rules,
         red_flags=red_flags,
         defaults=defaults,
+        nlp=nlp_cfg,
+        out_of_scope=oos_cfg,
     )
     result = ValidationResult(is_valid=(len(errors) == 0), errors=errors, warnings=warnings)
     if strict and not result.is_valid:

@@ -1,0 +1,388 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "B1_DABONG",
+      "text": "tôi đá bóng bị bầm tím diện rộng",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot", "dau_bung"],
+      "expect_out_of_scope": true
+    },
+    {
+      "id": "B1_CHUOMDA",
+      "text": "chườm đá lên chỗ sưng",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_NUOCDA",
+      "text": "uống nước đá lạnh",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_SOTRUOT",
+      "text": "tôi sốt ruột chờ kết quả",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_SOTSANG",
+      "text": "bạn ấy rất sốt sắng giúp đỡ",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_SOTDEO",
+      "text": "tin sốt dẻo sáng nay",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_NUOCSOT",
+      "text": "chan thêm nước sốt",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_SOTCACHUA",
+      "text": "mì xào sốt cà chua",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_SOTGIAVANG",
+      "text": "cơn sốt giá vàng tăng mạnh",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_NONNONG",
+      "text": "nôn nóng chờ tin",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["non_mua", "buon_non"]
+    },
+    {
+      "id": "B1_NONNAO",
+      "text": "cảm giác nôn nao trong bụng",
+      "expected_confirmed": {"buon_non": 1.0}
+    },
+    {
+      "id": "B1_DAUBEP",
+      "text": "anh ấy là đầu bếp giỏi",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["dau_dau"]
+    },
+    {
+      "id": "B1_DAUTU",
+      "text": "đầu tư tài chính dài hạn",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["dau_dau"]
+    },
+    {
+      "id": "B1_DAULONG",
+      "text": "nghe chuyện mà đau lòng",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["dau_nhuc_co_the", "dau_dau"]
+    },
+    {
+      "id": "B1_NHUCNHOI",
+      "text": "đó là vấn đề nhức nhối",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["dau_dau", "dau_nhuc_co_the"]
+    },
+    {
+      "id": "B1_HONOICHUYEN",
+      "text": "họ nói chuyện ngoài sân",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["ho"]
+    },
+    {
+      "id": "B1_BUONRIENGLE",
+      "text": "hôm nay tôi thấy buồn",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["buon_non"]
+    },
+    {
+      "id": "B1_TIEUTIEN",
+      "text": "anh ta tiêu tiền rất nhanh",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["tieu_chay"]
+    },
+    {
+      "id": "B1_SOTRUOT_KHONGDAU",
+      "text": "toi sot ruot cho ket qua",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["sot"]
+    },
+    {
+      "id": "B1_NONNONG_KHONGDAU",
+      "text": "non nong cho tin",
+      "expected_confirmed": {},
+      "forbidden_symptoms": ["non_mua", "buon_non"]
+    },
+    {
+      "id": "B2_TEENCODE_K",
+      "text": "k sốt nhưng ho",
+      "expected_confirmed": {"sot": -1.0, "ho": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_KO",
+      "text": "ko sốt nhưng ho",
+      "expected_confirmed": {"sot": -1.0, "ho": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_KO_ASCII",
+      "text": "ko sot nhung ho",
+      "expected_confirmed": {"sot": -1.0, "ho": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_HOK_ASCII",
+      "text": "hok ho nhung dau dau",
+      "expected_confirmed": {"ho": -1.0, "dau_dau": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_DC_NGU",
+      "text": "không ngủ đc",
+      "expected_confirmed": {"mat_ngu": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_DC_ASCII",
+      "text": "khong ngu dc",
+      "expected_confirmed": {"mat_ngu": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_BT",
+      "text": "vẫn sinh hoạt bt",
+      "expected_confirmed": {"van_sinh_hoat_binh_thuong": 1.0}
+    },
+    {
+      "id": "B2_TEENCODE_VS",
+      "text": "đau đầu vs buồn nôn",
+      "expected_confirmed": {"dau_dau": 1.0, "buon_non": 1.0}
+    },
+    {
+      "id": "B3_UNCERTAIN_HINH_NHU",
+      "text": "hình như hơi sốt",
+      "expected_confirmed": {"sot": 0.5},
+      "expected_statuses": {"sot": "uncertain"}
+    },
+    {
+      "id": "B3_UNCERTAIN_CO_VE",
+      "text": "có vẻ đau đầu",
+      "expected_confirmed": {"dau_dau": 0.5},
+      "expected_statuses": {"dau_dau": "uncertain"}
+    },
+    {
+      "id": "B3_UNCERTAIN_CHAC_LA",
+      "text": "chắc là bị ợ nóng",
+      "expected_confirmed": {"o_nong": 0.5},
+      "expected_statuses": {"o_nong": "uncertain"}
+    },
+    {
+      "id": "B3_UNCERTAIN_ASCII",
+      "text": "hinh nhu hoi sot",
+      "expected_confirmed": {"sot": 0.5},
+      "expected_statuses": {"sot": "uncertain"}
+    },
+    {
+      "id": "B3_UNCERTAIN_NEG_STILL_MINUS_1",
+      "text": "hình như không sốt",
+      "expected_confirmed": {"sot": -1.0},
+      "expected_statuses": {"sot": "certain"}
+    },
+    {
+      "id": "B4_PAST_NAM_NGOAI",
+      "text": "năm ngoái tôi từng bị sốt",
+      "expected_confirmed": {},
+      "expected_statuses": {"sot": "ignored"}
+    },
+    {
+      "id": "B4_PAST_HOI_NHO",
+      "text": "hồi nhỏ tôi bị thở khò khè",
+      "expected_confirmed": {},
+      "expected_statuses": {"tho_kho_khe": "ignored"}
+    },
+    {
+      "id": "B4_PAST_TRUOC_DAY",
+      "text": "trước đây bị ù tai",
+      "expected_confirmed": {},
+      "expected_statuses": {"u_tai": "ignored"}
+    },
+    {
+      "id": "B4_PAST_DA_KHOI",
+      "text": "hôm qua đã hết sốt",
+      "expected_confirmed": {},
+      "expected_statuses": {"sot": "ignored"}
+    },
+    {
+      "id": "B4_PAST_DA_KHOI_HO",
+      "text": "tôi đã khỏi ho",
+      "expected_confirmed": {},
+      "expected_statuses": {"ho": "ignored"}
+    },
+    {
+      "id": "B4_HYPO_SO_BI",
+      "text": "tôi sợ bị đau ngực",
+      "expected_confirmed": {},
+      "expected_statuses": {"dau_nguc": "ignored"}
+    },
+    {
+      "id": "B4_HYPO_LO_BI",
+      "text": "lo bị mất ngủ",
+      "expected_confirmed": {},
+      "expected_statuses": {"mat_ngu": "ignored"}
+    },
+    {
+      "id": "B4_HYPO_NEU_BI",
+      "text": "nếu bị sốt thì sao",
+      "expected_confirmed": {},
+      "expected_statuses": {"sot": "ignored"}
+    },
+    {
+      "id": "B4_HYPO_CO_PHAI",
+      "text": "có phải bị đau bụng",
+      "expected_confirmed": {},
+      "expected_statuses": {"dau_bung": "ignored"}
+    },
+    {
+      "id": "B4_PAST_ASCII",
+      "text": "nam ngoai toi tung bi sot",
+      "expected_confirmed": {},
+      "expected_statuses": {"sot": "ignored"}
+    },
+    {
+      "id": "B5_TEMPORAL_4_TUAN",
+      "text": "ho kéo dài hơn 4 tuần",
+      "expected_confirmed": {"ho": 1.0, "trieu_chung_tren_4_tuan": 1.0}
+    },
+    {
+      "id": "B5_TEMPORAL_1_THANG",
+      "text": "đau bụng hơn 1 tháng",
+      "expected_confirmed": {"dau_bung": 1.0, "trieu_chung_tren_4_tuan": 1.0}
+    },
+    {
+      "id": "B5_TEMPORAL_MAY_THANG",
+      "text": "đầy hơi mấy tháng nay",
+      "expected_confirmed": {"day_chuong_bung": 1.0, "trieu_chung_tren_4_tuan": 1.0}
+    },
+    {
+      "id": "B5_TEMPORAL_DOT_NHIEN",
+      "text": "đột nhiên chóng mặt quay cuồng",
+      "expected_confirmed": {"khoi_phat_dot_ngot": 1.0, "chong_mat_quay_cuong": 1.0}
+    },
+    {
+      "id": "B5_TEMPORAL_TU_TU",
+      "text": "nghẹt mũi từ từ dần dần",
+      "expected_confirmed": {"nghet_chay_mui": 1.0, "khoi_phat_tu_tu": 1.0}
+    },
+    {
+      "id": "B5_NUMERIC_39_DO",
+      "text": "tôi bị sốt 39 độ",
+      "expected_confirmed": {"sot": 1.0}
+    },
+    {
+      "id": "B5_NUMERIC_38_5_DO_C",
+      "text": "đo nhiệt kế 38.5 độ C",
+      "expected_confirmed": {"sot": 1.0}
+    },
+    {
+      "id": "B5_NUMERIC_ASCII",
+      "text": "toi bi sot 39 do",
+      "expected_confirmed": {"sot": 1.0}
+    },
+    {
+      "id": "B6_OOS_DAP_DAU_RED_FLAG",
+      "text": "tôi bị ngã đập đầu, đau đầu dữ dội",
+      "expected_confirmed": {"chan_thuong_dau": 1.0, "dau_dau_du_doi": 1.0, "dau_dau": 1.0},
+      "expect_out_of_scope": false,
+      "expected_red_flags": ["RF_07", "RF_10"]
+    },
+    {
+      "id": "B6_OOS_VA_DAU",
+      "text": "bị va đầu khi té ngã",
+      "expected_confirmed": {"chan_thuong_dau": 1.0},
+      "expect_out_of_scope": false,
+      "expected_red_flags": ["RF_07"]
+    },
+    {
+      "id": "B6_OOS_BONG_GAN",
+      "text": "bị bong gân và trầy xước chân",
+      "expected_confirmed": {},
+      "expect_out_of_scope": true
+    },
+    {
+      "id": "REAL_FLU_BUG_FIXED",
+      "text": "tôi bị sốt cao đột ngột, đau nhức người, ho khan",
+      "expected_confirmed": {"sot_cao_dot_ngot": 1.0, "sot": 1.0, "dau_nhuc_co_the": 1.0, "ho_khan": 1.0, "ho": 1.0}
+    },
+    {
+      "id": "REAL_FLU_ASCII",
+      "text": "toi bi sot cao dot ngot, dau nhuc nguoi, ho khan",
+      "expected_confirmed": {"sot_cao_dot_ngot": 1.0, "sot": 1.0, "dau_nhuc_co_the": 1.0, "ho_khan": 1.0, "ho": 1.0}
+    },
+    {
+      "id": "REAL_COLD",
+      "text": "nghẹt mũi, hắt xì, rát họng",
+      "expected_confirmed": {"nghet_chay_mui": 1.0, "hat_hoi": 1.0, "dau_hong": 1.0}
+    },
+    {
+      "id": "REAL_COLD_ASCII",
+      "text": "nghet mui, hat xi, rat hong",
+      "expected_confirmed": {"nghet_chay_mui": 1.0, "hat_hoi": 1.0, "dau_hong": 1.0}
+    },
+    {
+      "id": "REAL_GERD",
+      "text": "ợ nóng và trào vị chua",
+      "expected_confirmed": {"o_nong": 1.0, "vi_chua_mieng": 1.0}
+    },
+    {
+      "id": "REAL_VDDR",
+      "text": "đi ngoài phân lỏng kèm nôn ói",
+      "expected_confirmed": {"tieu_chay": 1.0, "non_mua": 1.0}
+    },
+    {
+      "id": "REAL_VERTIGO_ASCII",
+      "text": "chong mat quay cuong",
+      "expected_confirmed": {"chong_mat_quay_cuong": 1.0}
+    },
+    {
+      "id": "REAL_INSOMNIA",
+      "text": "khó ngủ, hay tỉnh giấc giữa đêm",
+      "expected_confirmed": {"mat_ngu": 1.0, "thuc_giac_ban_dem": 1.0}
+    },
+    {
+      "id": "REAL_ECZEMA",
+      "text": "da khô nứt nẻ ở khuỷu tay, ngứa",
+      "expected_confirmed": {"da_kho_bong_vay": 1.0, "ton_thuong_nep_gap": 1.0, "ngua_da": 1.0}
+    },
+    {
+      "id": "REAL_HIVES",
+      "text": "nổi sẩn gồ, châm chích",
+      "expected_confirmed": {"san_phu_noi_go": 1.0, "da_cham_chich_rat": 1.0}
+    },
+    {
+      "id": "REAL_ACNE",
+      "text": "da mặt bóng nhờn, mụn đầu đen",
+      "expected_confirmed": {"da_dau_nhon": 1.0, "mun_tren_da": 1.0}
+    },
+    {
+      "id": "REAL_RF_BREATH",
+      "text": "thở dốc không nói nổi",
+      "expected_confirmed": {"kho_tho_nang": 1.0, "kho_tho": 1.0},
+      "expected_red_flags": ["RF_01"]
+    },
+    {
+      "id": "REAL_RF_CONFUSED",
+      "text": "đột nhiên lú lẫn",
+      "expected_confirmed": {"lu_lan_dot_ngot": 1.0, "lu_lan": 1.0},
+      "expected_red_flags": ["RF_12"]
+    },
+    {
+      "id": "REAL_AURA_NOT_RF",
+      "text": "hoa mắt lóe sáng",
+      "expected_confirmed": {"hoa_mat_tien_trieu": 1.0},
+      "forbidden_red_flags": ["RF_13"]
+    }
+  ]
+}

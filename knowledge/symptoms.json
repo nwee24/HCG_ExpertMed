@@ -105,7 +105,15 @@
         "bị ho suốt"
       ],
       "question": "Bạn có đang bị ho không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "ho": [
+          "họ nói",
+          "bọn họ",
+          "họ hàng",
+          "họ tên"
+        ]
+      }
     },
     {
       "id": "ho_khan",
@@ -156,7 +164,22 @@
         "người hâm hấp sốt"
       ],
       "question": "Bạn có đang bị sốt (nóng người, đo thân nhiệt cao) không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "sốt": [
+          "sốt ruột",
+          "sốt sắng",
+          "sốt dẻo",
+          "nước sốt",
+          "sốt cà chua",
+          "sốt giá",
+          "cơn sốt giá",
+          "cơn sốt đất"
+        ],
+        "bị sốt": [
+          "tôi đá bóng bị bầm tím diện rộng"
+        ]
+      }
     },
     {
       "id": "sot_cao",
@@ -238,7 +261,12 @@
         "đau người"
       ],
       "question": "Bạn có bị đau nhức cơ thể hoặc đau mỏi cơ nhiều không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "đau người": [
+          "đau lòng"
+        ]
+      }
     },
     {
       "id": "mat_vi_khuu_giac",
@@ -280,7 +308,18 @@
         "đầu đau âm ỉ"
       ],
       "question": "Bạn có bị đau đầu không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "đau đầu": [
+          "đầu bếp",
+          "đầu tư",
+          "đầu tuần",
+          "đầu tháng",
+          "đầu năm",
+          "đầu tiên",
+          "đầu gối"
+        ]
+      }
     },
     {
       "id": "dau_dau_du_doi",
@@ -531,7 +570,12 @@
         "bị ói"
       ],
       "question": "Bạn có đang bị nôn mửa không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "nôn": [
+          "nôn nóng"
+        ]
+      }
     },
     {
       "id": "nang_hon_khi_nam",
@@ -617,7 +661,14 @@
         "đau bụng đi ngoài"
       ],
       "question": "Bạn có bị tiêu chảy (đi ngoài phân lỏng) không?",
-      "implies": []
+      "implies": [],
+      "exclude_phrases": {
+        "tiêu": [
+          "tiêu tiền",
+          "tiêu chuẩn",
+          "mục tiêu"
+        ]
+      }
     },
     {
       "id": "trieu_chung_tren_4_tuan",

@@ -36,4 +36,13 @@
    - Vấn đề: Câu `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` bỏ sót `dau_nhuc_co_the` và không bắn luật lõi cúm cũ; đồng thời `R_HH_CM_03` trước đây khóa `ALL=[met_kiet_suc]`.
    - Quyết định & lý do: Mở rộng mỗi triệu chứng >= 5 cụm không trùng; tách 2 luật lõi cúm (`R_HH_CM_01`: `ALL=[sot_cao_dot_ngot]` CF 0.6; `R_HH_CM_02`: `ALL=[dau_nhuc_co_the, khoi_phat_dot_ngot]` CF 0.7) và bỏ khóa `ALL=[met_kiet_suc]` ở `R_HH_CM_03` (`ANY`, CF 0.45) để `ho_khan` góp điểm hỗ trợ khi đã có luật lõi bắn.
 
+10. **Phân biệt "nôn nao" vs "nôn nóng" và các cụm loại trừ trong `knowledge/nlp.json`**:
+    - Vấn đề: Từ khóa ngắn (`sốt`, `nôn`, `ho`, `đầu`, `tiêu`) dễ khớp nhầm thành ngữ/từ ghép đời thường, và `"hơi"` trong `"đầy hơi"`, `"hắt hơi"` dễ nhầm thành từ không chắc chắn.
+    - Quyết định & lý do: Giữ `"nôn nao"` là `buon_non` (cảm giác buồn nôn thật), loại `"nôn nóng"` và các cụm nhiễu (`đá bóng`, `sốt ruột`, `nước sốt`, `tiêu tiền`, `đầu bếp`, `đầu tuần`, `mục tiêu`...) bằng `exclude_phrases` + `global_exclude_phrases`; chỉ xét `uncertainty/past/hypothetical` ngoài span triệu chứng đã khớp.
+
+11. **Ngưỡng nhiệt độ sốt (`sot 39 độ`) dựa trên NHS**:
+    - Vấn đề: Xác định ngưỡng độ C nào được ánh xạ khi người dùng nhập nhiệt độ.
+    - Quyết định & lý do: Trang *High temperature (fever) in adults - NHS* (`https://www.nhs.uk/symptoms/fever-in-adults/`) nêu `"38C or above"` là sốt (`sot`), không có ngưỡng riêng cho `39C`, nên regex `38–42°C` ánh xạ về `sot` (không gán `sot_cao`).
+
+
 
