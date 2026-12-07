@@ -19,3 +19,16 @@
 5. **Nguồn tài liệu Bộ Y tế cho nhóm `da`**:
    - Vấn đề: Kiểm tra tài liệu Da liễu Bộ Y tế (`75/QĐ-BYT` trên `kcb.vn`) có đoạn nguyên văn triệu chứng hay không.
    - Quyết định & lý do: Chỉ dùng nguồn NHS đã mở trực tiếp và chép nguyên văn; không thêm đoạn Bộ Y tế nếu không mở/đối chiếu được văn bản gốc để tránh bịa nguồn.
+
+6. **Khóa chế độ `draft` bằng `EXPERTMED_INCLUDE_DRAFT`**:
+   - Vấn đề: Người dùng cuối mặc định chỉ chạy luật `verified`, nhưng hiện toàn bộ luật đang ở `draft`.
+   - Quyết định & lý do: Mặc định tắt (`0`); chỉ khi đặt `EXPERTMED_INCLUDE_DRAFT=1` mới cho chạy `draft` và mọi kết quả đều gắn nhãn `"chưa kiểm duyệt"`.
+
+7. **Giới hạn đăng nhập sai & giao thức lưu file admin**:
+   - Vấn đề: Cần chống dò mật khẩu admin và chống ghi hỏng/lộ file JSON khi sửa luật.
+   - Quyết định & lý do: Dùng `secrets.compare_digest` với `EXPERTMED_ADMIN_PASSWORD`, khóa 5 phút nếu sai >= 5 lần (trong RAM), validate trên bản sao tạm trước rồi tạo `.bak` và ghi atomic (`os.replace`).
+
+8. **Chống XSS & bảo mật dữ liệu người dùng ở Frontend**:
+   - Vấn đề: Dữ liệu nhập tự do và nội dung tri thức hiển thị lên DOM có nguy cơ XSS.
+   - Quyết định & lý do: Toàn bộ `frontend/app.js` và `frontend/admin.js` chỉ dùng `textContent` (không `innerHTML`), không lưu/log nội dung người dùng nhập ra file.
+
