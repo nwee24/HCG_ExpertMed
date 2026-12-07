@@ -71,6 +71,7 @@
         "đau cổ họng",
         "viêm họng",
         "đau rát họng",
+        "cổ họng đau rát",
         "ngứa rát cổ họng",
         "nuốt đau họng"
       ],
@@ -124,7 +125,9 @@
         "ho không đờm",
         "ho khan rát cổ",
         "ho khan suốt",
-        "chỉ ho khan"
+        "chỉ ho khan",
+        "ho khan khan",
+        "ho khan không đờm"
       ],
       "question": "Bạn có bị ho khan (không có đờm) không?",
       "implies": [
@@ -161,7 +164,14 @@
         "thân nhiệt cao",
         "lên cơn sốt",
         "bị sốt",
-        "người hâm hấp sốt"
+        "người hâm hấp sốt",
+        "ớn lạnh",
+        "nóng ran",
+        "nóng ran lên",
+        "nóng người",
+        "rét run",
+        "người nóng bừng",
+        "lên cơn nóng"
       ],
       "question": "Bạn có đang bị sốt (nóng người, đo thân nhiệt cao) không?",
       "implies": [],
@@ -221,10 +231,11 @@
         "mệt",
         "uể oải",
         "mệt trong người",
-        "khó chịu trong người",
         "người mệt lừ đừ",
         "mệt người",
-        "thấy mệt"
+        "thấy mệt",
+        "người mệt rã rời",
+        "uể oải mệt mỏi"
       ],
       "question": "Bạn có cảm thấy mệt mỏi hoặc uể oải trong người không?",
       "implies": []
@@ -364,7 +375,11 @@
         "mất cảm giác thèm ăn",
         "không muốn ăn uống",
         "ngán ăn",
-        "ăn mất ngon"
+        "ăn mất ngon",
+        "ăn chán",
+        "ăn không vô",
+        "không thèm ăn",
+        "biếng ăn"
       ],
       "question": "Bạn có bị chán ăn hoặc ăn không ngon miệng không?",
       "implies": []
@@ -499,7 +514,10 @@
         "miệng có vị chua",
         "ợ hơi chua",
         "trào ngược vị chua",
-        "cổ họng có vị chua"
+        "cổ họng có vị chua",
+        "chua chua trong miệng",
+        "ợ lên chua",
+        "miệng chua"
       ],
       "question": "Bạn có cảm thấy vị chua trào lên trong miệng không?",
       "implies": []
@@ -554,7 +572,10 @@
         "lợm giọng",
         "buồn ói",
         "cảm giác muốn nôn",
-        "nao nao muốn nôn"
+        "nao nao muốn nôn",
+        "buồn nôn muốn ói",
+        "ói không ra",
+        "nôn khan"
       ],
       "question": "Bạn có cảm thấy buồn nôn không?",
       "implies": []
@@ -583,6 +604,7 @@
       "synonyms": [
         "nặng hơn khi nằm",
         "đau khi nằm xuống",
+        "ăn no nằm xuống",
         "khó chịu khi cúi người",
         "nặng hơn sau ăn",
         "nằm xuống thấy nóng rát hơn",
@@ -600,7 +622,9 @@
         "đau quặn bụng",
         "quặn bụng",
         "âm ỉ bụng",
-        "đau thượng vị"
+        "đau thượng vị",
+        "xót bụng",
+        "đau nhói bụng"
       ],
       "question": "Bạn có bị đau hoặc co thắt vùng bụng không?",
       "implies": []
@@ -786,7 +810,8 @@
         "nghe tiếng động thấy đau đầu",
         "sợ tiếng động mạnh",
         "nghe ồn rất khó chịu",
-        "nhạy cảm với âm thanh"
+        "nhạy cảm với âm thanh",
+        "nghe tiếng ồn khó chịu"
       ],
       "question": "Bạn có thấy khó chịu khi nghe tiếng ồn hoặc âm thanh lớn không?",
       "implies": []
@@ -827,7 +852,10 @@
         "kiến bò",
         "tê tay chân",
         "tê mặt",
-        "châm chích tay chân"
+        "châm chích tay chân",
+        "tê tê",
+        "tê tay",
+        "tê chân"
       ],
       "question": "Bạn có cảm giác tê bì hoặc châm chích như kiến bò ở tay, chân hay mặt không?",
       "implies": []
@@ -842,7 +870,10 @@
         "khó phát âm",
         "khó nói thành lời",
         "lưỡi cứng khó nói",
-        "nói lắp bắp không rõ chữ"
+        "nói lắp bắp không rõ chữ",
+        "líu lưỡi",
+        "nói chuyện líu lưỡi",
+        "nói không rõ"
       ],
       "question": "Bạn có gặp khó khăn khi nói hoặc phát âm không?",
       "implies": []
@@ -930,7 +961,13 @@
         "quay cuồng",
         "hoa mắt chóng mặt",
         "nhà cửa quay cuồng",
-        "mất thăng bằng"
+        "mất thăng bằng",
+        "nhà quay tròn",
+        "cái nhà quay tròn",
+        "cái nhà xoay",
+        "quay mòng mòng",
+        "xoay mòng mòng",
+        "choáng quay cuồng"
       ],
       "question": "Bạn có cảm giác bản thân hoặc mọi thứ xung quanh quay cuồng làm mất thăng bằng không?",
       "implies": []
@@ -1000,7 +1037,8 @@
         "mệt sau thức dậy",
         "ban ngày hay cáu gắt",
         "uể oải mất tập trung ban ngày",
-        "người lờ đờ ban ngày"
+        "người lờ đờ ban ngày",
+        "lờ đờ hay cáu gắt"
       ],
       "question": "Bạn có thấy mệt, cáu gắt hoặc khó tập trung vào ban ngày do thiếu ngủ không?",
       "implies": []
@@ -1227,9 +1265,11 @@
         "liệt nửa người",
         "không nhấc nổi tay",
         "liệt một bên mặt",
-        "méo mặt",
         "liệt một bên tay chân",
-        "tê yếu nửa người"
+        "tê yếu nửa người",
+        "yếu liệt",
+        "không nhấc tay nổi",
+        "tay chân yếu"
       ],
       "question": "Người bệnh có bị yếu hoặc liệt tay, chân hay một bên mặt không?",
       "implies": []
@@ -1273,6 +1313,20 @@
         "va đập vùng đầu"
       ],
       "question": "Người bệnh có mới bị chấn thương vùng đầu gần đây không?",
+      "implies": []
+    },
+    {
+      "id": "mat_meo",
+      "name": "Méo mặt hoặc xệ một bên mặt",
+      "synonyms": [
+        "méo mặt",
+        "xệ mặt",
+        "lệch miệng",
+        "xệ một bên mặt",
+        "cười bị lệch"
+      ],
+      "exclude_phrases": {},
+      "question": "Người bệnh có bị méo mặt, xệ một bên mặt hoặc lệch miệng khi cười nói không?",
       "implies": []
     }
   ]

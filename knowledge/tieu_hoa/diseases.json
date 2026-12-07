@@ -9,7 +9,12 @@
       "name": "Nhóm bệnh tiêu hóa",
       "group": "tieu_hoa",
       "is_a": "benh_tong_quat",
-      "typical_symptoms": ["dau_bung", "buon_non", "day_chuong_bung", "tieu_chay"],
+      "typical_symptoms": [
+        "dau_bung",
+        "buon_non",
+        "day_chuong_bung",
+        "tieu_chay"
+      ],
       "risk_level": "trung_binh",
       "department": "Khoa Tiêu hóa",
       "care_advice": [
@@ -140,7 +145,11 @@
       "source": {
         "title": "Norovirus (vomiting bug) - NHS",
         "url": "https://www.nhs.uk/conditions/norovirus/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ dưới 12 tháng, trẻ dưới 5 tuổi (dễ mất nước nhanh)",
+        "Người cao tuổi, người suy giảm miễn dịch hoặc có bệnh nền mạn tính"
+      ]
     },
     {
       "id": "hoi_chung_ruot_kich_thich",

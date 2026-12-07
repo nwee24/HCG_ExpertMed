@@ -6,7 +6,10 @@
       "name": "Cảnh báo suy hô hấp nặng hoặc tím tái",
       "if": {
         "all": [],
-        "any": ["kho_tho_nang", "tim_tai"],
+        "any": [
+          "kho_tho_nang",
+          "tim_tai"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Khó thở nặng (thở dốc, nghẹt, không nói được) hoặc môi/da tím tái là dấu hiệu suy hô hấp nguy hiểm. Hãy gọi cấp cứu 115 ngay.",
@@ -27,7 +30,9 @@
       "name": "Cảnh báo ho ra máu",
       "if": {
         "all": [],
-        "any": ["ho_ra_mau"],
+        "any": [
+          "ho_ra_mau"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Ho ra máu là dấu hiệu cần xử trí khẩn cấp. Không tự lái xe đến bệnh viện; hãy gọi cấp cứu 115 ngay.",
@@ -47,7 +52,10 @@
       "name": "Cảnh báo xuất huyết tiêu hóa cấp",
       "if": {
         "all": [],
-        "any": ["non_ra_mau", "phan_den"],
+        "any": [
+          "non_ra_mau",
+          "phan_den"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Nôn ra máu/chất nôn như bã cà phê hoặc đi ngoài phân đen dính sệt là dấu hiệu nghi xuất huyết tiêu hóa. Hãy gọi cấp cứu 115 hoặc đến ngay khoa Cấp cứu.",
@@ -68,7 +76,9 @@
       "name": "Cảnh báo phù mạch / sốc phản vệ đường thở",
       "if": {
         "all": [],
-        "any": ["sung_moi_luoi_hong"],
+        "any": [
+          "sung_moi_luoi_hong"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Sưng đột ngột môi, miệng, lưỡi, họng hoặc thít chặt cổ họng khó nuốt là dấu hiệu phản ứng dị ứng nghiêm trọng đe dọa đường thở. Hãy gọi cấp cứu 115 ngay.",
@@ -89,7 +99,10 @@
       "name": "Cảnh báo co giật hoặc yếu liệt thần kinh khu trú",
       "if": {
         "all": [],
-        "any": ["co_giat", "yeu_liet_chi"],
+        "any": [
+          "co_giat",
+          "yeu_liet_chi"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Co giật hoặc yếu liệt một bên cơ thể hay một bên mặt là dấu hiệu cấp cứu thần kinh. Hãy gọi cấp cứu 115 ngay.",
@@ -110,7 +123,9 @@
       "name": "Cảnh báo ngất và không đánh thức được",
       "if": {
         "all": [],
-        "any": ["ngat"],
+        "any": [
+          "ngat"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Ngất xỉu và không đánh thức được là dấu hiệu đe dọa tính mạng. Hãy gọi cấp cứu 115 ngay.",
@@ -130,7 +145,9 @@
       "name": "Cảnh báo chấn thương đầu",
       "if": {
         "all": [],
-        "any": ["chan_thuong_dau"],
+        "any": [
+          "chan_thuong_dau"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu mới xuất hiện hoặc kèm chấn thương đầu cần được kiểm tra cấp cứu ngay.",
@@ -149,8 +166,15 @@
       "id": "RF_08",
       "name": "Cảnh báo chóng mặt quay cuồng kèm dấu hiệu thần kinh cấp",
       "if": {
-        "all": ["chong_mat_quay_cuong"],
-        "any": ["nhin_doi_mat_thi_luc", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
+        "all": [
+          "chong_mat_quay_cuong"
+        ],
+        "any": [
+          "nhin_doi_mat_thi_luc",
+          "giam_thinh_luc",
+          "noi_kho",
+          "yeu_liet_chi"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Chóng mặt quay cuồng kèm nhìn đôi/mất thị lực, mất thính lực, nói khó hoặc yếu tê chi cần gọi cấp cứu 115 ngay.",
@@ -172,8 +196,14 @@
       "id": "RF_09",
       "name": "Cảnh báo sốt rất cao kèm cứng cổ nghi viêm màng não",
       "if": {
-        "all": ["sot_cao", "cung_co"],
-        "any": ["dau_dau", "dau_dau_du_doi"],
+        "all": [
+          "sot_cao",
+          "cung_co"
+        ],
+        "any": [
+          "dau_dau",
+          "dau_dau_du_doi"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu kèm sốt rất cao và cứng cổ là dấu hiệu cảnh báo viêm màng não cần cấp cứu ngay.",
@@ -193,7 +223,9 @@
       "name": "Cảnh báo đau đầu cực kỳ dữ dội khởi phát đột ngột",
       "if": {
         "all": [],
-        "any": ["dau_dau_du_doi"],
+        "any": [
+          "dau_dau_du_doi"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu cực kỳ dữ dội khởi phát đột ngột là dấu hiệu nguy hiểm cần cấp cứu ngay.",
@@ -213,7 +245,10 @@
       "name": "Cảnh báo đau bụng hoặc đau ngực dữ dội khởi phát đột ngột",
       "if": {
         "all": [],
-        "any": ["dau_nguc_du_doi", "dau_bung_du_doi"],
+        "any": [
+          "dau_nguc_du_doi",
+          "dau_bung_du_doi"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Đau bụng hoặc đau ngực dữ dội khởi phát đột ngột là dấu hiệu cấp cứu ngoại khoa/tim mạch. Hãy gọi cấp cứu 115 ngay.",
@@ -233,7 +268,9 @@
       "name": "Cảnh báo lú lẫn đột ngột",
       "if": {
         "all": [],
-        "any": ["lu_lan_dot_ngot"],
+        "any": [
+          "lu_lan_dot_ngot"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột (không nhận biết xung quanh) là dấu hiệu nguy hiểm cần gọi cấp cứu 115 ngay.",
@@ -253,7 +290,9 @@
       "name": "Cảnh báo mất thị lực, nhìn mờ hoặc nhìn đôi cấp tính",
       "if": {
         "all": [],
-        "any": ["nhin_doi_mat_thi_luc"],
+        "any": [
+          "nhin_doi_mat_thi_luc"
+        ],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Mất thị lực, nhìn mờ hoặc nhìn đôi đột ngột là dấu hiệu cấp cứu cần gọi 115 hoặc đi cấp cứu ngay.",
@@ -265,6 +304,31 @@
       "evidence": [
         "Immediate action required: Call 999 if you or your child:",
         "lose your vision, or have blurred or double vision"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "RF_14",
+      "name": "Cảnh báo nghi ngờ đột quỵ (méo mặt, yếu tay hoặc nói khó)",
+      "if": {
+        "all": [],
+        "any": ["mat_meo", "yeu_liet_chi", "noi_kho"],
+        "not": []
+      },
+      "message": "CẢNH BÁO CẤP CỨU 115: Méo mặt, yếu liệt một bên tay chân hoặc nói khó/líu lưỡi có thể là dấu hiệu đột quỵ (FAST). Hãy gọi cấp cứu 115 ngay lập tức và không tự lái xe đến viện.",
+      "department": "Khoa Cấp cứu",
+      "source": {
+        "title": "Symptoms of a stroke - NHS",
+        "url": "https://www.nhs.uk/conditions/stroke/symptoms/"
+      },
+      "evidence": [
+        "The main symptoms of a stroke can happen suddenly. They may include:",
+        "face weakness – one side of your face may droop (fall) and it might be hard to smile",
+        "arm weakness – you may not be able to fully lift both arms and keep them there because of weakness or numbness in 1 arm",
+        "speech problems – you may slur your words or sound confused",
+        "The easiest way to remember these symptoms is the word FAST. This stands for: face, arms, speech and time to call 999.",
+        "Immediate action required: Call 999 now if:",
+        "you think you're having, or have had a stroke"
       ],
       "status": "draft"
     }

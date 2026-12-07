@@ -9,7 +9,11 @@
       "name": "Nhóm bệnh thần kinh",
       "group": "than_kinh",
       "is_a": "benh_tong_quat",
-      "typical_symptoms": ["dau_dau", "chong_mat_quay_cuong", "mat_ngu"],
+      "typical_symptoms": [
+        "dau_dau",
+        "chong_mat_quay_cuong",
+        "mat_ngu"
+      ],
       "risk_level": "trung_binh",
       "department": "Khoa Thần kinh",
       "care_advice": [
@@ -69,7 +73,10 @@
       "source": {
         "title": "Migraine - NHS",
         "url": "https://www.nhs.uk/conditions/migraine/"
-      }
+      },
+      "risk_groups": [
+        "Phụ nữ đang mang thai hoặc mới sinh"
+      ]
     },
     {
       "id": "dau_dau_cang_thang",
@@ -103,7 +110,10 @@
       "source": {
         "title": "Tension headaches - NHS",
         "url": "https://www.nhs.uk/conditions/tension-headaches/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ em dưới 12 tuổi (nếu có dấu hiệu cảnh báo cần đi khám sớm)"
+      ]
     },
     {
       "id": "chong_mat_tien_dinh",

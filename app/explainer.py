@@ -50,6 +50,7 @@ class DiseaseExplanation(BaseModel):
     care_advice: list[str] = Field(default_factory=list)
     danger_signs_urgent: list[str] = Field(default_factory=list)
     danger_signs_emergency: list[str] = Field(default_factory=list)
+    risk_groups: list[str] = Field(default_factory=list)
     source: Optional[SourceRef] = None
     has_unverified_rules: bool = False
     unverified_label: Optional[str] = None
@@ -179,6 +180,7 @@ def build_explanation(
                 care_advice=list(frame.care_advice) if frame is not None else [],
                 danger_signs_urgent=list(frame.danger_signs_urgent) if frame is not None else [],
                 danger_signs_emergency=list(frame.danger_signs_emergency) if frame is not None else [],
+                risk_groups=list(frame.risk_groups) if frame is not None else [],
                 source=frame.source if frame is not None else None,
                 has_unverified_rules=has_unverified,
                 unverified_label="chưa kiểm duyệt" if has_unverified else None,

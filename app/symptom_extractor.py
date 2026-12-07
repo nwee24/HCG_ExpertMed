@@ -2,18 +2,15 @@
 
 Quy ước xử lý chính:
 - Chỉ dùng khớp không dấu khi văn bản đầu vào hoàn toàn không chứa dấu tiếng Việt;
-  nếu văn bản có ít nhất một ký tự tiếng Việt có dấu thì chỉ khớp trên bản có dấu
-  (ví dụ: "họ nói chuyện" không khớp nhầm thành "ho").
-- Chuẩn hóa từ viết tắt/teencode theo bảng JSON (tách riêng bản có dấu và không dấu
-  để giữ nguyên chế độ dấu của câu gốc).
-- Tách mệnh đề tại dấu câu (`.`, `,`, `;`, `!`, `?`, `:`, xuống dòng) và liên từ
-  chuyển ý (`nhưng`, `mà`, `tuy nhiên`, `song`). Từ nối `và` KHÔNG phải ranh giới
-  mệnh đề, nên trong `"không sốt và ho"` phủ định ở đầu mệnh đề áp dụng cho cả
-  hai triệu chứng (`sot = -1.0`, `ho = -1.0`).
-- Hỗ trợ mức độ chắc chắn (`uncertainty_cues` -> CF 0.5, trạng thái `uncertain`,
-  nhưng phủ định rõ ràng vẫn -1.0), quá khứ/giả định (`ignored`, CF 0.0),
-  cụm loại trừ theo từ đồng nghĩa (`exclude_phrases`), regex thời gian/nhiệt độ,
-  ngoài phạm vi (`out_of_scope.json`) và gợi ý lỗi chính tả (`suggested`, CF 0.0).
+  nếu văn bản có ít nhất một ký tự tiếng Việt có dấu thì chỉ khớp trên bản có dấu.
+- Chuẩn hóa viết tắt/teencode theo bảng JSON (tách riêng bản có dấu và không dấu).
+- Cho phép tối đa 2 từ đệm (`filler_words` trong nlp.json) giữa các từ của một cụm >= 2 từ.
+- Tách mệnh đề tại dấu câu (không cắt dấu thập phân như 38.5) và liên từ chuyển ý
+  (`nhưng mà`, `nhưng`, `mà`, `tuy nhiên`, `song`). Từ nối `và` không ngắt mệnh đề.
+- Hỗ trợ phủ định khẩu ngữ (tiền tố và hậu tố từ nlp.json), mức chắc chắn (CF 0.5,
+  riêng phủ định rõ ràng vẫn -1.0), quá khứ/giả định (`ignored`), mô tả mơ hồ (`vague_notice`),
+  người nói về người thân (`third_person_notice`), ngoài phạm vi (`out_of_scope.json`)
+  và gợi ý lỗi chính tả `difflib` (chỉ so n-gram cùng số từ 1-3, mỗi từ >= 4 ký tự, >= 0.85).
 """
 
 from collections import deque
@@ -32,29 +29,27 @@ VIETNAMESE_DIACRITICS = set(
 )
 
 CLAUSE_SPLIT_ACCENTED_RE = re.compile(
-    r"(?:(?<!\d)[.,](?!\d)|[;!?\n:])+\s*|(?<!\w)(?:nhưng|mà|tuy\s+nhiên|song)(?!\w)",
+    r"(?:(?<!\d)[.,](?!\d)|[;!?\n:])+\s*|(?<!\w)(?:nhưng\s+mà|nhưng|mà|tuy\s+nhiên|song)(?!\w)",
     flags=re.IGNORECASE,
 )
 CLAUSE_SPLIT_ASCII_RE = re.compile(
-    r"(?:(?<!\d)[.,](?!\d)|[;!?\n:])+\s*|(?<!\w)(?:nhung|ma|tuy\s+nhien|song)(?!\w)",
+    r"(?:(?<!\d)[.,](?!\d)|[;!?\n:])+\s*|(?<!\w)(?:nhung\s+ma|nhung|ma|tuy\s+nhien|song)(?!\w)",
     flags=re.IGNORECASE,
 )
 
-NEGATION_CUES_ACCENTED_RE = re.compile(
-    r"(?<!\w)(?:"
-    r"không\s+bị|không\s+có|không\s+thấy|không\s+còn|không\s+hề|"
-    r"chưa\s+bị|chưa\s+có|chưa\s+thấy|chẳng\s+bị|chẳng\s+có|"
-    r"chả\s+bị|chả\s+có|hết\s+bị|hết\s+thấy|hết\s+còn|"
-    r"không|chưa|chả|chẳng|hết"
-    r")(?!\w)"
+DEFAULT_NEGATION_ACCENTED: tuple[str, ...] = (
+    "làm gì có", "không hề", "không bị", "không có", "không thấy", "không còn",
+    "đâu có", "đâu bị", "đâu thấy", "chả có", "chả bị", "chẳng có", "chẳng bị",
+    "hổng có", "hông có", "chưa bị", "chưa có", "chưa thấy", "chưa từng",
+    "hết bị", "hết thấy", "hết còn", "nào có",
+    "không", "chưa", "chả", "chẳng", "hết", "hổng", "hông",
 )
-NEGATION_CUES_ASCII_RE = re.compile(
-    r"(?<!\w)(?:"
-    r"khong\s+bi|khong\s+co|khong\s+thay|khong\s+con|khong\s+he|"
-    r"chua\s+bi|chua\s+co|chua\s+thay|chang\s+bi|chang\s+co|"
-    r"cha\s+bi|cha\s+co|het\s+bi|het\s+thay|het\s+con|"
-    r"khong|chua|cha|chang|het"
-    r")(?!\w)"
+DEFAULT_NEGATION_ASCII: tuple[str, ...] = (
+    "lam gi co", "khong he", "khong bi", "khong co", "khong thay", "khong con",
+    "dau co", "dau bi", "dau thay", "cha co", "cha bi", "chang co", "chang bi",
+    "hong co", "chua bi", "chua co", "chua thay", "chua tung",
+    "het bi", "het thay", "het con", "nao co",
+    "khong", "chua", "cha", "chang", "het", "hong",
 )
 
 DEFAULT_IGNORED_PHRASES: tuple[str, ...] = (
@@ -92,6 +87,8 @@ class NlpAnalysisResult(BaseModel):
     unrecognized_phrases: list[str] = Field(default_factory=list)
     out_of_scope_notice: Optional[str] = None
     out_of_scope_topics: list[str] = Field(default_factory=list)
+    vague_notice: Optional[str] = None
+    third_person_notice: Optional[str] = None
 
 
 def strip_vietnamese_accents(text: str) -> str:
@@ -128,6 +125,18 @@ def _compile_cue_patterns(cues: Iterable[str], ascii_mode: bool = False) -> list
     return [re.compile(rf"(?<!\w){re.escape(p)}(?!\w)") for p in items]
 
 
+def _compile_cue_regex_union(cues: Iterable[str], ascii_mode: bool = False) -> re.Pattern[str]:
+    items = []
+    for c in cues:
+        norm = _normalize_whitespace(strip_vietnamese_accents(c) if ascii_mode else c)
+        if norm:
+            items.append(re.escape(norm).replace(r"\ ", r"\s+"))
+    items = sorted(set(items), key=len, reverse=True)
+    if not items:
+        return re.compile(r"(?!)")
+    return re.compile(rf"(?<!\w)(?:{'|'.join(items)})(?!\w)")
+
+
 class SymptomExtractor:
     """Bộ trích xuất triệu chứng tự nhiên theo mệnh đề và cấu hình JSON."""
 
@@ -155,6 +164,16 @@ class SymptomExtractor:
         self._teencode_acc_re = self._compile_teencode(self.nlp_config.teencode_accented)
         self._teencode_asc_re = self._compile_teencode(self.nlp_config.teencode_ascii)
 
+        neg_acc_list = self.nlp_config.negation_cues_accented or list(DEFAULT_NEGATION_ACCENTED)
+        neg_asc_list = self.nlp_config.negation_cues_ascii or list(DEFAULT_NEGATION_ASCII)
+        self._neg_acc_re = _compile_cue_regex_union(neg_acc_list, False)
+        self._neg_asc_re = _compile_cue_regex_union(neg_asc_list, True)
+        self._post_neg_acc_re = _compile_cue_regex_union(self.nlp_config.post_negation_cues_accented, False)
+        self._post_neg_asc_re = _compile_cue_regex_union(self.nlp_config.post_negation_cues_ascii, True)
+
+        self._filler_sep_acc = self._build_filler_sep(self.nlp_config.filler_words, False)
+        self._filler_sep_asc = self._build_filler_sep(self.nlp_config.filler_words, True)
+
         accented_entries: list[tuple[str, str, bool, re.Pattern[str], list[re.Pattern[str]]]] = []
         ascii_entries: list[tuple[str, str, bool, re.Pattern[str], list[re.Pattern[str]]]] = []
 
@@ -164,8 +183,9 @@ class SymptomExtractor:
             ascii_entries=ascii_entries,
         )
 
-        accented_entries.sort(key=lambda item: (-len(item[0]), item[1]))
-        ascii_entries.sort(key=lambda item: (-len(item[0]), item[1]))
+        # Sắp xếp ưu tiên cụm có nhiều từ / dài hơn trước để cụm chi tiết không bị từ đơn đè.
+        accented_entries.sort(key=lambda item: (-len(item[0].split()), -len(item[0]), item[1]))
+        ascii_entries.sort(key=lambda item: (-len(item[0].split()), -len(item[0]), item[1]))
         self._accented_patterns = accented_entries
         self._ascii_patterns = ascii_entries
 
@@ -175,6 +195,11 @@ class SymptomExtractor:
         self._ignored_ascii = self._compile_phrase_list(
             [_normalize_whitespace(strip_vietnamese_accents(p)) for p in raw_global_ignores]
         )
+
+        self._vague_acc = _compile_cue_patterns(self.nlp_config.vague_descriptions, False)
+        self._vague_asc = _compile_cue_patterns(self.nlp_config.vague_descriptions, True)
+        self._third_person_acc = _compile_cue_patterns(self.nlp_config.third_person_cues, False)
+        self._third_person_asc = _compile_cue_patterns(self.nlp_config.third_person_cues, True)
 
         self._uncertainty_acc = _compile_cue_patterns(self.nlp_config.uncertainty_cues, False)
         self._uncertainty_asc = _compile_cue_patterns(self.nlp_config.uncertainty_cues, True)
@@ -207,18 +232,50 @@ class SymptomExtractor:
             _normalize_whitespace(strip_vietnamese_accents(w)) for w in self.nlp_config.stopwords
         }
 
-        # Bảng từ khóa chuẩn bị cho gợi ý lỗi chính tả difflib
-        self._typo_vocab_acc: list[tuple[str, str]] = []
-        self._typo_vocab_asc: list[tuple[str, str]] = []
-        min_len = self.nlp_config.typo_config.min_length
+        # Bảng từ khóa chuẩn bị cho gợi ý lỗi chính tả difflib (nhóm theo số từ 1..3, mỗi từ >= min_word_length)
+        typo_cfg = self.nlp_config.typo_config
+        self._typo_vocab_acc: dict[int, list[tuple[str, str]]] = {}
+        self._typo_vocab_asc: dict[int, list[tuple[str, str]]] = {}
         for sym in self.symptoms_by_id.values():
             for phr in sym.synonyms:
                 acc = _normalize_whitespace(phr)
-                if len(acc) >= min_len:
-                    self._typo_vocab_acc.append((acc, sym.id))
+                acc_words = acc.split()
+                if (
+                    typo_cfg.min_words <= len(acc_words) <= typo_cfg.max_words
+                    and len(acc) >= typo_cfg.min_length
+                    and all(len(w) >= typo_cfg.min_word_length for w in acc_words)
+                ):
+                    self._typo_vocab_acc.setdefault(len(acc_words), []).append((acc, sym.id))
+
                 asc = _normalize_whitespace(strip_vietnamese_accents(acc))
-                if len(asc) >= min_len:
-                    self._typo_vocab_asc.append((asc, sym.id))
+                asc_words = asc.split()
+                if (
+                    typo_cfg.min_words <= len(asc_words) <= typo_cfg.max_words
+                    and len(asc) >= typo_cfg.min_length
+                    and all(len(w) >= typo_cfg.min_word_length for w in asc_words)
+                ):
+                    self._typo_vocab_asc.setdefault(len(asc_words), []).append((asc, sym.id))
+
+    @staticmethod
+    def _build_filler_sep(filler_words: list[str], ascii_mode: bool) -> str:
+        """Tạo regex khoảng nối cho phép chen 0..2 từ đệm giữa các từ trong cụm."""
+        words = []
+        for w in filler_words:
+            norm = _normalize_whitespace(strip_vietnamese_accents(w) if ascii_mode else w)
+            if norm:
+                words.append(re.escape(norm))
+        if not words:
+            return r"\s+"
+        joined = "|".join(sorted(set(words), key=len, reverse=True))
+        return rf"\s+(?:(?:{joined})\s+){{0,2}}"
+
+    @staticmethod
+    def _compile_phrase_with_filler(phrase: str, filler_sep: str) -> re.Pattern[str]:
+        parts = phrase.split()
+        if len(parts) <= 1:
+            return re.compile(rf"(?<!\w){re.escape(phrase)}(?!\w)")
+        body = filler_sep.join(re.escape(p) for p in parts)
+        return re.compile(rf"(?<!\w){body}(?!\w)")
 
     @staticmethod
     def _compile_teencode(mapping: dict[str, str]) -> list[tuple[re.Pattern[str], str]]:
@@ -235,7 +292,7 @@ class SymptomExtractor:
         accented_entries: list[tuple[str, str, bool, re.Pattern[str], list[re.Pattern[str]]]],
         ascii_entries: list[tuple[str, str, bool, re.Pattern[str], list[re.Pattern[str]]]],
     ) -> None:
-        """Lập bảng mẫu khớp có dấu và không dấu kèm exclude_phrases từng từ đồng nghĩa."""
+        """Lập bảng mẫu khớp có dấu và không dấu kèm từ đệm và exclude_phrases."""
         ignored_norm = {_normalize_whitespace(p) for p in ignored_phrases}
         seen_acc: set[tuple[str, str]] = set()
         seen_asc: set[tuple[str, str]] = set()
@@ -255,13 +312,13 @@ class SymptomExtractor:
 
             if (acc, sym_id) not in seen_acc:
                 seen_acc.add((acc, sym_id))
-                pat = re.compile(rf"(?<!\w){re.escape(acc)}(?!\w)")
+                pat = self._compile_phrase_with_filler(acc, self._filler_sep_acc)
                 accented_entries.append((acc, sym_id, self_positive, pat, excl_acc))
 
             asc = _normalize_whitespace(strip_vietnamese_accents(acc))
             if asc and (asc, sym_id) not in seen_asc:
                 seen_asc.add((asc, sym_id))
-                pat_asc = re.compile(rf"(?<!\w){re.escape(asc)}(?!\w)")
+                pat_asc = self._compile_phrase_with_filler(asc, self._filler_sep_asc)
                 ascii_entries.append((asc, sym_id, self_positive, pat_asc, excl_asc))
 
         for exc_phrase, sym_id in self._positive_exceptions.items():
@@ -295,20 +352,31 @@ class SymptomExtractor:
         ]
 
     def analyze(self, text: str) -> NlpAnalysisResult:
-        """Phân tích toàn diện: trích xuất, độ chắc chắn, quá khứ/giả định, ngoài phạm vi và gợi ý chính tả."""
+        """Phân tích toàn diện: trích xuất, từ đệm, phủ định khẩu ngữ, mơ hồ và người thân."""
         if not text or not text.strip():
             return NlpAnalysisResult()
 
-        # Kiểm tra có dấu TRƯỚC khi chuẩn hóa teencode để giữ đúng chế độ không dấu.
         use_accented = has_vietnamese_diacritics(text)
-        working_text = _normalize_whitespace(text)
+        raw_norm = _normalize_whitespace(text)
+
+        # Kiểm tra người nói về người thân trước khi teencode chuẩn hóa đại từ
+        tp_source = raw_norm if use_accented else _normalize_whitespace(strip_vietnamese_accents(raw_norm))
+        tp_pats = self._third_person_acc if use_accented else self._third_person_asc
+        has_third_person = any(p.search(tp_source) for p in tp_pats)
+        third_person_notice = (
+            self.nlp_config.third_person_notice if has_third_person else None
+        )
+
         if use_accented:
+            working_text = raw_norm
             for pat, rep in self._teencode_acc_re:
                 working_text = pat.sub(rep, working_text)
             clauses = CLAUSE_SPLIT_ACCENTED_RE.split(working_text)
             patterns = self._accented_patterns
             ignored_patterns = self._ignored_accented
-            neg_re = NEGATION_CUES_ACCENTED_RE
+            vague_patterns = self._vague_acc
+            neg_re = self._neg_acc_re
+            post_neg_re = self._post_neg_acc_re
             uncert_res = self._uncertainty_acc
             past_res = self._past_acc
             hypo_res = self._hypo_acc
@@ -318,13 +386,15 @@ class SymptomExtractor:
             typo_vocab = self._typo_vocab_acc
             full_for_oos = working_text
         else:
-            ascii_text = _normalize_whitespace(strip_vietnamese_accents(working_text))
+            ascii_text = _normalize_whitespace(strip_vietnamese_accents(raw_norm))
             for pat, rep in self._teencode_asc_re:
                 ascii_text = pat.sub(rep, ascii_text)
             clauses = CLAUSE_SPLIT_ASCII_RE.split(ascii_text)
             patterns = self._ascii_patterns
             ignored_patterns = self._ignored_ascii
-            neg_re = NEGATION_CUES_ASCII_RE
+            vague_patterns = self._vague_asc
+            neg_re = self._neg_asc_re
+            post_neg_re = self._post_neg_asc_re
             uncert_res = self._uncertainty_asc
             past_res = self._past_asc
             hypo_res = self._hypo_asc
@@ -336,17 +406,19 @@ class SymptomExtractor:
 
         all_items: list[ExtractedSymptom] = []
         unrecognized: list[str] = []
+        has_vague = False
 
         for raw_clause in clauses:
             clause = raw_clause.strip()
             if not clause:
                 continue
-            clause_items, clause_unrec = self._analyze_clause(
+            clause_items, clause_unrec, clause_vague = self._analyze_clause(
                 clause=clause,
-                use_accented=use_accented,
                 patterns=patterns,
                 ignored_patterns=ignored_patterns,
+                vague_patterns=vague_patterns,
                 neg_re=neg_re,
+                post_neg_re=post_neg_re,
                 uncert_res=uncert_res,
                 past_res=past_res,
                 hypo_res=hypo_res,
@@ -356,6 +428,8 @@ class SymptomExtractor:
             )
             all_items.extend(clause_items)
             unrecognized.extend(clause_unrec)
+            if clause_vague:
+                has_vague = True
 
         confirmed: dict[str, float] = {}
         for item in all_items:
@@ -372,8 +446,8 @@ class SymptomExtractor:
                 if first_notice is None:
                     first_notice = notice
 
-        # Chỉ hiển thị thông báo ngoài phạm vi khi không trích xuất được triệu chứng nào trong tri thức.
         oos_notice = first_notice if (matched_topics and not confirmed) else None
+        vague_notice = self.nlp_config.vague_notice if has_vague else None
 
         return NlpAnalysisResult(
             items=all_items,
@@ -381,6 +455,8 @@ class SymptomExtractor:
             unrecognized_phrases=unrecognized,
             out_of_scope_notice=oos_notice,
             out_of_scope_topics=matched_topics,
+            vague_notice=vague_notice,
+            third_person_notice=third_person_notice,
         )
 
     def _expand_positive_implies(
@@ -409,21 +485,29 @@ class SymptomExtractor:
     def _analyze_clause(
         self,
         clause: str,
-        use_accented: bool,
         patterns: list[tuple[str, str, bool, re.Pattern[str], list[re.Pattern[str]]]],
         ignored_patterns: list[re.Pattern[str]],
+        vague_patterns: list[re.Pattern[str]],
         neg_re: re.Pattern[str],
+        post_neg_re: re.Pattern[str],
         uncert_res: list[re.Pattern[str]],
         past_res: list[re.Pattern[str]],
         hypo_res: list[re.Pattern[str]],
         temporal_res: list[tuple[str, float, re.Pattern[str]]],
         stopwords: set[str],
-        typo_vocab: list[tuple[str, str]],
-    ) -> tuple[list[ExtractedSymptom], list[str]]:
+        typo_vocab: dict[int, list[tuple[str, str]]],
+    ) -> tuple[list[ExtractedSymptom], list[str], bool]:
         occupied: list[tuple[int, int]] = []
+        clause_vague = False
+
         for ign_pat in ignored_patterns:
             for match in ign_pat.finditer(clause):
                 occupied.append((match.start(), match.end()))
+
+        for v_pat in vague_patterns:
+            for match in v_pat.finditer(clause):
+                occupied.append((match.start(), match.end()))
+                clause_vague = True
 
         raw_matches: list[tuple[int, int, str, str, bool]] = []
         symptom_spans: list[tuple[int, int]] = []
@@ -436,7 +520,7 @@ class SymptomExtractor:
                     continue
                 occupied.append((start, end))
                 symptom_spans.append((start, end))
-                raw_matches.append((start, end, phrase, sym_id, self_positive))
+                raw_matches.append((start, end, match.group(0), sym_id, self_positive))
 
         for sym_id, _t_cf, t_pat in temporal_res:
             for match in t_pat.finditer(clause):
@@ -472,7 +556,7 @@ class SymptomExtractor:
         prev_end = 0
         prev_negated: Optional[bool] = None
 
-        for start, end, phrase, sym_id, self_positive in raw_matches:
+        for idx, (start, end, phrase, sym_id, self_positive) in enumerate(raw_matches):
             matched_sym_ids.add(sym_id)
             sym_obj = self.symptoms_by_id.get(sym_id)
             sym_name = sym_obj.name if sym_obj else sym_id
@@ -500,9 +584,15 @@ class SymptomExtractor:
                 prev_negated = False
             else:
                 prefix = clause[prev_end:start]
+                next_start = raw_matches[idx + 1][0] if idx + 1 < len(raw_matches) else len(clause)
+                suffix = clause[end:next_start]
+
                 neg_count = len(neg_re.findall(prefix))
+                post_neg = bool(post_neg_re.search(suffix))
                 if neg_count > 0:
                     is_negated = (neg_count % 2) == 1
+                elif post_neg:
+                    is_negated = True
                 elif prev_negated is not None:
                     is_negated = prev_negated
                 else:
@@ -532,9 +622,8 @@ class SymptomExtractor:
                 )
             )
 
-        # Thu thập phần văn bản còn lại để tìm gợi ý lỗi chính tả & cụm không hiểu
         leftover_spans = self._collect_leftover_spans(
-            clause, occupied, neg_re, uncert_res + past_res + hypo_res
+            clause, occupied, neg_re, post_neg_re, uncert_res + past_res + hypo_res
         )
         unrecognized: list[str] = []
         typo_cfg = self.nlp_config.typo_config
@@ -543,26 +632,36 @@ class SymptomExtractor:
             tokens = [t for t in span_text.split() if t not in stopwords]
             if not tokens:
                 continue
-            cleaned = " ".join(tokens)
             suggested_item = self._find_typo_suggestion(
-                cleaned, clause, typo_vocab, typo_cfg.min_length, typo_cfg.min_ratio, typo_cfg.max_length_diff, matched_sym_ids
+                tokens=tokens,
+                clause=clause,
+                vocab_by_len=typo_vocab,
+                min_words=typo_cfg.min_words,
+                max_words=typo_cfg.max_words,
+                min_word_length=typo_cfg.min_word_length,
+                min_ratio=typo_cfg.min_ratio,
+                max_length_diff=typo_cfg.max_length_diff,
+                already_matched=matched_sym_ids,
             )
             if suggested_item is not None:
                 matched_sym_ids.add(suggested_item.symptom_id)
                 clause_items.append(suggested_item)
-            elif len(cleaned) >= 2:
-                unrecognized.append(cleaned)
+            else:
+                cleaned = " ".join(tokens)
+                if len(cleaned) >= 2:
+                    unrecognized.append(cleaned)
 
-        return clause_items, unrecognized
+        return clause_items, unrecognized, clause_vague
 
     @staticmethod
     def _collect_leftover_spans(
         clause: str,
         occupied: list[tuple[int, int]],
         neg_re: re.Pattern[str],
+        post_neg_re: re.Pattern[str],
         cue_patterns: list[re.Pattern[str]],
     ) -> list[str]:
-        """Lấy các đoạn chưa được khớp trong mệnh đề và gọt bớt từ phủ định/nghi vấn."""
+        """Lấy các đoạn chưa khớp trong mệnh đề và loại bỏ từ phủ định/nghi vấn."""
         spans = sorted(occupied)
         pieces: list[str] = []
         cursor = 0
@@ -576,6 +675,7 @@ class SymptomExtractor:
         out: list[str] = []
         for piece in pieces:
             cleaned = neg_re.sub(" ", piece)
+            cleaned = post_neg_re.sub(" ", cleaned)
             for pat in cue_patterns:
                 cleaned = pat.sub(" ", cleaned)
             cleaned = re.sub(r"\s+", " ", cleaned).strip()
@@ -585,42 +685,45 @@ class SymptomExtractor:
 
     def _find_typo_suggestion(
         self,
-        phrase: str,
+        tokens: list[str],
         clause: str,
-        vocab: list[tuple[str, str]],
-        min_length: int,
+        vocab_by_len: dict[int, list[tuple[str, str]]],
+        min_words: int,
+        max_words: int,
+        min_word_length: int,
         min_ratio: float,
         max_length_diff: int,
         already_matched: set[str],
     ) -> Optional[ExtractedSymptom]:
-        """Dùng difflib gợi ý lỗi chính tả gần đúng (chỉ cụm >= min_length)."""
-        if not vocab or len(phrase) < min_length:
+        """Chỉ so n-gram 1..3 từ có CÙNG số từ với cụm đồng nghĩa, mỗi từ >= min_word_length."""
+        if not vocab_by_len or not tokens:
             return None
 
         best_ratio = 0.0
         best_sym_id: Optional[str] = None
         best_target = ""
+        best_phrase = ""
 
-        # Kiểm tra cả toàn cụm hoặc n-gram 1..4 từ trong cụm
-        words = phrase.split()
-        candidates = [phrase]
-        for n in range(min(4, len(words)), 0, -1):
-            for i in range(len(words) - n + 1):
-                sub = " ".join(words[i : i + n])
-                if len(sub) >= min_length and sub not in candidates:
-                    candidates.append(sub)
-
-        for cand in candidates:
-            for target_phrase, sym_id in vocab:
-                if sym_id in already_matched:
+        for n in range(min(max_words, len(tokens)), min_words - 1, -1):
+            targets = vocab_by_len.get(n)
+            if not targets:
+                continue
+            for i in range(len(tokens) - n + 1):
+                sub_tokens = tokens[i : i + n]
+                if any(len(w) < min_word_length for w in sub_tokens):
                     continue
-                if abs(len(cand) - len(target_phrase)) > max_length_diff:
-                    continue
-                ratio = SequenceMatcher(None, cand, target_phrase).ratio()
-                if ratio >= min_ratio and ratio > best_ratio:
-                    best_ratio = ratio
-                    best_sym_id = sym_id
-                    best_target = target_phrase
+                cand = " ".join(sub_tokens)
+                for target_phrase, sym_id in targets:
+                    if sym_id in already_matched:
+                        continue
+                    if abs(len(cand) - len(target_phrase)) > max_length_diff:
+                        continue
+                    ratio = SequenceMatcher(None, cand, target_phrase).ratio()
+                    if ratio >= min_ratio and ratio > best_ratio:
+                        best_ratio = ratio
+                        best_sym_id = sym_id
+                        best_target = target_phrase
+                        best_phrase = cand
 
         if best_sym_id is None:
             return None
@@ -630,7 +733,7 @@ class SymptomExtractor:
             symptom_name=sym_obj.name if sym_obj else best_sym_id,
             status="suggested",
             cf=0.0,
-            matched_phrase=phrase,
+            matched_phrase=best_phrase,
             clause=clause,
             reason=f"Gợi ý gần giống '{best_target}' ({round(best_ratio * 100)}%)",
         )

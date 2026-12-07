@@ -9,7 +9,12 @@
       "name": "Nhóm bệnh hô hấp",
       "group": "ho_hap",
       "is_a": "benh_tong_quat",
-      "typical_symptoms": ["ho", "sot", "dau_hong", "kho_tho"],
+      "typical_symptoms": [
+        "ho",
+        "sot",
+        "dau_hong",
+        "kho_tho"
+      ],
       "risk_level": "trung_binh",
       "department": "Khoa Hô hấp",
       "care_advice": [
@@ -58,14 +63,16 @@
       "danger_signs_urgent": [
         "Sốt kéo dài hơn 3 ngày hoặc sốt rất cao kèm nóng lạnh rét run",
         "Triệu chứng nặng lên hoặc không đỡ sau 10 ngày",
-        "Ho kéo dài hơn 3 tuần",
-        "Có bệnh nền mạn tính hoặc suy giảm miễn dịch"
+        "Ho kéo dài hơn 3 tuần"
       ],
       "danger_signs_emergency": [],
       "source": {
         "title": "Common cold - NHS",
         "url": "https://www.nhs.uk/conditions/common-cold/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ nhỏ, người có bệnh nền mạn tính (tim, phổi, thận, tiểu đường) hoặc suy giảm miễn dịch"
+      ]
     },
     {
       "id": "cum_mua",
@@ -92,8 +99,7 @@
         "Cân nhắc test nhanh hoặc RT-PCR tại cơ sở y tế nếu cần khẳng định virus cúm"
       ],
       "danger_signs_urgent": [
-        "Cảm thấy rất mệt nặng hoặc triệu chứng không cải thiện sau 7 ngày",
-        "Thuộc nhóm nguy cơ cao (trẻ nhỏ, từ 65 tuổi trở lên, mang thai/mới sinh, bệnh nền mạn tính, suy giảm miễn dịch)"
+        "Cảm thấy rất mệt nặng hoặc triệu chứng không cải thiện sau 7 ngày"
       ],
       "danger_signs_emergency": [
         "Đau ngực đột ngột",
@@ -102,7 +108,11 @@
       "source": {
         "title": "Flu - NHS",
         "url": "https://www.nhs.uk/conditions/flu/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ nhỏ, người từ 65 tuổi trở lên, phụ nữ mang thai hoặc mới sinh",
+        "Người có bệnh nền mạn tính hoặc suy giảm miễn dịch"
+      ]
     },
     {
       "id": "viem_phe_quan_cap",
@@ -139,7 +149,11 @@
       "source": {
         "title": "Bronchitis - NHS",
         "url": "https://www.nhs.uk/conditions/bronchitis/"
-      }
+      },
+      "risk_groups": [
+        "Người trên 65 tuổi, phụ nữ mang thai, trẻ nhỏ từ 4 tuổi trở xuống",
+        "Người có bệnh nền mạn tính hoặc suy giảm miễn dịch"
+      ]
     },
     {
       "id": "viem_phoi",
@@ -167,8 +181,7 @@
         "Nếu được kê kháng sinh, cần uống đủ liệu trình và liên hệ bác sĩ nếu không đỡ sau 2–3 ngày"
       ],
       "danger_signs_urgent": [
-        "Ho kéo dài tới 3 tuần hoặc khạc đờm màu vàng/xanh",
-        "Nhóm nguy cơ dễ trở nặng (trên 65 tuổi, trẻ nhỏ, bệnh tim mạch hoặc phổi mạn tính) cần đi khám sớm"
+        "Ho kéo dài tới 3 tuần hoặc khạc đờm màu vàng/xanh"
       ],
       "danger_signs_emergency": [
         "Da, môi hoặc lưỡi nhợt nhạt, xanh tím hoặc nổi vân loang",
@@ -178,7 +191,11 @@
       "source": {
         "title": "Pneumonia - NHS",
         "url": "https://www.nhs.uk/conditions/pneumonia/"
-      }
+      },
+      "risk_groups": [
+        "Người trên 65 tuổi, trẻ sơ sinh hoặc trẻ nhỏ",
+        "Người có bệnh tim mạch hoặc bệnh phổi mạn tính"
+      ]
     }
   ]
 }

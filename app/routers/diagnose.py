@@ -40,6 +40,8 @@ class ExtractResponse(BaseModel):
     confirmed_symptoms: dict[str, float] = Field(default_factory=dict)
     unrecognized_phrases: list[str] = Field(default_factory=list)
     out_of_scope_notice: Optional[str] = None
+    vague_notice: Optional[str] = None
+    third_person_notice: Optional[str] = None
     red_flags: list[RedFlagAlert] = Field(default_factory=list)
     disclaimer: str = DISCLAIMER_TEXT
 
@@ -77,6 +79,8 @@ class DiagnoseResponse(BaseModel):
     unverified_label: Optional[str] = None
     explanation: list[DiseaseExplanation] = Field(default_factory=list)
     out_of_scope_notice: Optional[str] = None
+    vague_notice: Optional[str] = None
+    third_person_notice: Optional[str] = None
     disclaimer: str = DISCLAIMER_TEXT
 
 
@@ -146,6 +150,8 @@ def extract_symptoms(req: ExtractRequest, request: Request) -> ExtractResponse:
         confirmed_symptoms=confirmed,
         unrecognized_phrases=analysis.unrecognized_phrases,
         out_of_scope_notice=oos_notice,
+        vague_notice=analysis.vague_notice,
+        third_person_notice=analysis.third_person_notice,
         red_flags=alerts,
         disclaimer=DISCLAIMER_TEXT,
     )
@@ -310,14 +316,20 @@ def diagnose(req: DiagnoseRequest, request: Request) -> DiagnoseResponse:
     )
 
     oos_notice: Optional[str] = None
+    vague_notice: Optional[str] = None
+    third_person_notice: Optional[str] = None
+    analysis = runtime.extractor.analyze(req.text) if req.text.strip() else None
+    if analysis:
+        vague_notice = analysis.vague_notice
+        third_person_notice = analysis.third_person_notice
+
     if req.confirmed_symptoms is not None:
         combined_input = {k: float(v) for k, v in req.confirmed_symptoms.items()}
         for sid in req.selected_symptoms:
             combined_input[sid] = 1.0
-        if not combined_input and req.text.strip():
-            oos_notice = runtime.extractor.analyze(req.text).out_of_scope_notice
+        if not combined_input and analysis:
+            oos_notice = analysis.out_of_scope_notice
     else:
-        analysis = runtime.extractor.analyze(req.text) if req.text.strip() else None
         combined_input = dict(analysis.confirmed_symptoms) if analysis else {}
         for sid in req.selected_symptoms:
             combined_input[sid] = 1.0
@@ -336,9 +348,13 @@ def diagnose(req: DiagnoseRequest, request: Request) -> DiagnoseResponse:
         extracted=combined_input,
         include_draft=session.include_draft,
     )
+    resp.vague_notice = vague_notice
+    resp.third_person_notice = third_person_notice
     if oos_notice and resp.insufficient_evidence:
         resp.out_of_scope_notice = oos_notice
         resp.message = oos_notice
+    elif vague_notice and resp.insufficient_evidence and not resp.red_flags:
+        resp.message = vague_notice
     return resp
 
 

@@ -133,6 +133,10 @@ def resolve_all_frames(
                 [item.danger_signs_emergency for item in chain],
                 defaults.danger_signs_emergency,
             ),
+            risk_groups=_merge_unique_lists(
+                [item.risk_groups for item in chain],
+                [],
+            ),
             source=_resolve_single_slot(chain, "source", None),
             inheritance_chain=[item.id for item in chain],
         )

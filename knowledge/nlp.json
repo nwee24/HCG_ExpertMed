@@ -10,7 +10,8 @@
     "bt": "bình thường",
     "vs": "với",
     "bik": "biết",
-    "ng": "người"
+    "ng": "người",
+    "tui": "tôi"
   },
   "teencode_ascii": {
     "k": "khong",
@@ -20,8 +21,32 @@
     "bt": "binh thuong",
     "vs": "voi",
     "bik": "biet",
-    "ng": "nguoi"
+    "ng": "nguoi",
+    "tui": "toi"
   },
+  "filler_words": [
+    "thì", "là", "cũng", "rất", "hơi", "cứ", "lại", "mà", "đã", "ở", "lên", "ra", "nó", "càng", "còn", "bị", "vẫn", "rồi"
+  ],
+  "negation_cues_accented": [
+    "làm gì có", "không hề", "không bị", "không có", "không thấy", "không còn",
+    "đâu có", "đâu bị", "đâu thấy", "chả có", "chả bị", "chẳng có", "chẳng bị",
+    "hổng có", "hông có", "chưa bị", "chưa có", "chưa thấy", "chưa từng",
+    "hết bị", "hết thấy", "hết còn", "nào có",
+    "không", "chưa", "chả", "chẳng", "hết", "hổng", "hông"
+  ],
+  "negation_cues_ascii": [
+    "lam gi co", "khong he", "khong bi", "khong co", "khong thay", "khong con",
+    "dau co", "dau bi", "dau thay", "cha co", "cha bi", "chang co", "chang bi",
+    "hong co", "chua bi", "chua co", "chua thay", "chua tung",
+    "het bi", "het thay", "het con", "nao co",
+    "khong", "chua", "cha", "chang", "het", "hong"
+  ],
+  "post_negation_cues_accented": [
+    "gì đâu", "chút nào", "tí nào", "hết rồi"
+  ],
+  "post_negation_cues_ascii": [
+    "gi dau", "chut nao", "ti nao", "het roi"
+  ],
   "global_exclude_phrases": [
     "tôi đá bóng",
     "đá bóng",
@@ -84,7 +109,12 @@
     "đã khỏi",
     "lúc trước",
     "ngày xưa",
-    "tháng trước"
+    "tháng trước",
+    "mấy bữa trước",
+    "bữa trước",
+    "hôm trước",
+    "tự hết",
+    "đỡ rồi"
   ],
   "hypothetical_cues": [
     "sợ bị",
@@ -92,9 +122,43 @@
     "nếu bị",
     "giả sử",
     "có phải",
+    "không biết có phải",
     "lỡ bị",
     "ngộ nhỡ"
   ],
+  "vague_descriptions": [
+    "trong người nó cứ làm sao ấy",
+    "trong người cứ làm sao",
+    "nó cứ làm sao ấy",
+    "khó chịu trong người",
+    "người không được khỏe",
+    "không khỏe",
+    "mệt mỏi chung chung",
+    "trong người khó chịu"
+  ],
+  "vague_notice": "Mô tả còn chung chung, bạn có thể nói rõ hơn (ví dụ: sốt, đau ở đâu, ho, khó thở...).",
+  "third_person_cues": [
+    "bà nhà tui",
+    "bà nhà tôi",
+    "ông nhà tui",
+    "ông nhà tôi",
+    "ông tui",
+    "ông tôi",
+    "bà tui",
+    "bà tôi",
+    "chồng tôi",
+    "vợ tôi",
+    "con tôi",
+    "con tui",
+    "mẹ tôi",
+    "má tui",
+    "bố tôi",
+    "ba tui",
+    "cháu tôi",
+    "người nhà tôi",
+    "bác tôi"
+  ],
+  "third_person_notice": "Bạn đang mô tả cho người khác. Kết quả áp dụng cho người được mô tả.",
   "temporal_numeric_patterns": [
     {
       "id": "TEMPORAL_4_WEEKS",
@@ -127,15 +191,19 @@
   ],
   "typo_config": {
     "min_length": 5,
-    "min_ratio": 0.84,
+    "min_word_length": 4,
+    "min_words": 1,
+    "max_words": 3,
+    "min_ratio": 0.85,
     "max_length_diff": 2
   },
   "stopwords": [
-    "tôi", "mình", "em", "anh", "chị", "bạn", "ông", "bà", "bé", "trẻ",
-    "bị", "thấy", "cảm", "cảm giác", "đang", "hay", "bỗng", "rất", "quá",
-    "nhiều", "ít", "vài", "và", "với", "hoặc", "ở", "vùng", "chỗ", "lúc",
-    "khi", "thì", "sao", "này", "đó", "của", "cho", "từ", "lên", "ra",
-    "vào", "trong", "ngoài", "trên", "dưới", "hiện", "nay", "chờ", "tin",
-    "kết quả", "nói chuyện", "rồi", "vậy", "thế", "ạ", "nhé", "ơi"
+    "tôi", "tui", "mình", "em", "anh", "chị", "bạn", "ông", "bà", "bé", "trẻ", "con", "nó", "ấy",
+    "bị", "thấy", "cảm", "cảm giác", "đang", "hay", "bỗng", "rất", "quá", "cứ", "làm", "sao",
+    "nhiều", "ít", "vài", "mấy", "hôm", "nay", "kia", "hết", "cả", "và", "với", "hoặc",
+    "ở", "vùng", "chỗ", "lúc", "khi", "thì", "là", "cũng", "lại", "này", "đó", "của", "cho",
+    "từ", "lên", "ra", "vào", "trong", "ngoài", "trên", "dưới", "hiện", "chờ", "tin", "kết quả",
+    "nói chuyện", "rồi", "vậy", "thế", "ạ", "nhé", "ơi", "đâu", "gì", "cái", "dạo", "lắm",
+    "ngồi", "coi", "tivi", "đi", "chợ", "uống", "nước", "trái", "phải", "mới", "đứng", "được"
   ]
 }

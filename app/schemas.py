@@ -68,6 +68,7 @@ class DiseaseFrame(BaseModel):
     care_advice: list[str] = Field(default_factory=list)
     danger_signs_urgent: list[str] = Field(default_factory=list)
     danger_signs_emergency: list[str] = Field(default_factory=list)
+    risk_groups: list[str] = Field(default_factory=list)
     source: Optional[SourceRef] = None
 
 
@@ -85,6 +86,7 @@ class ResolvedDiseaseFrame(BaseModel):
     care_advice: list[str] = Field(default_factory=list)
     danger_signs_urgent: list[str] = Field(default_factory=list)
     danger_signs_emergency: list[str] = Field(default_factory=list)
+    risk_groups: list[str] = Field(default_factory=list)
     source: Optional[SourceRef] = None
     inheritance_chain: list[str] = Field(default_factory=list)
 
@@ -202,7 +204,10 @@ class TypoConfig(BaseModel):
     """Cấu hình gợi ý lỗi chính tả bằng difflib."""
 
     min_length: int = 5
-    min_ratio: float = 0.84
+    min_word_length: int = 4
+    min_words: int = 1
+    max_words: int = 3
+    min_ratio: float = 0.85
     max_length_diff: int = 2
 
 
@@ -212,12 +217,25 @@ class NlpConfig(BaseModel):
     version: str = "1.0"
     teencode_accented: dict[str, str] = Field(default_factory=dict)
     teencode_ascii: dict[str, str] = Field(default_factory=dict)
+    filler_words: list[str] = Field(default_factory=list)
+    negation_cues_accented: list[str] = Field(default_factory=list)
+    negation_cues_ascii: list[str] = Field(default_factory=list)
+    post_negation_cues_accented: list[str] = Field(default_factory=list)
+    post_negation_cues_ascii: list[str] = Field(default_factory=list)
     global_exclude_phrases: list[str] = Field(default_factory=list)
     positive_exception_phrases: dict[str, str] = Field(default_factory=dict)
     uncertainty_cues: list[str] = Field(default_factory=list)
     uncertainty_cf: float = 0.5
     past_cues: list[str] = Field(default_factory=list)
     hypothetical_cues: list[str] = Field(default_factory=list)
+    vague_descriptions: list[str] = Field(default_factory=list)
+    vague_notice: str = (
+        "Mô tả còn chung chung, bạn có thể nói rõ hơn (ví dụ: sốt, đau ở đâu, ho, khó thở...)."
+    )
+    third_person_cues: list[str] = Field(default_factory=list)
+    third_person_notice: str = (
+        "Bạn đang mô tả cho người khác. Kết quả áp dụng cho người được mô tả."
+    )
     temporal_numeric_patterns: list[TemporalNumericRule] = Field(default_factory=list)
     typo_config: TypoConfig = Field(default_factory=TypoConfig)
     stopwords: list[str] = Field(default_factory=list)

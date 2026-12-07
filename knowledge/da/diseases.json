@@ -58,7 +58,10 @@
       "source": {
         "title": "Atopic eczema - NHS",
         "url": "https://www.nhs.uk/conditions/atopic-eczema/symptoms/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ sơ sinh, trẻ nhỏ hoặc người có cơ địa dị ứng (hen, viêm mũi dị ứng)"
+      ]
     },
     {
       "id": "hives",
@@ -88,7 +91,10 @@
       "source": {
         "title": "Hives - NHS",
         "url": "https://www.nhs.uk/conditions/hives/"
-      }
+      },
+      "risk_groups": [
+        "Trẻ nhỏ và người có bệnh mạn tính cần hỏi ý kiến trước khi dùng thuốc"
+      ]
     },
     {
       "id": "acne",
