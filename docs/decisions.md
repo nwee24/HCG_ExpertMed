@@ -60,6 +60,11 @@
     - Vấn đề: Trong chế độ tối, chữ `#FFFFFF` trên nền nút `#6366F1` chỉ đạt tương phản `4.47:1` (dưới ngưỡng WCAG AA `4.5:1`), và giao diện cần chạy offline hoàn toàn không dùng CDN.
     - Quyết định & lý do: Tách `--primary-btn: #554EE8` (`5.77:1`) cho nền nút chính ở dark mode (giữ `#818CF8` cho nhấn mạnh trên `--primary-50`); tự vẽ sprite `frontend/icons.svg` và nạp cục bộ `Inter-vietnamese.woff2`/`Inter-latin.woff2` (giấy phép OFL trong `frontend/fonts/LICENSE.txt`) không cài thư viện ngoài.
 
+16. **Tách `frontend/theme.js` dùng chung, hộp thoại `"Cách hoạt động"` và ngăn kéo chi tiết `/admin`**:
+    - Vấn đề: Cần giữ một nguồn quản lý `data-theme` (`Sáng`/`Tối`/`Tự động`) giữa trang người dùng và trang quản trị, mở được `"Cách hoạt động"` ở mọi bước 1–4, và giữ bảng `/admin` gọn khi bổ sung đủ 8 cột.
+    - Quyết định & lý do: Tách `frontend/theme.js` (`localStorage` bọc `try/catch`, mặc định theo hệ thống) nạp cho cả 2 trang; dùng `<dialog id="howItWorksDialog">` cho `"Cách hoạt động"`; chuyển thao tác duyệt/xóa từng luật vào ngăn kéo bên phải (`#ruleDrawer`) thay vì nhồi nút vào ô bảng.
+
+
 
 
 

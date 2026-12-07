@@ -14,21 +14,29 @@ Tài liệu thiết kế (viết trước khi cài đặt `frontend/`) áp dụn
 
 ## 3. Kết quả tự kiểm tra tương phản ([tools/check_contrast.py](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/tools/check_contrast.py))
 - Light mode: `--text/--bg = 16.48:1`, `--text/--surface = 17.74:1`, `--text-muted/--surface = 7.56:1`, `--text-subtle/--surface = 4.83:1`, `--on-primary/--primary = 6.29:1`, `--primary/--primary-50 = 5.62:1`, `--on-primary/--danger = 4.83:1`, `--danger-text/--danger-bg = 7.60:1`, `--warning-text/--warning-bg = 6.84:1`, `--info-text/--info-bg = 8.01:1`, `--success/--surface = 5.48:1`.
-- Dark mode: `--text/--bg = 17.11:1`, `--text/--surface = 15.35:1`, `--text-muted/--surface = 10.08:1`, `--on-primary/--primary-btn (#554EE8) = 5.77:1`, `--primary/--primary-50 = 4.80:1`, `--danger-text/--danger-bg = 11.92:1`, `--warning-text/--warning-bg = 10.91:1`, `--info-text/--info-bg = 11.24:1`. **23/23 cặp PASS >= 4.5:1.**
+- Dark mode: `--text/--bg = 17.11:1`, `--text/--surface = 15.35:1`, `--text-muted/--surface = 10.08:1`, `--on-primary/--primary-btn (#554EE8) = 5.77:1`, `--primary/--primary-50 = 4.80:1`, `--success/--surface = 8.79:1`, `--text-subtle/--surface = 7.30:1`, `--disabled-text/--disabled-bg = 6.47:1`, `--danger-text/--danger-bg = 11.92:1`, `--warning-text/--warning-bg = 10.91:1`, `--info-text/--info-bg = 11.24:1`. **26/26 cặp PASS >= 4.5:1.**
 
-## 4. Thành phần, Trạng thái & Bố cục 4 bước
-- **Mobile-first:** `<= 480px` một cột full width (`16px` padding), `481–1023px` cột giữa `560px` (`24px`), `>= 1024px` cột giữa `560px` (trang quản trị `1100px`).
-- **Thanh cố định đáy (`48px`):** Chứa icon `info` + `"Chỉ để tham khảo, không thay thế bác sĩ, không kê thuốc."`; `main` có `padding-bottom: 84px` để không bị che.
-- **Trạng thái đầy đủ:** Skeleton khi tải; banner lỗi tiếng Việt rõ hướng xử lý kèm nút đóng; thẻ trống thân thiện; `aria-live="assertive"` cho Red Flag và `aria-live="polite"` cho hỏi đáp/kết quả.
-- **Cảnh báo 3 mức:** (1) Đỏ ĐÃ KÍCH HOẠT (`6px` viền trái, nút `Gọi 115`), (2) Hổ phách `"Nên đi khám sớm nếu:"`, (3) Xám trung tính thu gọn `"Gọi 115 nếu xuất hiện:"` (không nút gọi, không màu đỏ) & `"Nhóm cần thận trọng hơn"`.
+## 4. Bố cục theo kích thước màn hình (Mobile-first)
+- **`< 640px` (điện thoại):** Giữ nguyên một cột rộng toàn màn hình (`16px` padding). Thêm thanh hành động dính đáy (`.mobile-sticky-bar`, nền `--surface`, viền trên `--border`) nằm ngay **trên** thanh disclaimer (`bottom: 48px`) để nút chính (`Tiếp tục`, `Xác nhận và bắt đầu`, `Xem kết quả ngay`) luôn sát ngón cái; `body` chừa `padding-bottom` đủ lớn để không che nội dung.
+- **`640px – 1023px` (máy tính bảng):** Một cột trung tâm tối đa `720px` (`24px` padding); danh sách chip xác nhận và chọn nhanh dùng lưới 2 cột; 3 nút `Có / Không / Không rõ` xếp 3 cột ngang; nút hành động trở về dạng luồng bình thường (không dính đáy).
+- **`1024px – 1279px` (laptop nhỏ):** Container tối đa `1120px`, padding `32px`. Thanh điều hướng trên `64px` nền `--surface` phủ toàn chiều ngang; thanh tiến trình ngang nằm trên cột chính; bên dưới là lưới 2 cột: **cột chính (`62%`)** + **cột phụ dính (`38%`)** (`Tóm tắt phiên`).
+- **`>= 1280px` (laptop / màn hình lớn):** Container tối đa `1240px`, padding `32px`, hai bên là nền `--bg`. Lưới 3 cột: **thanh bước dọc trái (`220px`)** + **cột chính giữa (`minmax(0, 1fr)`)** + **cột phụ dính phải (`340px`)**. Văn bản dài trong cột chính giới hạn `<= 70ch`. Chân trang disclaimer trả về cuối nội dung (không dính đè) với câu bổ sung về quyền riêng tư.
+- **Trang quản trị (`/admin`):** Trên `>= 1024px`, container tối đa `1400px`, thanh công cụ lọc/tìm/Validate/Sandbox/Duyệt nhóm xếp một hàng, bảng đủ 8 cột có `thead th` dính khi cuộn, bấm dòng để mở ngăn kéo chi tiết bên phải (`440px`). Dưới `1024px`, bảng cuộn ngang trong `.table-scroll` và ngăn kéo mở toàn màn hình.
 
-## 5. Checklist tự phê bình (Mục 9)
-*(Kết quả kiểm chứng bằng `tools/check_contrast.py`, `TestClient` và rà soát trực tiếp mã HTML/CSS/JS; chụp ảnh trình duyệt thật chưa thực hiện được do Chrome DevTools MCP báo thiếu `DevToolsActivePort` khi chạy.)*
-- [x] Tương phản >= 4.5:1 ở cả sáng và tối (`tools/check_contrast.py`: 23/23 cặp PASS)
-- [x] Vùng chạm >= 48px (nút chính `52px`, nút trả lời `56px`, nút dòng admin `48px`, chip chọn `44px`), khoảng cách >= 10px (`gap: 10px–16px`)
-- [x] Focus rõ khi dùng bàn phím (`:focus-visible` `3px` + `2px` offset + vòng trắng trong `var(--focus-inner)`), thứ tự DOM theo luồng 1->4
-- [x] Phân cấp thị giác rõ: cảnh báo Red Flag (`6px` viền trái, nền đỏ) > bệnh đứng đầu (`2px` viền nổi bật + vòng tròn %) > hướng dẫn
-- [x] Mỗi màn hình/thẻ tối đa 1 nút `.btn-primary`; khoảng trắng theo lưới `--space-1..--space-7`
-- [x] Khung mobile-first `16px` padding (full width <= 480px) và `.table-scroll` (`overflow-x: auto`) cho bảng admin (kiểm tra quy tắc CSS; chưa chụp ảnh 390px/1280px trên trình duyệt thật)
-- [x] Không dùng `innerHTML` (`0` lần xuất hiện trong `app.js`/`admin.js`), dịch lỗi HTTP sang tiếng Việt, `lang="vi"`
-- [x] In PDF gọn (`@media print` ẩn `.no-print` gồm thanh tiến trình, thẻ chào, nút bấm; giữ nguyên cảnh báo và disclaimer)
+## 5. Thành phần, Trạng thái & Chế độ Sáng/Tối
+- **Thanh điều hướng & chuyển giao diện:** Chiều cao `64px` trên laptop; hỗ trợ chọn **Sáng / Tối / Tự động** qua `[data-theme]` trên `<html>` (lưu `localStorage` trong `try/catch`, mặc định theo hệ thống).
+- **Thanh cố định / Chân trang:** Trên điện thoại thanh disclaimer cố định đáy `48px`; trên `>= 1024px` nằm cuối nội dung nền `--surface-2`.
+- **Trạng thái đầy đủ & An toàn:** Skeleton khi tải; banner lỗi tiếng Việt rõ hướng xử lý kèm nút đóng; thẻ trống thân thiện; phím tắt Bước 3 (`1` = Có, `2` = Không, `3` = Không rõ); `aria-live="assertive"` cho Red Flag và `aria-live="polite"` cho hỏi đáp/kết quả; liên kết `"Bỏ qua tới nội dung chính"` đầu trang.
+- **Cảnh báo 3 mức:** (1) Đỏ ĐÃ KÍCH HOẠT (`6px` viền trái, nút `Gọi 115`, luôn đặt ở đầu cột chính và không đặt ở cột phụ), (2) Hổ phách `"Nên đi khám sớm nếu:"`, (3) Xám trung tính thu gọn `"Gọi 115 nếu xuất hiện:"` (không nút gọi, không màu đỏ) & `"Nhóm cần thận trọng hơn"`.
+
+## 6. Checklist tự phê bình (Mục 9)
+*(Không có trình duyệt kết nối Chrome DevTools — thiếu `DevToolsActivePort` — nên chưa thể chụp ảnh kiểm chứng trực quan tại `docs/screenshots/` cho 390/768/1024/1280/1440/1920px; toàn bộ quy tắc bố cục, tương phản, vùng chạm, an toàn mã và route đã được kiểm chứng bằng `tools/check_contrast.py`, `pytest` và rà soát trực tiếp CSS/HTML/JS.)*
+- [x] `1280px` & `1440px` / `1920px`: container giới hạn `1240px` (admin `1400px`), lưới 3 cột `220px | minmax(0, 1fr) | 340px`, hai bên nền `--bg`, cột phụ `position: sticky` cuộn riêng (`overflow-y: auto`), không cuộn ngang theo quy tắc CSS.
+- [x] `1024px`: lưới 2 cột `62fr | 38fr` (`max-width: 1120px`, `padding: 32px`), thanh bước ngang trên cột chính, không chen chúc theo quy tắc CSS.
+- [x] `768px` (`640–1023px`): một cột tối đa `720px`, `.chips-grid` 2 cột, `.answer-grid` 3 cột.
+- [x] `390px` (`< 640px`): giữ 1 cột gọn, thanh `.mobile-sticky-bar` dính ngay trên `.bottom-disclaimer` (`bottom: 48px`), `body` có `padding-bottom: 138px` tránh che nội dung.
+- [x] Phân cấp thị giác: Red Flag (`6px` viền đỏ, chỉ đầu cột chính) > bệnh hạng #1 (`96px` vòng % trên laptop, hai khối cảnh báo cạnh nhau) > bệnh #2/#3 (lưới 2 cột) > cột phụ trung tính không tranh chú ý.
+- [x] Mỗi màn hình tối đa 1 nút `.btn-primary`; khoảng cách theo lưới `--space-1..--space-7` (`4/8px`); vùng chạm `>= 48px` trên điện thoại (`52px`/`56px`) và `>= 44px` trên laptop (`44px–60px`).
+- [x] Focus & thứ tự Tab: có `.skip-link` `"Bỏ qua tới nội dung chính"`, thứ tự DOM `site-header -> stepper -> mainContent -> summarySidebar -> bottom-disclaimer`, phím tắt Bước 3 (`1`/`2`/`3`), `:focus-visible` `3px` + `2px` offset.
+- [x] In PDF gọn: `@media print` ẩn `.site-header`, `.stepper`, `.summary-sidebar`, `.mobile-sticky-bar`, `.no-print`; giữ cảnh báo, kết quả và disclaimer.
+- [x] Chế độ Sáng / Tối / Tự động (`tokens.css` + `theme.js`, `26/26` cặp PASS >= 4.5:1); `0` `innerHTML`, không chữ thô tiếng Anh, `lang="vi"`.

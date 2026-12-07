@@ -9,8 +9,8 @@ $env:EXPERTMED_ADMIN_PASSWORD="mat-khau-demo"
 Mở sẵn 2 tab: `http://127.0.0.1:8000/` và `http://127.0.0.1:8000/admin`.
 
 ## Các bước trình bày
-1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & giao diện 4 bước**:
-   - Chỉ ra banner cảnh báo cố định ("chỉ tham khảo, không thay thế bác sĩ, không kê thuốc") và thanh tiến trình 4 bước (`1. Mô tả -> 2. Xác nhận -> 3. Hỏi đáp -> 4. Kết quả`).
+1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & giao diện đa màn hình (4 bước)**:
+   - Trên laptop (`>= 1280px`): thanh điều hướng `64px` (có nút đổi giao diện `Sáng / Tối / Tự động` và hộp thoại **Cách hoạt động**), bố cục 3 cột (`Thanh bước dọc` — `Cột chính` — `Cột phụ Tóm tắt phiên` dính bên phải) và chân trang disclaimer nằm cuối nội dung; trên điện thoại có thêm thanh hành động dính đáy ngay trên disclaimer.
 2. **Phút 2 — Nâng cấp NLP bằng luật JSON & Bước xác nhận**:
    - Nhập `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` -> bấm **Tiếp tục** -> qua Bước 2 thấy rõ các chip xác nhận -> bấm **Xác nhận và bắt đầu** -> sang Bước 3/4 ra **Cúm mùa** đứng đầu.
    - Nhập `"hình như hơi sốt"` -> Bước 2 hiện nhãn `Không chắc (50%)`; `"năm ngoái tôi từng bị sốt"` -> nằm mục `Đã bỏ qua (nói về quá khứ hoặc giả định)`.
@@ -19,4 +19,4 @@ Mở sẵn 2 tab: `http://127.0.0.1:8000/` và `http://127.0.0.1:8000/admin`.
    - Nhập `"tôi bị sốt và ho"` -> qua Bước 2 bấm **Xác nhận và bắt đầu** -> Bước 3 hiện thẻ hỏi từng câu (`Có / Không / Không rõ`, hoặc `"Xem kết quả ngay"`).
    - Bước 4 mở **Vì sao hệ thống gợi ý?**: chỉ rõ `luật lõi`, `luật phụ`, `luật trung gian`, vòng tròn %, khối **Nên đi khám sớm nếu:**, mục thu gọn **Gọi 115 nếu xuất hiện:** / **Nhóm cần thận trọng hơn**, nút **In / Lưu PDF** và **Tư vấn phiên mới**.
 4. **Phút 5 — Cờ đỏ cấp cứu & Trang quản trị `/admin`**:
-   - Đăng nhập `/admin` bằng `EXPERTMED_ADMIN_PASSWORD`, bấm **Kiểm tra Validate** (`0 error`), thử **Sandbox**, và minh họa nút **Duyệt cả nhóm sang verified**.
+   - Đăng nhập `/admin` bằng `EXPERTMED_ADMIN_PASSWORD`, thanh công cụ một hàng phía trên, bấm **Validate** (`0 error`), mở **Sandbox**, bấm vào một dòng trong bảng 8 cột để xem chi tiết ở ngăn kéo bên phải, và minh họa nút **Duyệt cả nhóm**.

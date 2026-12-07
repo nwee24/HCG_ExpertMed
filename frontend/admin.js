@@ -2,6 +2,8 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   let adminPassword = "";
   let allLoadedRules = [];
+  let selectedRuleId = null;
+  let lastFocusedRowEl = null;
 
   const loginCard = document.getElementById("loginCard");
   const adminPanel = document.getElementById("adminPanel");
@@ -19,15 +21,25 @@
   const ruleSearchInput = document.getElementById("ruleSearchInput");
   const btnReloadRules = document.getElementById("btnReloadRules");
   const btnValidate = document.getElementById("btnValidate");
+  const btnToggleSandbox = document.getElementById("btnToggleSandbox");
   const btnApproveGroup = document.getElementById("btnApproveGroup");
   const adminMsg = document.getElementById("adminMsg");
   const validateOutput = document.getElementById("validateOutput");
 
+  const sandboxCard = document.getElementById("sandboxCard");
   const sandboxText = document.getElementById("sandboxText");
   const btnSandbox = document.getElementById("btnSandbox");
   const sandboxOutput = document.getElementById("sandboxOutput");
   const rulesTbody = document.getElementById("rulesTbody");
   const rulesCountBadge = document.getElementById("rulesCountBadge");
+
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const ruleDrawer = document.getElementById("ruleDrawer");
+  const drawerRuleId = document.getElementById("drawerRuleId");
+  const drawerRuleBadges = document.getElementById("drawerRuleBadges");
+  const drawerBody = document.getElementById("drawerBody");
+  const drawerFoot = document.getElementById("drawerFoot");
+  const btnCloseDrawer = document.getElementById("btnCloseDrawer");
 
   function clearChildren(el) {
     while (el.firstChild) {
@@ -124,6 +136,163 @@
     }
   }
 
+  function formatConditionSummary(rule) {
+    const condObj = rule.if || {};
+    const condParts = [];
+    if (condObj.all && condObj.all.length) condParts.push(`ALL=[${condObj.all.join(", ")}]`);
+    if (condObj.any && condObj.any.length) condParts.push(`ANY=[${condObj.any.join(", ")}]`);
+    if (condObj.not && condObj.not.length) condParts.push(`NOT=[${condObj.not.join(", ")}]`);
+    const targetFact = rule.then && rule.then.fact_id ? rule.then.fact_id : "";
+    return `${condParts.join(" ; ")} -> ${targetFact}`;
+  }
+
+  function closeDrawer() {
+    drawerBackdrop.classList.add("hidden");
+    ruleDrawer.classList.add("hidden");
+    selectedRuleId = null;
+    document.querySelectorAll(".rule-row.is-selected").forEach((tr) => {
+      tr.classList.remove("is-selected");
+    });
+    if (lastFocusedRowEl && typeof lastFocusedRowEl.focus === "function") {
+      lastFocusedRowEl.focus();
+      lastFocusedRowEl = null;
+    }
+  }
+
+  function openRuleDrawer(rule, rowEl) {
+    selectedRuleId = rule.id;
+    lastFocusedRowEl = rowEl || null;
+    document.querySelectorAll(".rule-row.is-selected").forEach((tr) => {
+      tr.classList.remove("is-selected");
+    });
+    if (rowEl) rowEl.classList.add("is-selected");
+
+    drawerRuleId.textContent = rule.id;
+    clearChildren(drawerRuleBadges);
+    drawerRuleBadges.appendChild(
+      createBadge(
+        rule.status === "verified" ? "verified (đã duyệt)" : "draft (chưa kiểm duyệt)",
+        rule.status === "verified" ? "badge-verified" : "badge-draft",
+        rule.status === "verified" ? "check" : "clock"
+      )
+    );
+    const roleVal = rule.role || "intermediate";
+    const roleClass =
+      roleVal === "core"
+        ? "badge-core"
+        : roleVal === "negative"
+        ? "badge-negative"
+        : "badge-support";
+    drawerRuleBadges.appendChild(
+      createBadge(
+        roleVal,
+        roleClass,
+        roleVal === "core" ? "shield" : roleVal === "negative" ? "alert-triangle" : "info"
+      )
+    );
+
+    clearChildren(drawerBody);
+    const addDetailBlock = (label, valueEl) => {
+      const wrap = createEl("div", null);
+      wrap.style.marginBottom = "16px";
+      wrap.appendChild(createEl("div", label, "caption"));
+      wrap.lastChild.style.fontWeight = "600";
+      wrap.lastChild.style.marginBottom = "4px";
+      wrap.appendChild(valueEl);
+      drawerBody.appendChild(wrap);
+    };
+
+    addDetailBlock("Tên luật", createEl("div", rule.name || "—"));
+    addDetailBlock("Nhóm bệnh", createEl("div", rule.group || "—"));
+    addDetailBlock(
+      "Độ chắc chắn (CF) & Ưu tiên",
+      createEl("div", `CF: ${rule.cf} · Priority: ${rule.priority ?? "—"}`)
+    );
+    addDetailBlock("Điều kiện kích hoạt", createEl("div", formatConditionSummary(rule)));
+
+    if (rule.evidence) {
+      addDetailBlock("Trích dẫn y khoa (evidence)", createEl("div", rule.evidence));
+    }
+
+    const src = rule.source || {};
+    const srcDiv = createEl("div", null);
+    srcDiv.appendChild(createEl("div", src.title || "Chưa có tiêu đề nguồn"));
+    if (src.url && /^https?:\/\//i.test(src.url)) {
+      const a = createEl("a", src.url, "rule-source-link");
+      a.href = src.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      srcDiv.appendChild(a);
+    }
+    addDetailBlock("Nguồn tài liệu", srcDiv);
+
+    clearChildren(drawerFoot);
+    const nextStatus = rule.status === "verified" ? "draft" : "verified";
+    const btnToggle = createEl(
+      "button",
+      nextStatus === "verified" ? "Duyệt sang verified" : "Đưa về draft",
+      nextStatus === "verified" ? "btn btn-primary" : "btn btn-outline"
+    );
+    btnToggle.type = "button";
+    btnToggle.addEventListener("click", async () => {
+      btnToggle.disabled = true;
+      try {
+        const r = await fetch(`/api/admin/rules/${encodeURIComponent(rule.id)}/status`, {
+          method: "PATCH",
+          headers: authHeaders(),
+          body: JSON.stringify({ status: nextStatus }),
+        });
+        const resData = await safeJson(r);
+        if (!r.ok) {
+          showBanner(translateHttpError(r.status, resData.detail), false);
+          return;
+        }
+        showBanner(`Đã chuyển ${rule.id} sang ${nextStatus} (sao lưu ${resData.backup}).`, true);
+        await loadRules();
+        const updated = allLoadedRules.find((item) => item.id === rule.id);
+        if (updated) openRuleDrawer(updated, null);
+        else closeDrawer();
+      } catch (_err) {
+        showBanner("Mất kết nối tới máy chủ khi đổi trạng thái luật.", false);
+      } finally {
+        btnToggle.disabled = false;
+      }
+    });
+    drawerFoot.appendChild(btnToggle);
+
+    if (rule.status === "draft") {
+      const btnDel = createEl("button", "Xóa luật draft", "btn btn-danger");
+      btnDel.type = "button";
+      btnDel.addEventListener("click", async () => {
+        if (!window.confirm(`Xác nhận xóa luật draft '${rule.id}'?`)) return;
+        btnDel.disabled = true;
+        try {
+          const r = await fetch(`/api/admin/rules/${encodeURIComponent(rule.id)}`, {
+            method: "DELETE",
+            headers: authHeaders(),
+          });
+          const resData = await safeJson(r);
+          if (!r.ok) {
+            showBanner(translateHttpError(r.status, resData.detail), false);
+            return;
+          }
+          showBanner(`Đã xóa ${rule.id} (sao lưu ${resData.backup}).`, true);
+          closeDrawer();
+          await loadRules();
+        } catch (_err) {
+          showBanner("Mất kết nối tới máy chủ khi xóa luật.", false);
+        } finally {
+          btnDel.disabled = false;
+        }
+      });
+      drawerFoot.appendChild(btnDel);
+    }
+
+    drawerBackdrop.classList.remove("hidden");
+    ruleDrawer.classList.remove("hidden");
+    btnCloseDrawer.focus();
+  }
+
   function renderRulesTable() {
     const q = ruleSearchInput.value.trim().toLowerCase();
     const filtered = allLoadedRules.filter((rule) => {
@@ -145,7 +314,7 @@
     if (filtered.length === 0) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 5;
+      td.colSpan = 8;
       td.textContent = "Không có luật nào phù hợp với bộ lọc hiện tại.";
       td.className = "caption";
       tr.appendChild(td);
@@ -156,21 +325,15 @@
 
     filtered.forEach((rule) => {
       const tr = document.createElement("tr");
+      tr.className = "rule-row" + (selectedRuleId === rule.id ? " is-selected" : "");
+      tr.tabIndex = 0;
+      tr.setAttribute("aria-label", `Mở chi tiết luật ${rule.id}`);
 
-      // Cột 1: Mã & Trạng thái
-      const tdId = document.createElement("td");
-      tdId.appendChild(createEl("div", rule.id, "rule-id-text"));
-      tdId.appendChild(
-        createBadge(
-          rule.status === "verified" ? "verified (đã duyệt)" : "draft (chưa kiểm duyệt)",
-          rule.status === "verified" ? "badge-verified" : "badge-draft",
-          rule.status === "verified" ? "check" : "clock"
-        )
-      );
+      const tdId = createEl("td", rule.id, "rule-id-text");
+      const tdName = createEl("td", rule.name || "");
+      const tdGroup = createEl("td", rule.group || "—");
 
-      // Cột 2: Nhóm & Vai trò
       const tdRole = document.createElement("td");
-      tdRole.appendChild(createEl("div", rule.group || "—", "rule-id-text"));
       const roleVal = rule.role || "intermediate";
       const roleClass =
         roleVal === "core"
@@ -182,107 +345,51 @@
         roleVal === "core" ? "shield" : roleVal === "negative" ? "alert-triangle" : "info";
       tdRole.appendChild(createBadge(roleVal, roleClass, roleIcon));
 
-      // Cột 3: Tên luật, Điều kiện & Nguồn
-      const tdDesc = document.createElement("td");
-      tdDesc.appendChild(createEl("div", rule.name || ""));
-      const condObj = rule.if || {};
-      const condParts = [];
-      if (condObj.all && condObj.all.length) condParts.push(`ALL=[${condObj.all.join(", ")}]`);
-      if (condObj.any && condObj.any.length) condParts.push(`ANY=[${condObj.any.join(", ")}]`);
-      if (condObj.not && condObj.not.length) condParts.push(`NOT=[${condObj.not.join(", ")}]`);
-      const targetFact = rule.then && rule.then.fact_id ? rule.then.fact_id : "";
-      tdDesc.appendChild(
-        createEl("div", `${condParts.join(" ; ")} -> ${targetFact}`, "rule-cond-text")
-      );
+      const tdCond = createEl("td", formatConditionSummary(rule), "rule-cond-text");
 
-      const src = rule.source || {};
-      if (src.title || src.url) {
-        const srcWrap = createEl("div", "", "rule-meta-text");
-        srcWrap.appendChild(createEl("span", `Nguồn: ${src.title || "Tài liệu"}`));
-        if (src.url && /^https?:\/\//i.test(src.url)) {
-          srcWrap.appendChild(createEl("span", " · "));
-          const link = createEl("a", "Xem tài liệu", "rule-source-link");
-          link.href = src.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          srcWrap.appendChild(link);
-        }
-        tdDesc.appendChild(srcWrap);
-      }
-
-      // Cột 4: CF
-      const tdCf = document.createElement("td");
-      tdCf.textContent = String(rule.cf);
+      const tdCf = createEl("td", String(rule.cf));
       tdCf.style.fontVariantNumeric = "tabular-nums";
       tdCf.style.fontWeight = "600";
 
-      // Cột 5: Thao tác
-      const tdAct = document.createElement("td");
-      const actWrap = createEl("div", "", "admin-row-actions");
-      const nextStatus = rule.status === "verified" ? "draft" : "verified";
-      const btnToggle = createEl(
-        "button",
-        nextStatus === "verified" ? "Duyệt verified" : "Đưa về draft",
-        nextStatus === "verified" ? "btn btn-secondary" : "btn btn-outline"
-      );
-      btnToggle.type = "button";
-      btnToggle.addEventListener("click", async () => {
-        btnToggle.disabled = true;
-        try {
-          const r = await fetch(`/api/admin/rules/${encodeURIComponent(rule.id)}/status`, {
-            method: "PATCH",
-            headers: authHeaders(),
-            body: JSON.stringify({ status: nextStatus }),
-          });
-          const resData = await safeJson(r);
-          if (!r.ok) {
-            showBanner(translateHttpError(r.status, resData.detail), false);
-            return;
-          }
-          showBanner(`Đã chuyển ${rule.id} sang ${nextStatus} (sao lưu ${resData.backup}).`, true);
-          await loadRules();
-        } catch (_err) {
-          showBanner("Mất kết nối tới máy chủ khi đổi trạng thái luật.", false);
-        } finally {
-          btnToggle.disabled = false;
-        }
-      });
-      actWrap.appendChild(btnToggle);
-
-      if (rule.status === "draft") {
-        const btnDel = createEl("button", "Xóa", "btn btn-danger");
-        btnDel.type = "button";
-        btnDel.addEventListener("click", async () => {
-          if (!window.confirm(`Xác nhận xóa luật draft '${rule.id}'?`)) return;
-          btnDel.disabled = true;
-          try {
-            const r = await fetch(`/api/admin/rules/${encodeURIComponent(rule.id)}`, {
-              method: "DELETE",
-              headers: authHeaders(),
-            });
-            const resData = await safeJson(r);
-            if (!r.ok) {
-              showBanner(translateHttpError(r.status, resData.detail), false);
-              return;
-            }
-            showBanner(`Đã xóa ${rule.id} (sao lưu ${resData.backup}).`, true);
-            await loadRules();
-          } catch (_err) {
-            showBanner("Mất kết nối tới máy chủ khi xóa luật.", false);
-          } finally {
-            btnDel.disabled = false;
-          }
-        });
-        actWrap.appendChild(btnDel);
+      const tdSource = document.createElement("td");
+      const src = rule.source || {};
+      if (src.url && /^https?:\/\//i.test(src.url)) {
+        const link = createEl("a", src.title || "Tài liệu", "rule-source-link");
+        link.href = src.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.addEventListener("click", (e) => e.stopPropagation());
+        tdSource.appendChild(link);
+      } else {
+        tdSource.textContent = src.title || "—";
       }
 
-      tdAct.appendChild(actWrap);
+      const tdStatus = document.createElement("td");
+      tdStatus.appendChild(
+        createBadge(
+          rule.status === "verified" ? "verified" : "draft",
+          rule.status === "verified" ? "badge-verified" : "badge-draft",
+          rule.status === "verified" ? "check" : "clock"
+        )
+      );
 
       tr.appendChild(tdId);
+      tr.appendChild(tdName);
+      tr.appendChild(tdGroup);
       tr.appendChild(tdRole);
-      tr.appendChild(tdDesc);
+      tr.appendChild(tdCond);
       tr.appendChild(tdCf);
-      tr.appendChild(tdAct);
+      tr.appendChild(tdSource);
+      tr.appendChild(tdStatus);
+
+      tr.addEventListener("click", () => openRuleDrawer(rule, tr));
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openRuleDrawer(rule, tr);
+        }
+      });
+
       rulesTbody.appendChild(tr);
     });
 
@@ -358,6 +465,20 @@
   }
 
   btnCloseAdminBanner.addEventListener("click", hideBanner);
+  btnCloseDrawer.addEventListener("click", closeDrawer);
+  drawerBackdrop.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !ruleDrawer.classList.contains("hidden")) {
+      closeDrawer();
+    }
+  });
+
+  btnToggleSandbox.addEventListener("click", () => {
+    const isHidden = sandboxCard.classList.toggle("hidden");
+    btnToggleSandbox.setAttribute("aria-expanded", String(!isHidden));
+    if (!isHidden) sandboxText.focus();
+  });
+
   btnLogin.addEventListener("click", handleLogin);
   adminPasswordEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter") handleLogin();

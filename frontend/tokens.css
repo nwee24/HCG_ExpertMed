@@ -18,7 +18,9 @@
 }
 
 :root {
-  /* Màu chế độ sáng */
+  color-scheme: light dark;
+
+  /* Màu chế độ sáng (mặc định) */
   --bg: #F5F6FF;
   --surface: #FFFFFF;
   --surface-2: #F9FAFF;
@@ -54,7 +56,7 @@
 
   --success: #047857;
   --disabled-bg: #E5E7EB;
-  --disabled-text: #6B7280;
+  --disabled-text: #4B5563;
 
   /* Thang mức phù hợp */
   --match-high: #4F46E5;
@@ -76,53 +78,121 @@
   --radius-alert: 14px;
   --radius-chip: 999px;
   --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(79, 70, 229, 0.08);
+  --shadow-hover: 0 4px 12px rgba(17, 24, 39, 0.08), 0 12px 28px rgba(79, 70, 229, 0.12);
   --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.18);
   --motion-fast: 150ms ease-out;
   --motion-base: 200ms ease-out;
 
   --font-sans: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+
+  /* Biến gốc cho chế độ tối (tái sử dụng cho cả data-theme="dark" và tự động hệ thống) */
+  --_dark-bg: #0F1020;
+  --_dark-surface: #1A1B30;
+  --_dark-surface-2: #212341;
+  --_dark-text: #F3F4F6;
+  --_dark-text-muted: #C4C7DB;
+  --_dark-text-subtle: #A5A9C4;
+  --_dark-border: #2E3050;
+  --_dark-border-strong: #43466E;
+  --_dark-primary: #818CF8;
+  --_dark-primary-btn: #554EE8;
+  --_dark-primary-hover: #4F46E5;
+  --_dark-primary-press: #4338CA;
+  --_dark-primary-50: #25274A;
+  --_dark-primary-100: #2E315E;
+  --_dark-primary-200: #434886;
+  --_dark-focus-inner: #0F1020;
+  --_dark-danger: #F87171;
+  --_dark-danger-bg: #2A1517;
+  --_dark-danger-border: #7F1D1D;
+  --_dark-danger-text: #FECACA;
+  --_dark-warning-bg: #2A2210;
+  --_dark-warning-text: #FCD34D;
+  --_dark-warning-border: #78350F;
+  --_dark-info-bg: #14213D;
+  --_dark-info-text: #BFDBFE;
+  --_dark-info-border: #1E3A8A;
+  --_dark-success: #34D399;
+  --_dark-disabled-bg: #2E3050;
+  --_dark-disabled-text: #B4B8D0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--_dark-bg);
+  --surface: var(--_dark-surface);
+  --surface-2: var(--_dark-surface-2);
+  --text: var(--_dark-text);
+  --text-muted: var(--_dark-text-muted);
+  --text-subtle: var(--_dark-text-subtle);
+  --border: var(--_dark-border);
+  --border-strong: var(--_dark-border-strong);
+  --primary: var(--_dark-primary);
+  --primary-btn: var(--_dark-primary-btn);
+  --primary-hover: var(--_dark-primary-hover);
+  --primary-press: var(--_dark-primary-press);
+  --primary-50: var(--_dark-primary-50);
+  --primary-100: var(--_dark-primary-100);
+  --primary-200: var(--_dark-primary-200);
+  --focus-ring: var(--_dark-primary);
+  --focus-inner: var(--_dark-focus-inner);
+  --danger: var(--_dark-danger);
+  --danger-bg: var(--_dark-danger-bg);
+  --danger-border: var(--_dark-danger-border);
+  --danger-text: var(--_dark-danger-text);
+  --warning-bg: var(--_dark-warning-bg);
+  --warning-text: var(--_dark-warning-text);
+  --warning-border: var(--_dark-warning-border);
+  --info-bg: var(--_dark-info-bg);
+  --info-text: var(--_dark-info-text);
+  --info-border: var(--_dark-info-border);
+  --success: var(--_dark-success);
+  --disabled-bg: var(--_dark-disabled-bg);
+  --disabled-text: var(--_dark-disabled-text);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0F1020;
-    --surface: #1A1B30;
-    --surface-2: #212341;
-    --text: #F3F4F6;
-    --text-muted: #C4C7DB;
-    --text-subtle: #A5A9C4;
-    --border: #2E3050;
-    --border-strong: #43466E;
-
-    --primary: #818CF8;
-    --primary-btn: #554EE8;
-    --primary-hover: #4F46E5;
-    --primary-press: #4338CA;
-    --primary-50: #25274A;
-    --primary-100: #2E315E;
-    --primary-200: #434886;
-    --on-primary: #FFFFFF;
-    --focus-ring: #818CF8;
-    --focus-inner: #0F1020;
-
-    --danger: #F87171;
-    --danger-bg: #2A1517;
-    --danger-border: #7F1D1D;
-    --danger-text: #FECACA;
-
-    --warning-bg: #2A2210;
-    --warning-text: #FCD34D;
-    --warning-border: #78350F;
-
-    --info-bg: #14213D;
-    --info-text: #BFDBFE;
-    --info-border: #1E3A8A;
-
-    --success: #34D399;
-    --disabled-bg: #2E3050;
-    --disabled-text: #9CA3AF;
-
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--_dark-bg);
+    --surface: var(--_dark-surface);
+    --surface-2: var(--_dark-surface-2);
+    --text: var(--_dark-text);
+    --text-muted: var(--_dark-text-muted);
+    --text-subtle: var(--_dark-text-subtle);
+    --border: var(--_dark-border);
+    --border-strong: var(--_dark-border-strong);
+    --primary: var(--_dark-primary);
+    --primary-btn: var(--_dark-primary-btn);
+    --primary-hover: var(--_dark-primary-hover);
+    --primary-press: var(--_dark-primary-press);
+    --primary-50: var(--_dark-primary-50);
+    --primary-100: var(--_dark-primary-100);
+    --primary-200: var(--_dark-primary-200);
+    --focus-ring: var(--_dark-primary);
+    --focus-inner: var(--_dark-focus-inner);
+    --danger: var(--_dark-danger);
+    --danger-bg: var(--_dark-danger-bg);
+    --danger-border: var(--_dark-danger-border);
+    --danger-text: var(--_dark-danger-text);
+    --warning-bg: var(--_dark-warning-bg);
+    --warning-text: var(--_dark-warning-text);
+    --warning-border: var(--_dark-warning-border);
+    --info-bg: var(--_dark-info-bg);
+    --info-text: var(--_dark-info-text);
+    --info-border: var(--_dark-info-border);
+    --success: var(--_dark-success);
+    --disabled-bg: var(--_dark-disabled-bg);
+    --disabled-text: var(--_dark-disabled-text);
     --shadow-card: none;
+    --shadow-hover: none;
     --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }

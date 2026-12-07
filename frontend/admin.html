@@ -6,10 +6,13 @@
   <title>ExpertMed — Quản trị cơ sở tri thức</title>
   <link rel="stylesheet" href="/static/tokens.css" />
   <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/theme.js"></script>
 </head>
-<body>
-  <div class="app-shell admin-shell">
-    <header class="topbar no-print">
+<body class="admin-page">
+  <a class="skip-link" href="#mainContent">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header no-print">
+    <div class="header-inner">
       <a class="brand-link" href="/" aria-label="ExpertMed Trang chủ">
         <span class="brand-logo" aria-hidden="true">
           <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -18,37 +21,73 @@
         </span>
         <span class="brand-name">ExpertMed</span>
       </a>
-      <a class="text-nav-link" href="/">
-        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow-left" /></svg>
-        <span>Trang sàng lọc người dùng</span>
-      </a>
-    </header>
 
-    <section class="hero-card is-compact no-print">
-      <div>
-        <h1>Quản trị cơ sở tri thức</h1>
-        <p class="hero-desc">Kiểm tra validate, thử nghiệm suy diễn sandbox và duyệt luật từ draft sang verified.</p>
-      </div>
-    </section>
+      <div class="nav-actions">
+        <nav class="nav-links-desktop" aria-label="Điều hướng chính">
+          <a class="text-nav-link" href="/">
+            <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#stethoscope" /></svg>
+            <span>Tư vấn</span>
+          </a>
+          <a class="text-nav-link is-current" href="/admin">
+            <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield" /></svg>
+            <span>Quản trị tri thức</span>
+          </a>
+        </nav>
 
-    <div id="adminBanner" class="toast-banner toast-error hidden no-print" role="alert">
-      <div style="display:flex; gap:10px; align-items:flex-start;">
-        <svg id="adminBannerIcon" class="icon" aria-hidden="true"><use href="/static/icons.svg#alert-triangle" /></svg>
-        <span id="adminBannerText"></span>
+        <div class="theme-segmented" role="group" aria-label="Chọn chế độ giao diện">
+          <button class="theme-opt-btn" type="button" data-theme-option="light" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" style="width:16px;height:16px;"><use href="/static/icons.svg#sun" /></svg>
+            <span>Sáng</span>
+          </button>
+          <button class="theme-opt-btn" type="button" data-theme-option="dark" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" style="width:16px;height:16px;"><use href="/static/icons.svg#moon" /></svg>
+            <span>Tối</span>
+          </button>
+          <button class="theme-opt-btn is-active" type="button" data-theme-option="auto" aria-pressed="true">
+            <svg class="icon" aria-hidden="true" style="width:16px;height:16px;"><use href="/static/icons.svg#monitor" /></svg>
+            <span>Tự động</span>
+          </button>
+        </div>
+
+        <button id="btnThemeCycle" class="theme-cycle-mobile" type="button" aria-label="Giao diện: Tự động. Bấm để đổi.">
+          <svg class="icon" aria-hidden="true" style="width:18px;height:18px;"><use href="/static/icons.svg#monitor" /></svg>
+          <span data-theme-cycle-label>Tự động</span>
+        </button>
+
+        <a class="text-nav-link nav-mobile-admin" href="/">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow-left" /></svg>
+          <span>Tư vấn</span>
+        </a>
       </div>
-      <button id="btnCloseAdminBanner" class="toast-close" type="button" aria-label="Đóng thông báo">
-        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#x" /></svg>
-      </button>
     </div>
+  </header>
 
-    <main>
-      <section id="loginCard" class="card">
+  <div class="app-container">
+    <main id="mainContent" tabindex="-1">
+      <section class="hero-card is-compact no-print">
+        <div>
+          <h1>Quản trị cơ sở tri thức</h1>
+          <p class="hero-desc">Kiểm tra validate, thử nghiệm sandbox và duyệt luật draft sang verified.</p>
+        </div>
+      </section>
+
+      <div id="adminBanner" class="toast-banner toast-error hidden no-print" role="alert">
+        <div style="display:flex; gap:10px; align-items:flex-start;">
+          <svg id="adminBannerIcon" class="icon" aria-hidden="true"><use href="/static/icons.svg#alert-triangle" /></svg>
+          <span id="adminBannerText"></span>
+        </div>
+        <button id="btnCloseAdminBanner" class="toast-close" type="button" aria-label="Đóng thông báo">
+          <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#x" /></svg>
+        </button>
+      </div>
+
+      <section id="loginCard" class="card" style="max-width:560px;">
         <h2>Đăng nhập quản trị</h2>
         <label class="field-label" for="adminPassword">Mật khẩu quản trị</label>
         <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị..." />
         <p class="caption" style="margin-top: 8px;">Giới hạn 5 lần nhập sai trong 5 phút. Mật khẩu chỉ giữ trong bộ nhớ tạm của phiên hiện tại.</p>
         <div class="btn-row">
-          <button id="btnLogin" class="btn btn-primary btn-primary-mobile-full" type="button">
+          <button id="btnLogin" class="btn btn-primary" type="button">
             <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield" /></svg>
             <span>Đăng nhập</span>
           </button>
@@ -57,14 +96,14 @@
       </section>
 
       <div id="adminPanel" class="hidden">
+        <!-- Thanh công cụ một hàng trên laptop -->
         <section class="card">
-          <h2>Kiểm tra, lọc &amp; duyệt luật</h2>
-          <div class="admin-filters">
-            <div>
+          <div class="admin-toolbar">
+            <div class="admin-filter-group">
               <label class="field-label" for="groupSelect">Nhóm bệnh</label>
               <select id="groupSelect" aria-label="Chọn nhóm bệnh"></select>
             </div>
-            <div>
+            <div class="admin-filter-status">
               <label class="field-label" for="statusFilter">Trạng thái</label>
               <select id="statusFilter" aria-label="Lọc trạng thái luật">
                 <option value="">Tất cả trạng thái</option>
@@ -72,39 +111,45 @@
                 <option value="verified">verified (đã duyệt)</option>
               </select>
             </div>
-            <div>
-              <label class="field-label" for="ruleSearchInput">Tìm nhanh theo mã hoặc tên</label>
+            <div class="admin-filter-search">
+              <label class="field-label" for="ruleSearchInput">Tìm ID hoặc tên luật</label>
               <div class="search-box">
                 <svg class="icon search-icon" aria-hidden="true"><use href="/static/icons.svg#search" /></svg>
-                <input id="ruleSearchInput" type="search" placeholder="Ví dụ: R_HH_CM_01 hoặc cúm..." />
+                <input id="ruleSearchInput" type="search" placeholder="R_HH_CM_01..." />
               </div>
             </div>
-          </div>
-
-          <div class="admin-action-bar">
-            <button id="btnReloadRules" class="btn btn-outline" type="button">
-              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#refresh" /></svg>
-              <span>Tải lại luật</span>
-            </button>
-            <button id="btnValidate" class="btn btn-secondary" type="button">
-              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#check" /></svg>
-              <span>Kiểm tra Validate</span>
-            </button>
-            <button id="btnApproveGroup" class="btn btn-primary btn-primary-mobile-full" type="button">
-              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield" /></svg>
-              <span>Duyệt cả nhóm sang verified</span>
-            </button>
+            <div class="admin-toolbar-actions">
+              <button id="btnValidate" class="btn btn-outline" type="button">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#check" /></svg>
+                <span>Validate</span>
+              </button>
+              <button id="btnToggleSandbox" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="sandboxCard">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#stethoscope" /></svg>
+                <span>Sandbox</span>
+              </button>
+              <button id="btnApproveGroup" class="btn btn-primary" type="button">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield" /></svg>
+                <span>Duyệt cả nhóm</span>
+              </button>
+            </div>
           </div>
 
           <p id="adminMsg" class="caption" style="margin-top: 12px;" aria-live="polite"></p>
           <div id="validateOutput" style="margin-top: 12px;" aria-live="polite"></div>
         </section>
 
-        <section class="card">
-          <h2>Chạy thử Sandbox (gồm cả luật draft)</h2>
+        <!-- Hộp Sandbox (mở/đóng từ thanh công cụ) -->
+        <section id="sandboxCard" class="card hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <h2 style="margin:0;">Chạy thử Sandbox (bao gồm luật draft)</h2>
+            <button id="btnReloadRules" class="btn btn-outline" type="button">
+              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#refresh" /></svg>
+              <span>Tải lại bảng</span>
+            </button>
+          </div>
           <label class="field-label" for="sandboxText">Nhập câu triệu chứng cần kiểm tra</label>
-          <input id="sandboxText" type="text" maxlength="2000" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan" />
-          <div class="btn-row">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <input id="sandboxText" type="text" maxlength="2000" style="flex:1 1 320px;" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan" />
             <button id="btnSandbox" class="btn btn-secondary" type="button">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#stethoscope" /></svg>
               <span>Chạy thử suy diễn</span>
@@ -113,20 +158,27 @@
           <div id="sandboxOutput" style="margin-top: 12px;" aria-live="polite"></div>
         </section>
 
+        <!-- Bảng 8 cột, tiêu đề dính khi cuộn -->
         <section class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <h2 style="margin:0;">Danh sách luật sản xuất</h2>
+            <div>
+              <h2 style="margin:0;">Danh sách luật sản xuất</h2>
+              <p class="caption" style="margin-top:2px;">Bấm vào một dòng để mở ngăn kéo chi tiết &amp; thao tác ở bên phải.</p>
+            </div>
             <span id="rulesCountBadge" class="badge badge-support">0 luật</span>
           </div>
           <div class="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Mã &amp; Trạng thái</th>
-                  <th scope="col">Nhóm &amp; Vai trò</th>
-                  <th scope="col">Tên luật, Điều kiện &amp; Nguồn</th>
+                  <th scope="col">ID</th>
+                  <th scope="col">Tên luật</th>
+                  <th scope="col">Nhóm</th>
+                  <th scope="col">Vai trò</th>
+                  <th scope="col">Điều kiện</th>
                   <th scope="col">CF</th>
-                  <th scope="col">Thao tác</th>
+                  <th scope="col">Nguồn</th>
+                  <th scope="col">Trạng thái</th>
                 </tr>
               </thead>
               <tbody id="rulesTbody"></tbody>
@@ -137,9 +189,30 @@
     </main>
   </div>
 
+  <!-- Ngăn kéo chi tiết luật bên phải (>=1024px 440px; <1024px toàn màn hình) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden no-print"></div>
+  <aside id="ruleDrawer" class="admin-drawer hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawerRuleId">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerRuleId" class="rule-id-text" style="font-size:18px;"></div>
+        <div id="drawerRuleBadges" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;"></div>
+      </div>
+      <button id="btnCloseDrawer" class="toast-close" type="button" aria-label="Đóng chi tiết luật">
+        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#x" /></svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFoot" class="drawer-foot"></div>
+  </aside>
+
   <footer class="bottom-disclaimer" role="note">
-    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#info" /></svg>
-    <span>Chỉ để tham khảo, không thay thế bác sĩ, không kê thuốc.</span>
+    <div class="disclaimer-inner">
+      <span style="display:inline-flex; align-items:center; gap:8px;">
+        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#info" /></svg>
+        <span>Chỉ để tham khảo, không thay thế bác sĩ, không kê thuốc.</span>
+      </span>
+      <span class="disclaimer-privacy-desktop">Dữ liệu chỉ giữ tạm trong phiên, không lưu lại.</span>
+    </div>
   </footer>
 
   <script src="/static/admin.js"></script>
