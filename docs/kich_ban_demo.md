@@ -12,11 +12,11 @@ Mở sẵn 2 tab: `http://127.0.0.1:8000/` và `http://127.0.0.1:8000/admin`.
 1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & giao diện 4 bước**:
    - Chỉ ra banner cảnh báo cố định ("chỉ tham khảo, không thay thế bác sĩ, không kê thuốc") và thanh tiến trình 4 bước (`1. Mô tả -> 2. Xác nhận -> 3. Hỏi đáp -> 4. Kết quả`).
 2. **Phút 2 — Nâng cấp NLP bằng luật JSON & Bước xác nhận**:
-   - Nhập `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` -> qua Bước 2 thấy rõ các chip xác nhận -> sang Bước 3/4 ra **Cúm mùa** đứng đầu.
-   - Nhập `"hình như hơi sốt"` -> Bước 2 hiện nhãn `Không chắc (50%)`; `"năm ngoái tôi từng bị sốt"` -> nằm mục `Đã bỏ qua (quá khứ)`.
-   - Nhập `"tôi đá bóng bị bầm tím diện rộng"` -> trả thông báo ngoài phạm vi; nhập `"tôi bị ngã đập đầu, đau đầu dữ dội"` -> Red Flag hiện **NGAY ở Bước 2**.
+   - Nhập `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` -> bấm **Tiếp tục** -> qua Bước 2 thấy rõ các chip xác nhận -> bấm **Xác nhận và bắt đầu** -> sang Bước 3/4 ra **Cúm mùa** đứng đầu.
+   - Nhập `"hình như hơi sốt"` -> Bước 2 hiện nhãn `Không chắc (50%)`; `"năm ngoái tôi từng bị sốt"` -> nằm mục `Đã bỏ qua (nói về quá khứ hoặc giả định)`.
+   - Nhập `"tôi đá bóng bị bầm tím diện rộng"` -> trả thông báo ngoài phạm vi; nhập `"tôi bị ngã đập đầu, đau đầu dữ dội"` -> Red Flag kèm nút **Gọi 115** hiện **NGAY ở Bước 2**.
 3. **Phút 3–4 — Suy diễn tiến nhiều tầng, suy diễn lùi & giải thích**:
-   - Nhập `"tôi bị sốt và ho"` -> qua Bước 2 xác nhận -> Bước 3 hiện thẻ chat hỏi từng câu (`Có / Không / Không rõ`, hoặc `"Xem kết quả ngay"`).
-   - Bước 4 mở **Vì sao hệ thống gợi ý?**: chỉ rõ `luật lõi`, `luật phụ`, `luật trung gian`, thanh %, 2 khối riêng **Đi khám sớm** và **Gọi cấp cứu 115** (`tel:115`), và nút **In / Lưu PDF**.
+   - Nhập `"tôi bị sốt và ho"` -> qua Bước 2 bấm **Xác nhận và bắt đầu** -> Bước 3 hiện thẻ hỏi từng câu (`Có / Không / Không rõ`, hoặc `"Xem kết quả ngay"`).
+   - Bước 4 mở **Vì sao hệ thống gợi ý?**: chỉ rõ `luật lõi`, `luật phụ`, `luật trung gian`, vòng tròn %, khối **Nên đi khám sớm nếu:**, mục thu gọn **Gọi 115 nếu xuất hiện:** / **Nhóm cần thận trọng hơn**, nút **In / Lưu PDF** và **Tư vấn phiên mới**.
 4. **Phút 5 — Cờ đỏ cấp cứu & Trang quản trị `/admin`**:
    - Đăng nhập `/admin` bằng `EXPERTMED_ADMIN_PASSWORD`, bấm **Kiểm tra Validate** (`0 error`), thử **Sandbox**, và minh họa nút **Duyệt cả nhóm sang verified**.

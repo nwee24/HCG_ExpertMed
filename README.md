@@ -38,3 +38,8 @@ Mở trình duyệt tại:
 # Chạy toàn bộ kiểm thử tự động
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+## 5. Tài nguyên giao diện offline (`frontend/`)
+- Thiết kế tách token trong [frontend/tokens.css](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/tokens.css), thành phần dùng chung trong [frontend/style.css](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/style.css) và sprite SVG [frontend/icons.svg](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/icons.svg).
+- Phông chữ **Inter** (`Inter-vietnamese.woff2`, `Inter-latin.woff2`) được đóng gói cục bộ trong `frontend/fonts/` theo giấy phép OFL ([frontend/fonts/LICENSE.txt](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/fonts/LICENSE.txt)), chạy hoàn toàn offline.
+- Quy ước thiết kế và kiểm tra tương phản: xem [docs/ui_guidelines.md](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/docs/ui_guidelines.md) và `.\.venv\Scripts\python.exe tools\check_contrast.py`.

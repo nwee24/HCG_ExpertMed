@@ -56,6 +56,11 @@
     - Vấn đề: Tránh nhầm dấu hiệu bệnh chưa có với red flag đã kích hoạt, và tách nhóm đối tượng dễ trở nặng.
     - Quyết định & lý do: Khung đỏ + nút `tel:115` chỉ dùng cho Red Flag kích hoạt; `danger_signs_emergency` chưa gặp hiển thị dạng hộp trung tính thu gọn `"Gọi 115 nếu xuất hiện:"`; tách `risk_groups` thành mục `"Nhóm cần thận trọng hơn:"`.
 
+15. **Token màu nút tối `#554EE8`, icon `icons.svg` tự vẽ và font Inter cục bộ cho giao diện mới**:
+    - Vấn đề: Trong chế độ tối, chữ `#FFFFFF` trên nền nút `#6366F1` chỉ đạt tương phản `4.47:1` (dưới ngưỡng WCAG AA `4.5:1`), và giao diện cần chạy offline hoàn toàn không dùng CDN.
+    - Quyết định & lý do: Tách `--primary-btn: #554EE8` (`5.77:1`) cho nền nút chính ở dark mode (giữ `#818CF8` cho nhấn mạnh trên `--primary-50`); tự vẽ sprite `frontend/icons.svg` và nạp cục bộ `Inter-vietnamese.woff2`/`Inter-latin.woff2` (giấy phép OFL trong `frontend/fonts/LICENSE.txt`) không cài thư viện ngoài.
+
+
 
 
 
