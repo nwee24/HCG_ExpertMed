@@ -4,22 +4,19 @@
 ```powershell
 $env:EXPERTMED_INCLUDE_DRAFT="1"
 $env:EXPERTMED_ADMIN_PASSWORD="mat-khau-demo"
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 Mở sẵn 2 tab: `http://127.0.0.1:8000/` và `http://127.0.0.1:8000/admin`.
 
 ## Các bước trình bày
-1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & cảnh báo an toàn**:
-   - Chỉ ra banner cảnh báo cố định ("chỉ tham khảo, không thay thế bác sĩ, không kê thuốc") và thư mục `knowledge/` gồm 4 nhóm (`ho_hap`, `tieu_hoa`, `than_kinh`, `da` - 15 bệnh).
-2. **Phút 2 — Câu bẫy ngôn ngữ & phủ định (`SymptomExtractor`)**:
-   - Nhập `"tôi không sốt nhưng ho"` -> hệ thống hiểu `sot=-1.0`, `ho=+1.0`.
-   - Nhập `"tôi không ngủ được"` -> không bị phủ định, nhận diện `mat_ngu=+1.0` -> gợi ý Mất ngủ.
-   - Nhập `"tôi đang đói"` hoặc `"tôi bị buồn nôn"` -> trả `"không đủ cơ sở"` (nhờ cổng `core/support` chống nhiễu triệu chứng chung).
+1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & giao diện 4 bước**:
+   - Chỉ ra banner cảnh báo cố định ("chỉ tham khảo, không thay thế bác sĩ, không kê thuốc") và thanh tiến trình 4 bước (`1. Mô tả -> 2. Xác nhận -> 3. Hỏi đáp -> 4. Kết quả`).
+2. **Phút 2 — Nâng cấp NLP bằng luật JSON & Bước xác nhận**:
+   - Nhập `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` -> qua Bước 2 thấy rõ các chip xác nhận -> sang Bước 3/4 ra **Cúm mùa** đứng đầu.
+   - Nhập `"hình như hơi sốt"` -> Bước 2 hiện nhãn `Không chắc (50%)`; `"năm ngoái tôi từng bị sốt"` -> nằm mục `Đã bỏ qua (quá khứ)`.
+   - Nhập `"tôi đá bóng bị bầm tím diện rộng"` -> trả thông báo ngoài phạm vi; nhập `"tôi bị ngã đập đầu, đau đầu dữ dội"` -> Red Flag hiện **NGAY ở Bước 2**.
 3. **Phút 3–4 — Suy diễn tiến nhiều tầng, suy diễn lùi & giải thích**:
-   - Nhập `"tôi bị sốt và ho"` -> suy diễn tiến qua fact trung gian `nghi_nhiem_trung_ho_hap_duoi` ra `Viêm phế quản cấp` và `Viêm phổi`.
-   - Trả lời 1–2 câu hỏi `Có / Không / Không rõ` từ suy diễn lùi (hoặc bấm `"Kết thúc và xem kết quả"`).
-   - Mở mục **Xem chi tiết giải thích**: chỉ rõ `luật lõi`, `luật phụ`, `luật trung gian`, CF dạng %, nhãn `"chưa kiểm duyệt"`, và 2 hộp riêng **Gọi 115** vs **Đi khám sớm**.
-4. **Phút 5 — Cờ đỏ cấp cứu (Red Flag)**:
-   - Nhập `"thở dốc không nói được"` -> hộp đỏ **CẢNH BÁO CẤP CỨU** hiện ngay trên cùng (`RF_01`).
-5. **Phút 6 — Trang quản trị `/admin`**:
-   - Đăng nhập bằng `EXPERTMED_ADMIN_PASSWORD`, bấm **Kiểm tra Validate** (`0 error`), chạy thử **Sandbox**, và minh họa nút **Duyệt cả nhóm sang verified** (sao lưu `.bak` + ghi atomic).
+   - Nhập `"tôi bị sốt và ho"` -> qua Bước 2 xác nhận -> Bước 3 hiện thẻ chat hỏi từng câu (`Có / Không / Không rõ`, hoặc `"Xem kết quả ngay"`).
+   - Bước 4 mở **Vì sao hệ thống gợi ý?**: chỉ rõ `luật lõi`, `luật phụ`, `luật trung gian`, thanh %, 2 khối riêng **Đi khám sớm** và **Gọi cấp cứu 115** (`tel:115`), và nút **In / Lưu PDF**.
+4. **Phút 5 — Cờ đỏ cấp cứu & Trang quản trị `/admin`**:
+   - Đăng nhập `/admin` bằng `EXPERTMED_ADMIN_PASSWORD`, bấm **Kiểm tra Validate** (`0 error`), thử **Sandbox**, và minh họa nút **Duyệt cả nhóm sang verified**.

@@ -3,62 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExpertMed — Trang quản trị tri thức</title>
+  <title>ExpertMed — Quản trị cơ sở tri thức</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <main class="container">
-    <header class="header">
-      <h1>ExpertMed — Quản trị cơ sở tri thức</h1>
-      <a class="nav-link" href="/">Quay lại trang chẩn đoán</a>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ExpertMed — Quản trị tri thức</h1>
+          <p class="brand-sub">Kiểm tra validate, thử nghiệm sandbox và duyệt luật draft sang verified</p>
+        </div>
+      </div>
+      <a class="nav-link" href="/">Trang sàng lọc người dùng</a>
     </header>
 
     <section id="loginCard" class="card">
       <h2>Đăng nhập quản trị</h2>
-      <label for="adminPassword">Mật khẩu quản trị (biến môi trường EXPERTMED_ADMIN_PASSWORD):</label>
-      <input id="adminPassword" type="password" placeholder="Nhập mật khẩu..." />
+      <label class="field-label" for="adminPassword">Mật khẩu quản trị (EXPERTMED_ADMIN_PASSWORD)</label>
+      <input id="adminPassword" type="password" placeholder="Nhập mật khẩu quản trị..." />
+      <p class="helper-text">Giới hạn 5 lần nhập sai trong 5 phút. Mật khẩu chỉ giữ trong RAM của phiên trình duyệt hiện tại.</p>
       <div class="btn-row">
         <button id="btnLogin" class="btn-primary" type="button">Đăng nhập</button>
       </div>
-      <p id="loginStatus" class="muted" style="margin-top: 8px;"></p>
+      <p id="loginStatus" class="status-banner status-error hidden" role="alert"></p>
     </section>
 
     <div id="adminPanel" class="hidden">
       <section class="card">
         <h2>Kiểm tra & Duyệt nhóm bệnh</h2>
-        <div class="btn-row">
-          <select id="groupSelect" style="max-width: 240px;"></select>
-          <select id="statusFilter" style="max-width: 180px;">
+        <div class="btn-row" style="margin-top:0;">
+          <select id="groupSelect" aria-label="Chọn nhóm bệnh" style="max-width: 260px;"></select>
+          <select id="statusFilter" aria-label="Lọc trạng thái luật" style="max-width: 200px;">
             <option value="">Tất cả trạng thái</option>
-            <option value="draft">draft</option>
-            <option value="verified">verified</option>
+            <option value="draft">draft (chưa kiểm duyệt)</option>
+            <option value="verified">verified (đã duyệt)</option>
           </select>
-          <button id="btnReloadRules" class="btn-secondary" type="button">Tải danh sách luật</button>
+          <button id="btnReloadRules" class="btn-secondary" type="button">Tải lại luật</button>
           <button id="btnValidate" class="btn-secondary" type="button">Kiểm tra Validate</button>
           <button id="btnApproveGroup" class="btn-primary" type="button">Duyệt cả nhóm sang verified</button>
         </div>
-        <p id="adminMsg" class="muted" style="margin-top: 10px;"></p>
-        <div id="validateOutput" style="margin-top: 8px;"></div>
+        <p id="adminMsg" class="muted" style="margin-top: 10px;" aria-live="polite"></p>
+        <div id="validateOutput" style="margin-top: 10px;"></div>
       </section>
 
       <section class="card">
         <h2>Chạy thử Sandbox (include_draft = true)</h2>
-        <input id="sandboxText" type="text" maxlength="2000" placeholder="Nhập câu triệu chứng để thử..." />
+        <label class="field-label" for="sandboxText">Nhập câu triệu chứng cần kiểm tra</label>
+        <input id="sandboxText" type="text" maxlength="2000" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan" />
         <div class="btn-row">
-          <button id="btnSandbox" class="btn-primary" type="button">Chạy thử</button>
+          <button id="btnSandbox" class="btn-primary" type="button">Chạy thử suy diễn</button>
         </div>
-        <div id="sandboxOutput" style="margin-top: 10px;"></div>
+        <div id="sandboxOutput" style="margin-top: 10px;" aria-live="polite"></div>
       </section>
 
       <section class="card">
-        <h2>Danh sách luật trong hệ thống</h2>
+        <h2>Danh sách luật sản xuất</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>ID & Trạng thái</th>
-                <th>Nhóm & Role</th>
-                <th>Tên & Điều kiện</th>
+                <th>Nhóm & Vai trò</th>
+                <th>Tên luật & Điều kiện</th>
                 <th>CF</th>
                 <th>Thao tác</th>
               </tr>

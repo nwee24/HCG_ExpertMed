@@ -48,10 +48,11 @@
     const resp = await fetch("/api/groups");
     const data = await resp.json();
     clearChildren(groupSelect);
-    groupSelect.appendChild(createEl("option", "Tất cả nhóm", ""));
-    groupSelect.lastChild.value = "";
+    const optAll = createEl("option", "Tất cả nhóm");
+    optAll.value = "";
+    groupSelect.appendChild(optAll);
     (data.groups || []).forEach((g) => {
-      const opt = createEl("option", `${g.group_id} (${g.group_name})`);
+      const opt = createEl("option", `${g.group_id} — ${g.group_name}`);
       opt.value = g.group_id;
       groupSelect.appendChild(opt);
     });
@@ -74,22 +75,30 @@
       const tr = document.createElement("tr");
 
       const tdId = document.createElement("td");
-      tdId.appendChild(createEl("strong", rule.id));
+      tdId.appendChild(createEl("div", rule.id));
+      tdId.lastChild.style.fontWeight = "600";
       tdId.appendChild(
         createEl(
           "span",
-          rule.status,
+          rule.status === "verified" ? "verified (đã duyệt)" : "draft (chưa kiểm duyệt)",
           rule.status === "verified" ? "badge badge-core" : "badge badge-draft"
         )
       );
 
       const tdRole = document.createElement("td");
-      tdRole.textContent = `${rule.group || ""} / ${rule.role || "intermediate"}`;
+      const roleClass =
+        rule.role === "core"
+          ? "badge badge-core"
+          : rule.role === "negative"
+          ? "badge badge-negative"
+          : "badge badge-support";
+      tdRole.appendChild(createEl("div", rule.group || ""));
+      tdRole.appendChild(createEl("span", rule.role || "intermediate", roleClass));
 
       const condObj = rule.if || {};
       const condText = [
-        condObj.all && condObj.all.length ? `ALL=${condObj.all.join(",")}` : "",
-        condObj.any && condObj.any.length ? `ANY=${condObj.any.join(",")}` : "",
+        condObj.all && condObj.all.length ? `ALL=[${condObj.all.join(", ")}]` : "",
+        condObj.any && condObj.any.length ? `ANY=[${condObj.any.join(", ")}]` : "",
       ]
         .filter(Boolean)
         .join(" ; ");
@@ -101,6 +110,7 @@
 
       const tdCf = document.createElement("td");
       tdCf.textContent = String(rule.cf);
+      tdCf.style.fontVariantNumeric = "tabular-nums";
 
       const tdAct = document.createElement("td");
       const nextStatus = rule.status === "verified" ? "draft" : "verified";
@@ -158,7 +168,7 @@
 
   btnLogin.addEventListener("click", async () => {
     adminPassword = adminPasswordEl.value;
-    loginStatus.textContent = "";
+    loginStatus.classList.add("hidden");
     const resp = await fetch("/api/admin/login", {
       method: "POST",
       headers: authHeaders(),
@@ -167,6 +177,7 @@
     if (!resp.ok) {
       adminPassword = "";
       loginStatus.textContent = data.detail || "Đăng nhập thất bại.";
+      loginStatus.classList.remove("hidden");
       return;
     }
     loginCard.classList.add("hidden");
@@ -176,6 +187,8 @@
   });
 
   btnReloadRules.addEventListener("click", loadRules);
+  groupSelect.addEventListener("change", loadRules);
+  statusFilter.addEventListener("change", loadRules);
 
   btnValidate.addEventListener("click", async () => {
     clearChildren(validateOutput);
@@ -186,7 +199,7 @@
     validateOutput.appendChild(
       createEl(
         "p",
-        `Hợp lệ: ${data.is_valid ? "ĐẠT" : "LỖI"} | Errors: ${(data.errors || []).length} | Warnings: ${(data.warnings || []).length}`
+        `Kết quả Validate: ${data.is_valid ? "ĐẠT (0 lỗi)" : "KHÔNG ĐẠT"} | Errors: ${(data.errors || []).length} | Warnings: ${(data.warnings || []).length}`
       )
     );
     (data.errors || []).forEach((err) => {
@@ -200,7 +213,7 @@
   btnApproveGroup.addEventListener("click", async () => {
     const grp = groupSelect.value;
     if (!grp) {
-      adminMsg.textContent = "Vui lòng chọn một nhóm bệnh cụ thể trước khi duyệt.";
+      adminMsg.textContent = "Vui lòng chọn một nhóm bệnh cụ thể trước khi duyệt cả nhóm.";
       return;
     }
     if (
@@ -233,9 +246,18 @@
       sandboxOutput.appendChild(createEl("p", data.detail || "Lỗi chạy thử."));
       return;
     }
+    if ((data.red_flags || []).length > 0) {
+      sandboxOutput.appendChild(
+        createEl(
+          "div",
+          `Red flags: ${data.red_flags.map((rf) => rf.red_flag.id).join(", ")}`,
+          "emergency-box"
+        )
+      );
+    }
     const diseases = (data.diseases || [])
       .map((d) => `${d.fact_id}: ${Math.round(d.cf * 100)}%`)
-      .join(", ");
+      .join(" | ");
     sandboxOutput.appendChild(
       createEl(
         "p",

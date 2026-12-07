@@ -3,59 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExpertMed — Hệ chuyên gia sàng lọc triệu chứng</title>
+  <title>ExpertMed — Sàng lọc triệu chứng</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <main class="container">
-    <header class="header">
-      <h1>ExpertMed — Hỗ trợ sàng lọc triệu chứng</h1>
-      <a class="nav-link" href="/admin">Trang quản trị tri thức</a>
+    <header class="topbar no-print">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ExpertMed</h1>
+          <p class="brand-sub">Hệ chuyên gia hỗ trợ sàng lọc triệu chứng theo luật</p>
+        </div>
+      </div>
+      <a class="nav-link" href="/admin">Quản trị tri thức</a>
     </header>
 
-    <div class="disclaimer-banner" id="disclaimerBox">
-      Cảnh báo: Kết quả chỉ tham khảo, không thay thế bác sĩ, không kê đơn hay liều thuốc.
+    <div class="disclaimer-banner" id="disclaimerBox" role="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+        <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+      </svg>
+      <span><strong>Lưu ý quan trọng:</strong> Kết quả chỉ tham khảo, không thay thế bác sĩ, không kê thuốc.</span>
     </div>
 
-    <section class="card">
-      <h2>1. Nhập triệu chứng của bạn</h2>
-      <label for="symptomText">Mô tả ngắn bằng tiếng Việt (tối đa 2000 ký tự):</label>
-      <textarea id="symptomText" rows="3" maxlength="2000" placeholder="Ví dụ: đau một bên đầu kiểu mạch đập, buồn nôn, sợ ánh sáng"></textarea>
+    <nav class="stepper no-print" aria-label="Tiến trình 4 bước">
+      <div id="stepPill1" class="step-pill is-active"><span class="step-num">1</span><span>Mô tả</span></div>
+      <div id="stepPill2" class="step-pill"><span class="step-num">2</span><span>Xác nhận</span></div>
+      <div id="stepPill3" class="step-pill"><span class="step-num">3</span><span>Hỏi đáp</span></div>
+      <div id="stepPill4" class="step-pill"><span class="step-num">4</span><span>Kết quả</span></div>
+    </nav>
 
-      <div style="margin-top: 12px;">
-        <label for="symptomSearch">Hoặc chọn thêm triệu chứng từ danh sách (tối đa 50):</label>
-        <input id="symptomSearch" type="text" placeholder="Tìm nhanh triệu chứng..." />
+    <section id="redFlagSection" class="red-flag-box hidden" aria-live="assertive"></section>
+
+    <div id="loadingBanner" class="status-banner status-loading hidden" aria-live="polite">Đang phân tích dữ liệu...</div>
+    <div id="errorBanner" class="status-banner status-error hidden" role="alert"></div>
+
+    <!-- Bước 1: Mô tả triệu chứng -->
+    <section id="step1Section" class="card no-print">
+      <h2>Bước 1: Mô tả triệu chứng</h2>
+      <label class="field-label" for="symptomText">Nhập mô tả tự nhiên bằng tiếng Việt</label>
+      <textarea id="symptomText" maxlength="2000" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan"></textarea>
+      <p class="helper-text">Tối đa 2000 ký tự. Dữ liệu chỉ giữ tạm trong RAM của phiên hiện tại, không lưu file.</p>
+
+      <div style="margin-top: 14px;">
+        <label class="field-label" for="symptomSearch">Hoặc chọn nhanh theo nhóm bệnh (tối đa 50 triệu chứng)</label>
+        <input id="symptomSearch" type="search" placeholder="Tìm tên triệu chứng..." />
+        <div id="groupTabs" class="group-tabs" role="tablist" aria-label="Nhóm triệu chứng"></div>
         <div id="symptomPicker" class="symptom-picker"></div>
       </div>
 
       <div class="btn-row">
-        <button id="btnDiagnose" class="btn-primary" type="button">Phân tích triệu chứng</button>
-        <button id="btnReset" class="btn-secondary" type="button">Làm lại</button>
+        <button id="btnAnalyze" class="btn-primary" type="button">Tiếp tục kiểm tra triệu chứng</button>
+        <button id="btnResetStep1" class="btn-secondary" type="button">Xóa nhập lại</button>
       </div>
-      <p id="errorBanner" class="muted hidden" style="color: #b91c1c; margin-top: 8px;"></p>
     </section>
 
-    <section id="redFlagSection" class="red-flag-box hidden"></section>
+    <!-- Bước 2: Xác nhận triệu chứng -->
+    <section id="step2Section" class="card hidden no-print" aria-live="polite">
+      <h2>Bước 2: Xác nhận triệu chứng hệ thống hiểu</h2>
+      <p class="muted">Hãy kiểm tra các triệu chứng dưới đây. Bạn có thể bỏ bớt triệu chứng hiểu nhầm hoặc bấm xác nhận gợi ý chính tả trước khi suy diễn.</p>
 
-    <section id="questionSection" class="card hidden">
-      <h2>2. Hỏi thêm để làm rõ</h2>
-      <p id="questionCounter" class="muted"></p>
-      <p id="questionText" style="font-size: 1.05rem; font-weight: 600;"></p>
+      <div id="confirmChipsContainer"></div>
+      <div id="ignoredContainer" style="margin-top: 12px;"></div>
+      <div id="suggestedContainer" style="margin-top: 12px;"></div>
+      <div id="unrecognizedContainer" style="margin-top: 12px;"></div>
+      <div id="oosNoticeStep2" class="status-banner hidden" style="background: var(--urgent-bg); border: 1px solid var(--urgent-border); color: var(--urgent-fg);"></div>
+
       <div class="btn-row">
-        <button id="btnYes" class="btn-primary" type="button">Có</button>
-        <button id="btnNo" class="btn-secondary" type="button">Không</button>
-        <button id="btnUnknown" class="btn-secondary" type="button">Không rõ</button>
-        <button id="btnFinish" class="btn-danger" type="button">Kết thúc và xem kết quả</button>
+        <button id="btnConfirmProceed" class="btn-primary" type="button">Xác nhận và bắt đầu suy diễn</button>
+        <button id="btnBackToStep1" class="btn-secondary" type="button">Quay lại chỉnh sửa</button>
       </div>
     </section>
 
-    <section id="resultSection" class="card hidden">
-      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <h2 style="margin: 0;">3. Kết quả tham khảo</h2>
-        <span id="unverifiedBadge" class="badge badge-draft hidden">chưa kiểm duyệt</span>
+    <!-- Bước 3: Hỏi đáp từng câu -->
+    <section id="step3Section" class="card hidden no-print" aria-live="polite">
+      <h2>Bước 3: Trả lời câu hỏi làm rõ</h2>
+      <p id="questionCounter" class="muted"></p>
+      <div class="chat-bubble">
+        <span class="muted">Câu hỏi hiện tại (chỉ hỏi 1 triệu chứng)</span>
+        <p id="questionText" class="chat-question"></p>
       </div>
-      <p id="insufficientBox" class="muted hidden" style="margin-top: 10px;"></p>
-      <div id="diseasesContainer" style="margin-top: 12px;"></div>
+      <div class="btn-row">
+        <button id="btnYes" class="btn-primary btn-answer" type="button">Có</button>
+        <button id="btnNo" class="btn-secondary btn-answer" type="button">Không</button>
+        <button id="btnUnknown" class="btn-secondary btn-answer" type="button">Không rõ</button>
+      </div>
+      <div class="btn-row">
+        <button id="btnFinish" class="btn-secondary" type="button">Xem kết quả ngay</button>
+      </div>
+    </section>
+
+    <!-- Bước 4: Kết quả -->
+    <section id="step4Section" class="card hidden" aria-live="polite">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;">Bước 4: Kết quả gợi ý tham khảo</h2>
+          <span id="unverifiedBadge" class="badge badge-draft hidden">chưa kiểm duyệt</span>
+        </div>
+        <div class="btn-row no-print" style="margin-top:0;">
+          <button id="btnPrint" class="btn-secondary" type="button">In / Lưu PDF</button>
+          <button id="btnStartOver" class="btn-primary" type="button">Tư vấn phiên mới</button>
+        </div>
+      </div>
+
+      <div id="insufficientBox" class="status-banner hidden" style="background: var(--bg-subtle); border: 1px solid var(--border); margin-top: 12px;"></div>
+      <div id="diseasesContainer" style="margin-top: 14px;"></div>
     </section>
   </main>
 

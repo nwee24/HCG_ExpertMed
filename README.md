@@ -20,12 +20,12 @@ pip install -r requirements.txt
 ```powershell
 $env:EXPERTMED_INCLUDE_DRAFT="1"
 $env:EXPERTMED_ADMIN_PASSWORD="doi-mat-khau-cua-ban"
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 Mở trình duyệt tại:
-- Giao diện người dùng: `http://127.0.0.1:8000/`
+- Giao diện người dùng (4 bước: Mô tả -> Xác nhận -> Hỏi đáp -> Kết quả): `http://127.0.0.1:8000/`
 - Trang quản trị: `http://127.0.0.1:8000/admin`
-- Tài liệu API tự động: `http://127.0.0.1:8000/docs`
+- Tài liệu API tự động (`POST /api/extract`, `POST /api/diagnose`, ...): `http://127.0.0.1:8000/docs`
 
 ## 4. Công cụ đọc/kiểm tra tri thức và chạy kiểm thử
 ```powershell

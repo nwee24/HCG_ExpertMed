@@ -47,3 +47,9 @@
 
 16. **Dữ liệu người dùng và mật khẩu quản trị được bảo vệ thế nào?**
     - Nội dung người dùng nhập chỉ giữ trong RAM theo `session_id` (tự hết hạn TTL) và không ghi log; giao diện dùng `textContent` chống XSS; mật khẩu admin so sánh bằng `secrets.compare_digest` kèm khóa 5 phút nếu sai quá 5 lần.
+
+17. **Vì sao không dùng AI/LLM để hiểu ngôn ngữ, hệ thống chống nhầm từ khóa thế nào và giới hạn còn lại là gì?**
+    - Không dùng AI/LLM vì hệ thống cần chạy offline, tất định, minh bạch và giải thích được từng bước không dựa vào mô hình hộp đen.
+    - Để chống nhầm từ khóa, hệ thống đọc dữ liệu từ `knowledge/nlp.json`, `knowledge/out_of_scope.json` và `exclude_phrases`: tách mệnh đề theo từ nối tương phản, chuẩn hóa teencode theo chế độ dấu, chặn thành ngữ/từ ghép (`sốt ruột`, `nước sốt`, `đá bóng`, `nôn nóng`, `đầu bếp`), tách riêng quá khứ/giả định (`ignored`), gán `CF = 0.5` cho độ chắc chắn chưa rõ, gợi ý chính tả qua `difflib` chờ người dùng xác nhận ở Bước 2, và vẫn kiểm tra Red Flag ngay ở pha đầu để ưu tiên an toàn.
+    - Giới hạn còn lại: câu quá phức tạp, ẩn dụ lạ chưa có trong từ điển, hoặc cách nói sai nhiều từ đồng nghĩa sẽ không tự khớp hết và được đưa vào mục "cụm chưa nhận diện" để người dùng tự xác nhận hoặc chọn từ danh sách.
+
