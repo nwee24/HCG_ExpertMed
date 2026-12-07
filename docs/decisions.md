@@ -32,3 +32,8 @@
    - Vấn đề: Dữ liệu nhập tự do và nội dung tri thức hiển thị lên DOM có nguy cơ XSS.
    - Quyết định & lý do: Toàn bộ `frontend/app.js` và `frontend/admin.js` chỉ dùng `textContent` (không `innerHTML`), không lưu/log nội dung người dùng nhập ra file.
 
+9. **Phân tách từ đồng nghĩa & hai luật lõi cho Cúm mùa (`cum_mua`)**:
+   - Vấn đề: Câu `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` bỏ sót `dau_nhuc_co_the` và không bắn luật lõi cúm cũ; đồng thời `R_HH_CM_03` trước đây khóa `ALL=[met_kiet_suc]`.
+   - Quyết định & lý do: Mở rộng mỗi triệu chứng >= 5 cụm không trùng; tách 2 luật lõi cúm (`R_HH_CM_01`: `ALL=[sot_cao_dot_ngot]` CF 0.6; `R_HH_CM_02`: `ALL=[dau_nhuc_co_the, khoi_phat_dot_ngot]` CF 0.7) và bỏ khóa `ALL=[met_kiet_suc]` ở `R_HH_CM_03` (`ANY`, CF 0.45) để `ho_khan` góp điểm hỗ trợ khi đã có luật lõi bắn.
+
+

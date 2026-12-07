@@ -4,581 +4,1223 @@
     {
       "id": "khoi_phat_tu_tu",
       "name": "Khởi phát từ từ (2–3 ngày)",
-      "synonyms": ["khởi phát từ từ", "từ từ 2-3 ngày", "bị từ từ", "tăng dần vài ngày"],
+      "synonyms": [
+        "khởi phát từ từ",
+        "từ từ 2-3 ngày",
+        "bị từ từ",
+        "tăng dần vài ngày",
+        "từ từ",
+        "dần dần",
+        "nặng dần vài ngày",
+        "bệnh đến từ từ"
+      ],
       "question": "Triệu chứng của bạn có xuất hiện từ từ trong 2–3 ngày không?",
       "implies": []
     },
     {
       "id": "khoi_phat_dot_ngot",
       "name": "Khởi phát đột ngột (trong vài giờ)",
-      "synonyms": ["khởi phát đột ngột", "bắt đầu đột ngột", "đột ngột", "bất ngờ bị", "trong vài giờ"],
+      "synonyms": [
+        "khởi phát đột ngột",
+        "bắt đầu đột ngột",
+        "đột ngột",
+        "bất ngờ bị",
+        "trong vài giờ",
+        "đột nhiên",
+        "bỗng",
+        "bỗng nhiên",
+        "xảy ra đột ngột"
+      ],
       "question": "Triệu chứng của bạn có xuất hiện đột ngột chỉ trong vài giờ không?",
       "implies": []
     },
     {
       "id": "nghet_chay_mui",
       "name": "Nghẹt mũi hoặc chảy nước mũi",
-      "synonyms": ["nghẹt mũi", "chảy nước mũi", "chảy mũi", "sổ mũi", "tắc mũi", "nghẹt chảy mũi"],
+      "synonyms": [
+        "nghẹt mũi",
+        "chảy nước mũi",
+        "chảy mũi",
+        "sổ mũi",
+        "tắc mũi",
+        "nghẹt chảy mũi"
+      ],
       "question": "Bạn có bị nghẹt mũi hoặc chảy nước mũi không?",
       "implies": []
     },
     {
       "id": "hat_hoi",
       "name": "Hắt hơi",
-      "synonyms": ["hắt hơi", "hắt xì", "nhảy mũi"],
+      "synonyms": [
+        "hắt hơi",
+        "hắt xì",
+        "nhảy mũi",
+        "hắt xì hơi",
+        "hắt hơi liên tục",
+        "bị hắt hơi"
+      ],
       "question": "Bạn có hay bị hắt hơi không?",
       "implies": []
     },
     {
       "id": "dau_hong",
       "name": "Đau họng",
-      "synonyms": ["đau họng", "rát họng", "đau cổ họng", "viêm họng"],
+      "synonyms": [
+        "đau họng",
+        "rát họng",
+        "đau cổ họng",
+        "viêm họng",
+        "đau rát họng",
+        "ngứa rát cổ họng",
+        "nuốt đau họng"
+      ],
       "question": "Bạn có bị đau hoặc rát cổ họng không?",
       "implies": []
     },
     {
       "id": "khan_tieng",
       "name": "Khàn tiếng",
-      "synonyms": ["khàn tiếng", "khàn giọng", "mất tiếng", "nói khàn"],
+      "synonyms": [
+        "khàn tiếng",
+        "khàn giọng",
+        "mất tiếng",
+        "nói khàn",
+        "giọng khàn",
+        "bị khàn tiếng",
+        "nói không ra tiếng"
+      ],
       "question": "Bạn có bị khàn tiếng hoặc khàn giọng không?",
       "implies": []
     },
     {
       "id": "ho",
       "name": "Ho",
-      "synonyms": ["ho", "bị ho", "ho nhiều", "ho kéo dài"],
+      "synonyms": [
+        "ho",
+        "bị ho",
+        "ho nhiều",
+        "ho kéo dài",
+        "ho khan từng cơn",
+        "cơn ho",
+        "bị ho suốt"
+      ],
       "question": "Bạn có đang bị ho không?",
       "implies": []
     },
     {
       "id": "ho_khan",
       "name": "Ho khan",
-      "synonyms": ["ho khan", "ho không có đờm"],
+      "synonyms": [
+        "ho khan",
+        "ho không có đờm",
+        "ho không đờm",
+        "ho khan rát cổ",
+        "ho khan suốt",
+        "chỉ ho khan"
+      ],
       "question": "Bạn có bị ho khan (không có đờm) không?",
-      "implies": ["ho"]
+      "implies": [
+        "ho"
+      ]
     },
     {
       "id": "co_dom",
       "name": "Ho có đờm",
-      "synonyms": ["ho có đờm", "có đờm", "khạc đờm", "đờm vàng", "đờm xanh"],
+      "synonyms": [
+        "ho có đờm",
+        "có đờm",
+        "khạc đờm",
+        "đờm vàng",
+        "đờm xanh",
+        "ho đờm",
+        "khạc ra đờm",
+        "nhiều đờm",
+        "ho ra đờm"
+      ],
       "question": "Bạn có ho khạc ra đờm (đặc biệt đờm màu vàng hoặc xanh) không?",
-      "implies": ["ho"]
+      "implies": [
+        "ho"
+      ]
     },
     {
       "id": "sot",
       "name": "Sốt",
-      "synonyms": ["sốt", "sốt nhẹ", "nóng sốt", "người nóng", "thân nhiệt cao"],
+      "synonyms": [
+        "sốt",
+        "sốt nhẹ",
+        "nóng sốt",
+        "người nóng",
+        "thân nhiệt cao",
+        "lên cơn sốt",
+        "bị sốt",
+        "người hâm hấp sốt"
+      ],
       "question": "Bạn có đang bị sốt (nóng người, đo thân nhiệt cao) không?",
       "implies": []
     },
     {
       "id": "sot_cao",
       "name": "Sốt rất cao",
-      "synonyms": ["sốt rất cao", "sốt cao", "nhiệt độ rất cao"],
+      "synonyms": [
+        "sốt rất cao",
+        "sốt cao",
+        "nhiệt độ rất cao",
+        "sốt rất cao trên 39 độ",
+        "sốt hầm hập",
+        "sốt cao rét run"
+      ],
       "question": "Bạn có bị sốt rất cao (trên 39 độ C) hoặc rét run dữ dội không?",
-      "implies": ["sot"]
+      "implies": [
+        "sot"
+      ]
     },
     {
       "id": "sot_cao_dot_ngot",
       "name": "Sốt cao đột ngột",
-      "synonyms": ["sốt cao đột ngột", "đột ngột sốt cao", "lên cơn sốt cao đột ngột"],
+      "synonyms": [
+        "sốt cao đột ngột",
+        "đột ngột sốt cao",
+        "lên cơn sốt cao đột ngột",
+        "bỗng sốt cao",
+        "đột nhiên sốt cao",
+        "sốt cao bất ngờ"
+      ],
       "question": "Bạn có bị sốt cao xuất hiện đột ngột không?",
-      "implies": ["sot"]
+      "implies": [
+        "sot"
+      ]
     },
     {
       "id": "met_moi",
       "name": "Mệt mỏi, khó chịu",
-      "synonyms": ["mệt mỏi", "mệt", "uể oải", "mệt trong người", "khó chịu trong người"],
+      "synonyms": [
+        "mệt mỏi",
+        "mệt",
+        "uể oải",
+        "mệt trong người",
+        "khó chịu trong người",
+        "người mệt lừ đừ",
+        "mệt người",
+        "thấy mệt"
+      ],
       "question": "Bạn có cảm thấy mệt mỏi hoặc uể oải trong người không?",
       "implies": []
     },
     {
       "id": "met_kiet_suc",
       "name": "Mệt kiệt sức",
-      "synonyms": ["mệt kiệt sức", "kiệt sức", "rất mệt mỏi", "mệt lả", "mệt rũ", "quá mệt không làm gì được"],
+      "synonyms": [
+        "mệt kiệt sức",
+        "kiệt sức",
+        "rất mệt mỏi",
+        "mệt lả",
+        "mệt rũ",
+        "quá mệt không làm gì được"
+      ],
       "question": "Bạn có cảm thấy mệt kiệt sức đến mức không thể sinh hoạt bình thường không?",
-      "implies": ["met_moi"]
+      "implies": [
+        "met_moi"
+      ]
     },
     {
       "id": "dau_nhuc_co_the",
       "name": "Đau nhức cơ thể / đau mỏi cơ",
-      "synonyms": ["đau nhức cơ thể", "đau nhức toàn thân", "đau mỏi người", "đau mỏi cơ", "nhức mỏi mình mẩy", "ê ẩm người"],
+      "synonyms": [
+        "đau nhức cơ thể",
+        "đau nhức toàn thân",
+        "đau mỏi người",
+        "đau mỏi cơ",
+        "nhức mỏi mình mẩy",
+        "ê ẩm người",
+        "đau nhức người",
+        "nhức mình",
+        "đau mình mẩy",
+        "đau người"
+      ],
       "question": "Bạn có bị đau nhức cơ thể hoặc đau mỏi cơ nhiều không?",
       "implies": []
     },
     {
       "id": "mat_vi_khuu_giac",
       "name": "Mất vị giác hoặc khứu giác",
-      "synonyms": ["mất vị giác", "mất khứu giác", "không ngửi thấy mùi", "ăn không thấy vị"],
+      "synonyms": [
+        "mất vị giác",
+        "mất khứu giác",
+        "không ngửi thấy mùi",
+        "ăn không thấy vị",
+        "mất mùi",
+        "nhạt miệng không thấy vị",
+        "không cảm nhận mùi vị"
+      ],
       "question": "Bạn có bị giảm hoặc mất vị giác, khứu giác không?",
       "implies": []
     },
     {
       "id": "tuc_tai_mat",
       "name": "Cảm giác tức ở tai và mặt",
-      "synonyms": ["tức tai", "tức mặt", "nặng tai", "nặng vùng mặt", "đầy tai"],
+      "synonyms": [
+        "tức tai",
+        "tức mặt",
+        "nặng tai",
+        "nặng vùng mặt",
+        "đầy tai"
+      ],
       "question": "Bạn có cảm giác nặng hoặc tức ở vùng tai và mặt không?",
       "implies": []
     },
     {
       "id": "dau_dau",
       "name": "Đau đầu",
-      "synonyms": ["đau đầu", "nhức đầu"],
+      "synonyms": [
+        "đau đầu",
+        "nhức đầu",
+        "đau vùng đầu",
+        "đầu nhức",
+        "bị đau đầu",
+        "đầu đau âm ỉ"
+      ],
       "question": "Bạn có bị đau đầu không?",
       "implies": []
     },
     {
       "id": "dau_dau_du_doi",
       "name": "Đau đầu cực kỳ dữ dội đột ngột",
-      "synonyms": ["đau đầu dữ dội đột ngột", "đau đầu cực kỳ dữ dội", "đau đầu đột ngột dữ dội", "đau đầu như sét đánh"],
+      "synonyms": [
+        "đau đầu dữ dội đột ngột",
+        "đau đầu cực kỳ dữ dội",
+        "đau đầu đột ngột dữ dội",
+        "đau đầu như sét đánh",
+        "đầu đau như búa bổ",
+        "đau đầu dữ dội",
+        "đau đầu kinh khủng"
+      ],
       "question": "Bạn có bị cơn đau đầu cực kỳ dữ dội xuất hiện đột ngột không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "mat_ngu",
       "name": "Khó ngủ / mất ngủ",
-      "synonyms": ["mất ngủ", "khó ngủ", "không ngủ được", "khó đi vào giấc ngủ"],
+      "synonyms": [
+        "mất ngủ",
+        "khó ngủ",
+        "không ngủ được",
+        "khó đi vào giấc ngủ",
+        "không sao ngủ được",
+        "khó ngủ vào ban đêm",
+        "trằn trọc không ngủ được"
+      ],
       "question": "Bạn có bị khó ngủ hoặc khó đi vào giấc ngủ không?",
       "implies": []
     },
     {
       "id": "chan_an",
       "name": "Chán ăn / kém ăn",
-      "synonyms": ["chán ăn", "kém ăn", "ăn không ngon", "không muốn ăn", "mất cảm giác thèm ăn"],
+      "synonyms": [
+        "chán ăn",
+        "kém ăn",
+        "ăn không ngon",
+        "không muốn ăn",
+        "mất cảm giác thèm ăn",
+        "không muốn ăn uống",
+        "ngán ăn",
+        "ăn mất ngon"
+      ],
       "question": "Bạn có bị chán ăn hoặc ăn không ngon miệng không?",
       "implies": []
     },
     {
       "id": "dau_nguc",
       "name": "Đau ngực",
-      "synonyms": ["đau ngực", "đau tức ngực", "tức ngực", "đau ngực khi ho", "đau ngực khi thở"],
+      "synonyms": [
+        "đau ngực",
+        "đau tức ngực",
+        "tức ngực",
+        "đau ngực khi ho",
+        "đau ngực khi thở"
+      ],
       "question": "Bạn có bị đau hoặc tức ngực (nhất là khi ho hoặc hít thở) không?",
       "implies": []
     },
     {
       "id": "dau_nguc_du_doi",
       "name": "Đau ngực dữ dội đột ngột",
-      "synonyms": ["đau ngực dữ dội đột ngột", "đau ngực dữ dội", "đau ngực đột ngột"],
+      "synonyms": [
+        "đau ngực dữ dội đột ngột",
+        "đau ngực dữ dội",
+        "đau ngực đột ngột",
+        "tức ngực dữ dội",
+        "đau thắt ngực đột ngột",
+        "đau nhói ngực dữ dội"
+      ],
       "question": "Bạn có bị đau ngực dữ dội khởi phát đột ngột không?",
-      "implies": ["dau_nguc"]
+      "implies": [
+        "dau_nguc"
+      ]
     },
     {
       "id": "kho_tho",
       "name": "Khó thở",
-      "synonyms": ["khó thở", "khó thở nhẹ", "hụt hơi", "khó hít thở"],
+      "synonyms": [
+        "khó thở",
+        "khó thở nhẹ",
+        "hụt hơi",
+        "khó hít thở",
+        "thở hụt hơi",
+        "thấy khó thở",
+        "thở không thông"
+      ],
       "question": "Bạn có cảm thấy khó thở hoặc hụt hơi không?",
       "implies": []
     },
     {
       "id": "kho_tho_nang",
       "name": "Khó thở nặng (thở dốc, nghẹt thở, không nói được)",
-      "synonyms": ["thở dốc", "khó thở nặng", "không thở nổi", "nghẹt thở", "thở dốc không nói được", "không nói thành lời", "vật lộn để thở"],
+      "synonyms": [
+        "thở dốc",
+        "khó thở nặng",
+        "không thở nổi",
+        "nghẹt thở",
+        "thở dốc không nói được",
+        "không nói thành lời",
+        "vật lộn để thở"
+      ],
       "question": "Bạn có đang khó thở nặng đến mức thở dốc, nghẹt thở hoặc không nói thành câu không?",
-      "implies": ["kho_tho"]
+      "implies": [
+        "kho_tho"
+      ]
     },
     {
       "id": "tho_kho_khe",
       "name": "Thở khò khè",
-      "synonyms": ["thở khò khè", "khò khè", "tiếng rít khi thở"],
+      "synonyms": [
+        "thở khò khè",
+        "khò khè",
+        "tiếng rít khi thở",
+        "thở khò khè rõ",
+        "nghe tiếng khò khè",
+        "thở rít khò khè"
+      ],
       "question": "Bạn có nghe tiếng thở khò khè khi hít thở không?",
       "implies": []
     },
     {
       "id": "lu_lan",
       "name": "Lú lẫn",
-      "synonyms": ["lú lẫn", "mất phương hướng", "không tỉnh táo", "nói nhảm"],
+      "synonyms": [
+        "lú lẫn",
+        "mất phương hướng",
+        "không tỉnh táo",
+        "nói nhảm",
+        "đầu óc lú lẫn",
+        "lơ mơ mất phương hướng",
+        "nói năng lộn xộn"
+      ],
       "question": "Người bệnh có biểu hiện lú lẫn hoặc mất phương hướng không?",
       "implies": []
     },
     {
       "id": "lu_lan_dot_ngot",
       "name": "Lú lẫn đột ngột",
-      "synonyms": ["đột nhiên lú lẫn", "bỗng không biết mình ở đâu", "lú lẫn đột ngột"],
+      "synonyms": [
+        "đột nhiên lú lẫn",
+        "bỗng không biết mình ở đâu",
+        "lú lẫn đột ngột",
+        "tự dưng lú lẫn",
+        "đột nhiên không biết gì",
+        "bỗng dưng mất phương hướng"
+      ],
       "question": "Người bệnh có đột nhiên cảm thấy lú lẫn hoặc bỗng không biết mình đang ở đâu không?",
-      "implies": ["lu_lan"]
+      "implies": [
+        "lu_lan"
+      ]
     },
     {
       "id": "o_nong",
       "name": "Ợ nóng",
-      "synonyms": ["ợ nóng", "nóng rát giữa ngực", "nóng rát sau xương ức"],
+      "synonyms": [
+        "ợ nóng",
+        "nóng rát giữa ngực",
+        "nóng rát sau xương ức",
+        "nóng rát vùng ức",
+        "nóng rát thượng vị",
+        "nóng rát thực quản"
+      ],
       "question": "Bạn có cảm giác nóng rát ở vùng giữa ngực (ợ nóng) không?",
       "implies": []
     },
     {
       "id": "vi_chua_mieng",
       "name": "Vị chua trong miệng",
-      "synonyms": ["vị chua trong miệng", "ợ chua", "trào vị chua", "miệng có vị chua"],
+      "synonyms": [
+        "vị chua trong miệng",
+        "ợ chua",
+        "trào vị chua",
+        "miệng có vị chua",
+        "ợ hơi chua",
+        "trào ngược vị chua",
+        "cổ họng có vị chua"
+      ],
       "question": "Bạn có cảm thấy vị chua trào lên trong miệng không?",
       "implies": []
     },
     {
       "id": "nac_tai_dien",
       "name": "Nấc tái diễn",
-      "synonyms": ["nấc nhiều", "nấc tái diễn", "hay bị nấc"],
+      "synonyms": [
+        "nấc nhiều",
+        "nấc tái diễn",
+        "hay bị nấc",
+        "bị nấc liên tục",
+        "nấc cụt kéo dài",
+        "nấc không dứt"
+      ],
       "question": "Bạn có bị nấc lặp đi lặp lại nhiều lần không?",
       "implies": []
     },
     {
       "id": "hoi_mieng",
       "name": "Hôi miệng",
-      "synonyms": ["hôi miệng", "hơi thở có mùi"],
+      "synonyms": [
+        "hôi miệng",
+        "hơi thở có mùi",
+        "miệng có mùi hôi",
+        "thở ra mùi hôi",
+        "hôi miệng kéo dài"
+      ],
       "question": "Bạn có thấy bị hôi miệng kèm triệu chứng tiêu hóa không?",
       "implies": []
     },
     {
       "id": "day_chuong_bung",
       "name": "Đầy bụng, chướng bụng",
-      "synonyms": ["đầy bụng", "chướng bụng", "đầy hơi", "căng tức bụng", "đầy chướng bụng"],
+      "synonyms": [
+        "đầy bụng",
+        "chướng bụng",
+        "đầy hơi",
+        "căng tức bụng",
+        "đầy chướng bụng"
+      ],
       "question": "Bạn có cảm giác đầy hơi hoặc chướng bụng không?",
       "implies": []
     },
     {
       "id": "buon_non",
       "name": "Buồn nôn",
-      "synonyms": ["buồn nôn", "nôn nao", "muốn ói", "lợm giọng"],
+      "synonyms": [
+        "buồn nôn",
+        "nôn nao",
+        "muốn ói",
+        "lợm giọng",
+        "buồn ói",
+        "cảm giác muốn nôn",
+        "nao nao muốn nôn"
+      ],
       "question": "Bạn có cảm thấy buồn nôn không?",
       "implies": []
     },
     {
       "id": "non_mua",
       "name": "Nôn mửa",
-      "synonyms": ["nôn mửa", "nôn", "ói", "nôn ói", "bị ói"],
+      "synonyms": [
+        "nôn mửa",
+        "nôn",
+        "ói",
+        "nôn ói",
+        "bị ói"
+      ],
       "question": "Bạn có đang bị nôn mửa không?",
       "implies": []
     },
     {
       "id": "nang_hon_khi_nam",
       "name": "Nặng hơn khi nằm hoặc cúi",
-      "synonyms": ["nặng hơn khi nằm", "đau khi nằm xuống", "khó chịu khi cúi người", "nặng hơn sau ăn"],
+      "synonyms": [
+        "nặng hơn khi nằm",
+        "đau khi nằm xuống",
+        "khó chịu khi cúi người",
+        "nặng hơn sau ăn",
+        "nằm xuống thấy nóng rát hơn",
+        "cúi người bị nặng hơn",
+        "nằm ngửa khó chịu hơn"
+      ],
       "question": "Triệu chứng của bạn có nặng hơn khi nằm hoặc cúi gập người sau ăn không?",
       "implies": []
     },
     {
       "id": "dau_bung",
       "name": "Đau bụng",
-      "synonyms": ["đau bụng", "đau quặn bụng", "quặn bụng", "âm ỉ bụng", "đau thượng vị"],
+      "synonyms": [
+        "đau bụng",
+        "đau quặn bụng",
+        "quặn bụng",
+        "âm ỉ bụng",
+        "đau thượng vị"
+      ],
       "question": "Bạn có bị đau hoặc co thắt vùng bụng không?",
       "implies": []
     },
     {
       "id": "dau_bung_du_doi",
       "name": "Đau bụng dữ dội đột ngột",
-      "synonyms": ["đau bụng dữ dội đột ngột", "đau bụng dữ dội", "đau quặn bụng dữ dội"],
+      "synonyms": [
+        "đau bụng dữ dội đột ngột",
+        "đau bụng dữ dội",
+        "đau quặn bụng dữ dội",
+        "đau thắt bụng dữ dội",
+        "đau bụng đột ngột dữ dội",
+        "đau quặn bụng kinh khủng"
+      ],
       "question": "Bạn có bị đau bụng dữ dội khởi phát đột ngột không?",
-      "implies": ["dau_bung"]
+      "implies": [
+        "dau_bung"
+      ]
     },
     {
       "id": "kho_tieu",
       "name": "Khó tiêu",
-      "synonyms": ["khó tiêu", "ăn không tiêu", "tiêu hóa chậm"],
+      "synonyms": [
+        "khó tiêu",
+        "ăn không tiêu",
+        "tiêu hóa chậm",
+        "đầy khó tiêu",
+        "chậm tiêu",
+        "ăn vào khó tiêu",
+        "lình xình bụng"
+      ],
       "question": "Bạn có cảm thấy khó tiêu sau khi ăn không?",
       "implies": []
     },
     {
       "id": "nhanh_no",
       "name": "Nhanh no",
-      "synonyms": ["nhanh no", "ăn ít đã no", "no nhanh"],
+      "synonyms": [
+        "nhanh no",
+        "ăn ít đã no",
+        "no nhanh",
+        "ăn chút đã no",
+        "ăn ít thấy no ngay",
+        "mau no bụng"
+      ],
       "question": "Bạn có cảm giác nhanh no dù chỉ ăn một lượng thức ăn rất nhỏ không?",
       "implies": []
     },
     {
       "id": "tieu_chay",
       "name": "Tiêu chảy",
-      "synonyms": ["tiêu chảy", "đi ngoài phân lỏng", "đi lỏng", "ỉa chảy", "đau bụng đi ngoài"],
+      "synonyms": [
+        "tiêu chảy",
+        "đi ngoài phân lỏng",
+        "đi lỏng",
+        "ỉa chảy",
+        "đau bụng đi ngoài"
+      ],
       "question": "Bạn có bị tiêu chảy (đi ngoài phân lỏng) không?",
       "implies": []
     },
     {
       "id": "trieu_chung_tren_4_tuan",
       "name": "Triệu chứng kéo dài > 4 tuần",
-      "synonyms": ["kéo dài trên 4 tuần", "kéo dài 4 tuần", "hơn 4 tuần", "tái đi tái lại lâu ngày", "bị hơn 1 tháng"],
+      "synonyms": [
+        "kéo dài trên 4 tuần",
+        "kéo dài 4 tuần",
+        "hơn 4 tuần",
+        "tái đi tái lại lâu ngày",
+        "bị hơn 1 tháng",
+        "kéo dài hơn 4 tuần",
+        "hơn 1 tháng",
+        "mấy tháng nay",
+        "kéo dài hơn một tháng"
+      ],
       "question": "Các triệu chứng tiêu hóa này có kéo dài hoặc tái đi tái lại trên 4 tuần không?",
       "implies": []
     },
     {
       "id": "dau_giam_sau_di_tieu",
       "name": "Đau bụng dịu hơn sau khi đi tiêu",
-      "synonyms": ["đỡ đau sau khi đi ngoài", "đỡ sau đi tiêu", "đỡ sau khi đi tiêu", "dịu sau đi tiêu", "đi vệ sinh xong thấy đỡ đau bụng"],
+      "synonyms": [
+        "đỡ đau sau khi đi ngoài",
+        "đỡ sau đi tiêu",
+        "đỡ sau khi đi tiêu",
+        "dịu sau đi tiêu",
+        "đi vệ sinh xong thấy đỡ đau bụng"
+      ],
       "question": "Cơn đau bụng của bạn có dịu bớt sau khi đi tiêu không?",
       "implies": []
     },
     {
       "id": "tao_bon",
       "name": "Táo bón",
-      "synonyms": ["táo bón", "khó đi ngoài", "đi cầu khó", "rặn khó"],
+      "synonyms": [
+        "táo bón",
+        "khó đi ngoài",
+        "đi cầu khó",
+        "rặn khó",
+        "bị táo bón",
+        "đi tiêu khó",
+        "mấy ngày không đi ngoài"
+      ],
       "question": "Bạn có bị táo bón hoặc phải rặn khó khi đi tiêu không?",
       "implies": []
     },
     {
       "id": "dau_mot_ben_dau",
       "name": "Đau một bên đầu",
-      "synonyms": ["đau một bên đầu", "đau nửa đầu", "nhức một bên đầu"],
+      "synonyms": [
+        "đau một bên đầu",
+        "đau nửa đầu",
+        "nhức một bên đầu",
+        "nhói một bên đầu",
+        "đau thái dương một bên",
+        "đau lệch một bên đầu"
+      ],
       "question": "Cơn đau đầu của bạn có tập trung chủ yếu ở một bên đầu không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "dau_kieu_mach_dap",
       "name": "Đau đầu kiểu mạch đập",
-      "synonyms": ["đau kiểu mạch đập", "kiểu mạch đập", "đau giật nhói", "đau nhói theo nhịp tim", "giật giật ở đầu"],
+      "synonyms": [
+        "đau kiểu mạch đập",
+        "kiểu mạch đập",
+        "đau giật nhói",
+        "đau nhói theo nhịp tim",
+        "giật giật ở đầu"
+      ],
       "question": "Bạn có cảm giác đau giật nhói theo nhịp mạch đập ở vùng đầu không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "dau_nang_khi_van_dong",
       "name": "Đau đầu nặng hơn khi cử động",
-      "synonyms": ["đau tăng khi đi lại", "nặng hơn khi cử động", "càng đi càng đau đầu"],
+      "synonyms": [
+        "đau tăng khi đi lại",
+        "nặng hơn khi cử động",
+        "càng đi càng đau đầu",
+        "cử động đầu thấy đau hơn",
+        "đi lại đầu nhức hơn",
+        "vận động làm đau đầu nặng hơn"
+      ],
       "question": "Cơn đau đầu của bạn có nặng hơn khi đi lại hoặc cử động không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "so_anh_sang",
       "name": "Sợ ánh sáng",
-      "synonyms": ["sợ ánh sáng", "chói mắt", "nhạy cảm ánh sáng", "nhìn đèn thấy nhức mắt"],
+      "synonyms": [
+        "sợ ánh sáng",
+        "chói mắt",
+        "nhạy cảm ánh sáng",
+        "nhìn đèn thấy nhức mắt",
+        "nhìn sáng bị chói",
+        "sợ ánh sáng đèn",
+        "thấy ánh sáng là nhức đầu"
+      ],
       "question": "Bạn có thấy khó chịu hoặc chói mắt với ánh sáng bình thường không?",
       "implies": []
     },
     {
       "id": "so_tieng_on",
       "name": "Sợ tiếng ồn",
-      "synonyms": ["sợ tiếng ồn", "nhạy cảm tiếng ồn", "nghe tiếng động thấy đau đầu"],
+      "synonyms": [
+        "sợ tiếng ồn",
+        "nhạy cảm tiếng ồn",
+        "nghe tiếng động thấy đau đầu",
+        "sợ tiếng động mạnh",
+        "nghe ồn rất khó chịu",
+        "nhạy cảm với âm thanh"
+      ],
       "question": "Bạn có thấy khó chịu khi nghe tiếng ồn hoặc âm thanh lớn không?",
       "implies": []
     },
     {
       "id": "nhin_doi_mat_thi_luc",
       "name": "Nhìn đôi, nhìn mờ hoặc mất thị lực",
-      "synonyms": ["nhìn đôi", "mất thị lực", "nhìn mờ"],
+      "synonyms": [
+        "nhìn đôi",
+        "mất thị lực",
+        "nhìn mờ",
+        "nhìn thành hai hình",
+        "mất hẳn thị lực",
+        "nhìn mờ hẳn đi"
+      ],
       "question": "Bạn có bị nhìn đôi, nhìn mờ hoặc mất thị lực không?",
       "implies": []
     },
     {
       "id": "hoa_mat_tien_trieu",
       "name": "Hoa mắt hoặc thấy chớp sáng (tiền triệu)",
-      "synonyms": ["hoa mắt", "thấy chớp sáng", "nhìn đường ngoằn ngoèo"],
+      "synonyms": [
+        "hoa mắt",
+        "thấy chớp sáng",
+        "nhìn đường ngoằn ngoèo",
+        "hoa mắt lóe sáng",
+        "thấy vệt sáng ngoằn ngoèo",
+        "nhìn thấy đốm sáng"
+      ],
       "question": "Bạn có thấy hoa mắt, chớp sáng hoặc đường ngoằn ngoèo trước cơn đau đầu không?",
       "implies": []
     },
     {
       "id": "te_bi",
       "name": "Tê bì hoặc kiến bò",
-      "synonyms": ["tê bì", "kiến bò", "tê tay chân", "tê mặt", "châm chích tay chân"],
+      "synonyms": [
+        "tê bì",
+        "kiến bò",
+        "tê tay chân",
+        "tê mặt",
+        "châm chích tay chân"
+      ],
       "question": "Bạn có cảm giác tê bì hoặc châm chích như kiến bò ở tay, chân hay mặt không?",
       "implies": []
     },
     {
       "id": "noi_kho",
       "name": "Nói khó",
-      "synonyms": ["nói khó", "nói ngọng", "nói lắp bất thường", "khó phát âm"],
+      "synonyms": [
+        "nói khó",
+        "nói ngọng",
+        "nói lắp bất thường",
+        "khó phát âm",
+        "khó nói thành lời",
+        "lưỡi cứng khó nói",
+        "nói lắp bắp không rõ chữ"
+      ],
       "question": "Bạn có gặp khó khăn khi nói hoặc phát âm không?",
       "implies": []
     },
     {
       "id": "cung_co",
       "name": "Cứng cổ",
-      "synonyms": ["cứng cổ", "đau cứng gáy", "khó gập cổ"],
+      "synonyms": [
+        "cứng cổ",
+        "đau cứng gáy",
+        "khó gập cổ",
+        "gáy cứng đơ",
+        "cứng cổ gáy",
+        "không cúi đầu được"
+      ],
       "question": "Bạn có bị cứng cổ hoặc khó cúi gập cổ không?",
       "implies": []
     },
     {
       "id": "dau_hai_ben_dau",
       "name": "Đau hai bên đầu, mặt hoặc cổ",
-      "synonyms": ["đau hai bên đầu", "đau cả đầu", "đau đầu hai bên", "đau đầu và cổ"],
+      "synonyms": [
+        "đau hai bên đầu",
+        "đau cả đầu",
+        "đau đầu hai bên",
+        "đau đầu và cổ",
+        "đau hai bên thái dương",
+        "nhức cả hai bên đầu",
+        "đau lan cả đầu và cổ"
+      ],
       "question": "Bạn có cảm giác đau âm ỉ ở cả hai bên đầu, mặt hoặc cổ không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "dau_ep_siet_dau",
       "name": "Cảm giác đè ép hoặc siết chặt quanh đầu",
-      "synonyms": ["đè lên đầu", "siết chặt quanh đầu", "như bị siết chặt", "bị siết chặt", "nặng đầu như đeo vòng siết"],
+      "synonyms": [
+        "đè lên đầu",
+        "siết chặt quanh đầu",
+        "như bị siết chặt",
+        "bị siết chặt",
+        "nặng đầu như đeo vòng siết"
+      ],
       "question": "Bạn có cảm giác như có vật gì đè ép hoặc siết chặt quanh đầu không?",
-      "implies": ["dau_dau"]
+      "implies": [
+        "dau_dau"
+      ]
     },
     {
       "id": "dau_cham_da_dau",
       "name": "Da đầu căng đau khi chạm",
-      "synonyms": ["đau da đầu khi chạm", "sờ da đầu thấy đau", "căng đau da đầu"],
+      "synonyms": [
+        "đau da đầu khi chạm",
+        "sờ da đầu thấy đau",
+        "căng đau da đầu",
+        "chạm vào da đầu thấy đau",
+        "da đầu ê ẩm khi chạm",
+        "ấn da đầu thấy đau"
+      ],
       "question": "Vùng da đầu hoặc cổ của bạn có đau hơn khi chạm vào không?",
       "implies": []
     },
     {
       "id": "van_sinh_hoat_binh_thuong",
       "name": "Vẫn sinh hoạt bình thường",
-      "synonyms": ["vẫn sinh hoạt bình thường", "vẫn đi làm bình thường", "không cản trở sinh hoạt"],
+      "synonyms": [
+        "vẫn sinh hoạt bình thường",
+        "vẫn đi làm bình thường",
+        "không cản trở sinh hoạt",
+        "vẫn sinh hoạt được",
+        "vẫn làm việc bình thường",
+        "không ảnh hưởng sinh hoạt"
+      ],
       "question": "Bạn có vẫn tiếp tục sinh hoạt hằng ngày bình thường được không?",
       "implies": []
     },
     {
       "id": "chong_mat_quay_cuong",
       "name": "Chóng mặt quay cuồng mất thăng bằng",
-      "synonyms": ["chóng mặt quay cuồng", "chóng mặt", "quay cuồng", "hoa mắt chóng mặt", "nhà cửa quay cuồng", "mất thăng bằng"],
+      "synonyms": [
+        "chóng mặt quay cuồng",
+        "chóng mặt",
+        "quay cuồng",
+        "hoa mắt chóng mặt",
+        "nhà cửa quay cuồng",
+        "mất thăng bằng"
+      ],
       "question": "Bạn có cảm giác bản thân hoặc mọi thứ xung quanh quay cuồng làm mất thăng bằng không?",
       "implies": []
     },
     {
       "id": "u_tai",
       "name": "Ù tai",
-      "synonyms": ["ù tai", "tai kêu o o"],
+      "synonyms": [
+        "ù tai",
+        "tai kêu o o",
+        "trong tai có tiếng ù",
+        "lùng bùng ù tai",
+        "tai kêu ve ve",
+        "ù một bên tai"
+      ],
       "question": "Bạn có bị ù tai không?",
       "implies": []
     },
     {
       "id": "giam_thinh_luc",
       "name": "Giảm hoặc mất thính lực",
-      "synonyms": ["giảm thính lực", "mất thính lực", "nghe kém", "điếc đột ngột"],
+      "synonyms": [
+        "giảm thính lực",
+        "mất thính lực",
+        "nghe kém",
+        "điếc đột ngột",
+        "tai nghe không rõ",
+        "thính lực giảm sút",
+        "nghe bị ù mờ"
+      ],
       "question": "Bạn có bị giảm hoặc mất thính lực một bên hoặc hai bên tai không?",
       "implies": []
     },
     {
       "id": "thuc_giac_ban_dem",
       "name": "Thức giấc nhiều lần hoặc thao thức ban đêm",
-      "synonyms": ["thức giấc nhiều lần", "thức giấc giữa đêm", "hay tỉnh giấc", "nằm thao thức", "trằn trọc cả đêm"],
+      "synonyms": [
+        "thức giấc nhiều lần",
+        "thức giấc giữa đêm",
+        "hay tỉnh giấc",
+        "nằm thao thức",
+        "trằn trọc cả đêm"
+      ],
       "question": "Bạn có thường xuyên thức giấc nhiều lần hoặc nằm thao thức ban đêm không?",
       "implies": []
     },
     {
       "id": "thuc_day_som",
       "name": "Thức dậy sớm không ngủ lại được",
-      "synonyms": ["dậy sớm không ngủ lại được", "tỉnh giấc sớm"],
+      "synonyms": [
+        "dậy sớm không ngủ lại được",
+        "tỉnh giấc sớm",
+        "tỉnh dậy quá sớm",
+        "thức dậy lúc rạng sáng không ngủ lại được",
+        "sáng sớm tỉnh giấc mất ngủ"
+      ],
       "question": "Bạn có hay tỉnh dậy quá sớm và không ngủ lại được không?",
       "implies": []
     },
     {
       "id": "cau_gat_ban_ngay",
       "name": "Cáu gắt hoặc khó tập trung ban ngày vì mệt",
-      "synonyms": ["mệt ban ngày", "cáu gắt ban ngày", "khó tập trung", "mệt sau thức dậy"],
+      "synonyms": [
+        "mệt ban ngày",
+        "cáu gắt ban ngày",
+        "khó tập trung",
+        "mệt sau thức dậy",
+        "ban ngày hay cáu gắt",
+        "uể oải mất tập trung ban ngày",
+        "người lờ đờ ban ngày"
+      ],
       "question": "Bạn có thấy mệt, cáu gắt hoặc khó tập trung vào ban ngày do thiếu ngủ không?",
       "implies": []
     },
     {
       "id": "ngua_da",
       "name": "Ngứa da",
-      "synonyms": ["ngứa da", "ngứa", "rất ngứa", "ngứa ngáy"],
+      "synonyms": [
+        "ngứa da",
+        "ngứa",
+        "rất ngứa",
+        "ngứa ngáy",
+        "ngứa khắp người",
+        "ngứa râm ran trên da",
+        "ngứa ngáy khó chịu"
+      ],
       "question": "Bạn có bị ngứa da không?",
       "implies": []
     },
     {
       "id": "da_kho_bong_vay",
       "name": "Da khô, nứt nẻ, đóng vảy hoặc dày da",
-      "synonyms": ["da khô", "nứt nẻ", "bong vảy", "đóng vảy", "dày da"],
+      "synonyms": [
+        "da khô",
+        "nứt nẻ",
+        "bong vảy",
+        "đóng vảy",
+        "dày da"
+      ],
       "question": "Vùng da tổn thương của bạn có bị khô, nứt nẻ hoặc bong vảy không?",
       "implies": []
     },
     {
       "id": "ton_thuong_nep_gap",
       "name": "Tổn thương ở nếp gấp da",
-      "synonyms": ["ở nếp gấp", "khuỷu tay", "khoeo chân", "nếp gấp khuỷu tay", "cổ tay"],
+      "synonyms": [
+        "ở nếp gấp",
+        "khuỷu tay",
+        "khoeo chân",
+        "nếp gấp khuỷu tay",
+        "cổ tay"
+      ],
       "question": "Tổn thương da có xuất hiện ở các nếp gấp như khuỷu tay, khoeo chân hoặc bàn tay không?",
       "implies": []
     },
     {
       "id": "da_phong_rop_chay_mau",
       "name": "Da phồng rộp hoặc chảy máu",
-      "synonyms": ["phồng rộp", "mụn nước", "rỉ dịch", "chảy máu trên da"],
+      "synonyms": [
+        "phồng rộp",
+        "mụn nước",
+        "rỉ dịch",
+        "chảy máu trên da",
+        "da rớm máu",
+        "nổi bọng nước trên da",
+        "nứt da chảy máu"
+      ],
       "question": "Vùng da tổn thương có bị phồng rộp mụn nước hoặc chảy máu không?",
       "implies": []
     },
     {
       "id": "san_phu_noi_go",
       "name": "Sẩn phù nổi gồ trên da",
-      "synonyms": ["sẩn phù", "sẩn gồ", "nổi sẩn gồ", "nổi gồ", "mảng đỏ nổi gồ", "nổi cục trên da"],
+      "synonyms": [
+        "sẩn phù",
+        "sẩn gồ",
+        "nổi sẩn gồ",
+        "nổi gồ",
+        "mảng đỏ nổi gồ",
+        "nổi cục trên da"
+      ],
       "question": "Trên da có xuất hiện các nốt hoặc mảng nổi gồ lên (sẩn phù) nhiều kích thước không?",
       "implies": []
     },
     {
       "id": "da_cham_chich_rat",
       "name": "Da châm chích hoặc nóng rát",
-      "synonyms": ["châm chích trên da", "châm chích", "nóng rát trên da", "ngứa rát", "xót da"],
+      "synonyms": [
+        "châm chích trên da",
+        "châm chích",
+        "nóng rát trên da",
+        "ngứa rát",
+        "xót da"
+      ],
       "question": "Vùng da phát ban có cảm giác châm chích hoặc nóng rát không?",
       "implies": []
     },
     {
       "id": "da_dau_nhon",
       "name": "Da dầu hoặc nhờn",
-      "synonyms": ["da dầu", "da nhờn", "nhờn bóng", "tiết nhiều dầu"],
+      "synonyms": [
+        "da dầu",
+        "da nhờn",
+        "nhờn bóng",
+        "tiết nhiều dầu",
+        "mặt nhiều dầu",
+        "da mặt bóng nhờn",
+        "da tiết bã nhờn nhiều"
+      ],
       "question": "Da vùng mặt, ngực hoặc lưng của bạn có bị dầu nhờn nhiều không?",
       "implies": []
     },
     {
       "id": "mun_tren_da",
       "name": "Nổi nốt mụn trên da",
-      "synonyms": ["nổi mụn", "mụn trên da", "mụn đầu đen", "mụn đầu trắng", "mụn mủ", "mụn mặt", "mụn lưng", "mụn ngực"],
+      "synonyms": [
+        "nổi mụn",
+        "mụn trên da",
+        "mụn đầu đen",
+        "mụn đầu trắng",
+        "mụn mủ",
+        "mụn mặt",
+        "mụn lưng",
+        "mụn ngực"
+      ],
       "question": "Bạn có nổi nhiều nốt mụn trên mặt, ngực hoặc lưng không?",
       "implies": []
     },
     {
       "id": "cuc_u_dau_duoi_da",
       "name": "Cục u sưng đau dưới da",
-      "synonyms": ["cục sưng dưới da", "u đau dưới da", "mụn bọc đau", "da nóng đau khi chạm"],
+      "synonyms": [
+        "cục sưng dưới da",
+        "u đau dưới da",
+        "mụn bọc đau",
+        "da nóng đau khi chạm",
+        "nổi cục cứng đau dưới da",
+        "mụn nang sưng đau dưới da",
+        "nốt sưng sâu dưới da"
+      ],
       "question": "Bạn có các cục sưng lớn, nóng hoặc đau dưới da vùng nổi mụn không?",
       "implies": []
     },
     {
       "id": "seo_sau_mun",
       "name": "Thay đổi sắc tố hoặc sẹo sau mụn",
-      "synonyms": ["sẹo mụn", "thâm mụn", "sẹo sau mụn", "sẹo lõm"],
+      "synonyms": [
+        "sẹo mụn",
+        "thâm mụn",
+        "sẹo sau mụn",
+        "sẹo lõm",
+        "để lại sẹo rỗ",
+        "vết thâm sau mụn",
+        "sẹo thâm do mụn"
+      ],
       "question": "Vùng da từng nổi mụn có để lại sẹo hoặc vết thâm đổi màu da không?",
       "implies": []
     },
     {
       "id": "tim_tai",
       "name": "Môi, lưỡi hoặc da tím tái / xanh nhợt",
-      "synonyms": ["môi tím", "da tím tái", "tím tái", "môi xanh", "môi nhợt", "da xanh xám"],
+      "synonyms": [
+        "môi tím",
+        "da tím tái",
+        "tím tái",
+        "môi xanh",
+        "môi nhợt",
+        "da xanh xám"
+      ],
       "question": "Môi, lưỡi hoặc da người bệnh có bị tím tái, xanh xám hoặc nhợt nhạt bất thường không?",
       "implies": []
     },
     {
       "id": "ho_ra_mau",
       "name": "Ho ra máu",
-      "synonyms": ["ho ra máu", "khạc ra máu", "đờm lẫn máu"],
+      "synonyms": [
+        "ho ra máu",
+        "khạc ra máu",
+        "đờm lẫn máu",
+        "ho khạc đờm có máu",
+        "ho ra tia máu",
+        "khạc máu tươi"
+      ],
       "question": "Bạn có bị ho ra máu hoặc khạc đờm lẫn máu không?",
       "implies": []
     },
     {
       "id": "non_ra_mau",
       "name": "Nôn ra máu hoặc chất nôn như bã cà phê",
-      "synonyms": ["nôn ra máu", "ói ra máu", "nôn như bã cà phê"],
+      "synonyms": [
+        "nôn ra máu",
+        "ói ra máu",
+        "nôn như bã cà phê",
+        "ói chất đen như bã cà phê",
+        "nôn ra máu đỏ tươi",
+        "nôn vọt ra máu"
+      ],
       "question": "Bạn có bị nôn ra máu đỏ tươi hoặc chất nôn màu nâu đen như bã cà phê không?",
       "implies": []
     },
     {
       "id": "phan_den",
       "name": "Phân đen dính sệt mùi rất hôi",
-      "synonyms": ["phân đen", "đi ngoài phân đen", "phân đen sệt"],
+      "synonyms": [
+        "phân đen",
+        "đi ngoài phân đen",
+        "phân đen sệt",
+        "đi cầu phân đen",
+        "phân đen như nhựa đường",
+        "phân đen sệt mùi khắm"
+      ],
       "question": "Bạn có đi ngoài phân đen, dính sệt và có mùi rất hôi không?",
       "implies": []
     },
     {
       "id": "co_giat",
       "name": "Co giật",
-      "synonyms": ["co giật", "lên cơn co giật", "làm kinh"],
+      "synonyms": [
+        "co giật",
+        "lên cơn co giật",
+        "làm kinh",
+        "co giật toàn thân",
+        "lên cơn giật tay chân",
+        "bị giật đùng đùng"
+      ],
       "question": "Người bệnh có bị lên cơn co giật không?",
       "implies": []
     },
     {
       "id": "yeu_liet_chi",
       "name": "Yếu hoặc liệt tay chân / mặt một bên",
-      "synonyms": ["yếu tay chân", "liệt nửa người", "mé mặt", "không nhấc nổi tay", "liệt một bên mặt"],
+      "synonyms": [
+        "yếu tay chân",
+        "liệt nửa người",
+        "không nhấc nổi tay",
+        "liệt một bên mặt",
+        "méo mặt",
+        "liệt một bên tay chân",
+        "tê yếu nửa người"
+      ],
       "question": "Người bệnh có bị yếu hoặc liệt tay, chân hay một bên mặt không?",
       "implies": []
     },
     {
       "id": "sung_moi_luoi_hong",
       "name": "Sưng đột ngột môi, lưỡi, họng hoặc nuốt khó",
-      "synonyms": ["sưng môi", "sưng lưỡi", "sưng họng", "thít chặt cổ họng", "khó nuốt đột ngột"],
+      "synonyms": [
+        "sưng môi",
+        "sưng lưỡi",
+        "sưng họng",
+        "thít chặt cổ họng",
+        "khó nuốt đột ngột"
+      ],
       "question": "Bạn có bị sưng đột ngột môi, lưỡi, miệng hoặc cảm giác thít chặt cổ họng khó nuốt không?",
       "implies": []
     },
     {
       "id": "ngat",
       "name": "Ngất xỉu hoặc không đánh thức được",
-      "synonyms": ["ngất xỉu", "ngất", "bất tỉnh", "không đánh thức được", "lơ mơ gọi không tỉnh"],
+      "synonyms": [
+        "ngất xỉu",
+        "ngất",
+        "bất tỉnh",
+        "không đánh thức được",
+        "lơ mơ gọi không tỉnh"
+      ],
       "question": "Người bệnh có bị ngất xỉu hoặc gọi không tỉnh không?",
       "implies": []
     },
     {
       "id": "chan_thuong_dau",
       "name": "Mới bị chấn thương đầu",
-      "synonyms": ["chấn thương đầu", "đập đầu", "té ngã chấn thương đầu"],
+      "synonyms": [
+        "chấn thương đầu",
+        "đập đầu",
+        "té ngã chấn thương đầu",
+        "va đầu",
+        "ngã đập đầu",
+        "té đập đầu",
+        "va đập vùng đầu"
+      ],
       "question": "Người bệnh có mới bị chấn thương vùng đầu gần đây không?",
       "implies": []
     }

@@ -138,7 +138,7 @@ def test_review_rules_tool_prints_stats_and_ho_hap_rules():
     assert result.is_valid is True
     stats_out = format_stats(kb)
     rules_out = format_group_rules(kb, group="ho_hap")
-    assert "ho_hap: tổng 13 luật (core: 5, support: 4, negative: 2 | draft: 13, verified: 0)" in stats_out
+    assert "ho_hap: tổng 14 luật (core: 6, support: 4, negative: 2 | draft: 14, verified: 0)" in stats_out
     assert "red_flags: tổng 13 cảnh báo (draft: 13, verified: 0)" in stats_out
     assert "[R_HH_CL_01]" in rules_out
     assert "Evidence:" in rules_out

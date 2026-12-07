@@ -128,18 +128,18 @@
     },
     {
       "id": "R_HH_CM_01",
-      "name": "Luật lõi Cúm mùa (đau nhức cơ thể kèm sốt cao đột ngột hoặc khởi phát đột ngột)",
+      "name": "Luật lõi Cúm mùa 1 (sốt cao đột ngột)",
       "role": "core",
       "if": {
-        "all": ["dau_nhuc_co_the"],
-        "any": ["sot_cao_dot_ngot", "khoi_phat_dot_ngot"],
+        "all": ["sot_cao_dot_ngot"],
+        "any": [],
         "not": []
       },
       "then": {
         "type": "disease",
         "fact_id": "cum_mua"
       },
-      "cf": 0.75,
+      "cf": 0.6,
       "priority": 6,
       "source": {
         "title": "Flu - NHS",
@@ -147,25 +147,49 @@
       },
       "evidence": [
         "Flu symptoms come on very quickly and can include:",
-        "a sudden high temperature",
-        "an aching body"
+        "a sudden high temperature"
       ],
       "status": "draft"
     },
     {
       "id": "R_HH_CM_02",
-      "name": "Luật phụ Cúm mùa (mệt kiệt sức kèm ho khan, đau họng, đau đầu, khó ngủ hoặc chán ăn)",
-      "role": "support",
+      "name": "Luật lõi Cúm mùa 2 (đau nhức cơ thể kèm khởi phát đột ngột)",
+      "role": "core",
       "if": {
-        "all": ["met_kiet_suc"],
-        "any": ["ho_khan", "dau_hong", "dau_dau", "mat_ngu", "chan_an"],
+        "all": ["dau_nhuc_co_the", "khoi_phat_dot_ngot"],
+        "any": [],
         "not": []
       },
       "then": {
         "type": "disease",
         "fact_id": "cum_mua"
       },
-      "cf": 0.5,
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Flu - NHS",
+        "url": "https://www.nhs.uk/conditions/flu/"
+      },
+      "evidence": [
+        "Flu symptoms come on very quickly and can include:",
+        "an aching body"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_HH_CM_03",
+      "name": "Luật phụ Cúm mùa (mệt kiệt sức, ho khan, đau họng, đau đầu, khó ngủ hoặc chán ăn)",
+      "role": "support",
+      "if": {
+        "all": [],
+        "any": ["met_kiet_suc", "ho_khan", "dau_hong", "dau_dau", "mat_ngu", "chan_an"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "cum_mua"
+      },
+      "cf": 0.45,
       "priority": 5,
       "source": {
         "title": "Flu - NHS",
