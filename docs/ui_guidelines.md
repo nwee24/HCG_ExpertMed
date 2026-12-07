@@ -6,7 +6,8 @@ Tài liệu áp dụng checklist của **ui-ux-pro-max** và **unslop**, điều
 - **Product:** Hệ chuyên gia hỗ trợ người dùng mô tả triệu chứng, xác nhận hiểu đúng và nhận gợi ý bệnh ban đầu cùng cảnh báo cấp cứu.
 - **Character:** Bình tĩnh, chuẩn xác, dịu nhẹ (`calm, exact, trustworthy`). Không dùng gradient tím/neon, không hiệu ứng phát sáng, không emoji trang trí.
 - **World:** Hồ sơ y khoa sáng sạch — nền trắng ngà pha xanh nhạt, thẻ trắng viền mảnh, phân cấp bằng kích thước chữ và khoảng trắng theo lưới `4px`.
-- **Signature:** Thanh tiến trình **4 bước rõ ràng** (`1. Mô tả -> 2. Xác nhận -> 3. Hỏi đáp -> 4. Kết quả`) và hai khối cảnh báo phân tầng cố định (**Đi khám sớm** màu cam vs **Gọi 115** màu đỏ).
+- **Signature:** Thanh tiến trình **4 bước rõ ràng** (`1. Mô tả -> 2. Xác nhận -> 3. Hỏi đáp -> 4. Kết quả`) và phân cấp 3 mức thông tin an toàn: **Cảnh báo Red Flag đã kích hoạt** (đỏ + nút `tel:115`), **Nên đi khám sớm nếu:** (cam nhạt), **Gọi 115 nếu xuất hiện:** (trung tính xám nhạt, thu gọn được), cùng mục **Nhóm cần thận trọng hơn**.
+- **Ghi chú ngữ cảnh:** Hiển thị banner riêng cho mô tả mơ hồ (`vague_notice`), mô tả cho người thân (`third_person_notice`), và nhắc ưu tiên gọi 115/đi khám trước khi xem danh sách bệnh tham khảo nếu đã kích hoạt Red Flag.
 
 ## 2. Design Tokens (WCAG AA)
 | Nhóm | Token | Giá trị | Ghi chú tương phản |

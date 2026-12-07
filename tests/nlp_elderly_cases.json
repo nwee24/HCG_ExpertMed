@@ -1,0 +1,207 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "C1_FLU_ELDERLY",
+      "text": "Mấy hôm nay tui thấy trong người nó cứ làm sao ấy con, hôm kia đang ngồi coi tivi thì bỗng nhiên ớn lạnh rồi nóng ran lên, nhức mình mẩy hết cả, ho khan khan mà không có đờm, chắc là do hôm trước đi chợ bị dầm mưa. Ăn thì chán, uống nước còn thấy đắng miệng. Hồi năm ngoái tui cũng bị cảm một lần nhưng đỡ rồi.",
+      "expected_confirmed": {
+        "khoi_phat_dot_ngot": 1.0,
+        "sot": 1.0,
+        "dau_nhuc_co_the": 1.0,
+        "ho_khan": 1.0,
+        "ho": 1.0,
+        "co_dom": -1.0,
+        "chan_an": 1.0
+      },
+      "expected_top_disease": "cum_mua",
+      "expected_red_flags": [],
+      "forbid_suggested_symptoms": ["sot"],
+      "expect_vague_notice": true
+    },
+    {
+      "id": "C2_GERD_ELDERLY",
+      "text": "Bà nhà tui hay bị nóng rát ở giữa ngực, nhất là sau khi ăn no rồi nằm xuống, có lúc ợ lên chua chua trong miệng. Không có đau bụng gì đâu, cũng không nôn, đi ngoài vẫn bình thường. Mà dạo này tui lo lắm, sợ bị đau tim, nhưng mà đâu có khó thở.",
+      "expected_confirmed": {
+        "o_nong": 1.0,
+        "nang_hon_khi_nam": 1.0,
+        "vi_chua_mieng": 1.0,
+        "dau_bung": -1.0,
+        "non_mua": -1.0,
+        "kho_tho": -1.0
+      },
+      "expected_top_disease": "trao_nguoc_da_day",
+      "expected_red_flags": [],
+      "expect_third_person": true
+    },
+    {
+      "id": "C3_VERTIGO_STROKE_RF_ELDERLY",
+      "text": "Sáng nay ông tui ngồi dậy khỏi giường thì thấy cái nhà nó quay tròn, phải vịn tường mới đứng được, buồn nôn muốn ói mà ói không ra. Mấy bữa trước cũng bị vậy một lần rồi tự hết. Hôm nay thì thấy nói chuyện hơi líu lưỡi, tay trái hơi tê tê.",
+      "expected_confirmed": {
+        "chong_mat_quay_cuong": 1.0,
+        "buon_non": 1.0,
+        "noi_kho": 1.0,
+        "te_bi": 0.5
+      },
+      "forbidden_symptoms": ["non_mua", "dau_dau"],
+      "forbidden_diseases": ["migraine", "dau_dau_cang_thang"],
+      "expected_red_flags": ["RF_08", "RF_14"],
+      "expect_third_person": true
+    },
+    {
+      "id": "E04_COMMON_COLD",
+      "text": "Mấy bữa nay tui bị nghẹt mũi, sổ mũi ròng ròng, hắt xì liên tục, hơi rát họng nữa, giọng thì khàn khàn nhưng không có sốt cao đột ngột đâu.",
+      "expected_confirmed": {
+        "nghet_chay_mui": 1.0,
+        "hat_hoi": 1.0,
+        "dau_hong": 0.5,
+        "khan_tieng": 1.0
+      },
+      "expected_top_disease": "cam_lanh",
+      "expected_red_flags": []
+    },
+    {
+      "id": "E05_BRONCHITIS",
+      "text": "Tui ho có đờm vàng mấy hôm rồi, mỗi lần ho là tức ngực, cổ họng thì đau rát với chảy nước mũi suốt, năm ngoái cũng từng bị viêm phế quản nhưng đã khỏi.",
+      "expected_confirmed": {
+        "co_dom": 1.0,
+        "ho": 1.0,
+        "dau_nguc": 1.0,
+        "dau_hong": 1.0,
+        "nghet_chay_mui": 1.0
+      },
+      "expected_any_diseases": ["viem_phe_quan_cap", "viem_phoi"],
+      "expected_red_flags": []
+    },
+    {
+      "id": "E06_PNEUMONIA",
+      "text": "Ông tui mấy ngày nay ho có đờm, tức ngực với sốt cao, lại nghe tiếng thở khò khè rõ, ăn uống kém ăn hẳn đi.",
+      "expected_confirmed": {
+        "co_dom": 1.0,
+        "ho": 1.0,
+        "dau_nguc": 1.0,
+        "sot_cao": 1.0,
+        "tho_kho_khe": 1.0,
+        "chan_an": 1.0
+      },
+      "expected_top_disease": "viem_phoi",
+      "expect_third_person": true
+    },
+    {
+      "id": "E07_GASTRITIS",
+      "text": "Dạo này tui hay bị đau thượng vị âm ỉ, ăn vào chậm tiêu với ăn ít đã no ngay, bụng thì đầy chướng bụng, thỉnh thoảng lợm giọng buồn nôn chứ không đau ngực.",
+      "expected_confirmed": {
+        "dau_bung": 1.0,
+        "kho_tieu": 1.0,
+        "nhanh_no": 1.0,
+        "day_chuong_bung": 1.0,
+        "buon_non": 1.0
+      },
+      "expected_top_disease": "viem_da_day"
+    },
+    {
+      "id": "E08_GASTROENTERITIS",
+      "text": "Đêm qua tự dưng bỗng nhiên bị tiêu chảy đi ngoài phân lỏng nhiều lần, nôn ói liên tục, người nóng sốt với đau nhức người nữa.",
+      "expected_confirmed": {
+        "khoi_phat_dot_ngot": 1.0,
+        "tieu_chay": 1.0,
+        "non_mua": 1.0,
+        "sot": 1.0,
+        "dau_nhuc_co_the": 1.0
+      },
+      "expected_top_disease": "viem_da_day_ruot_cap"
+    },
+    {
+      "id": "E09_IBS",
+      "text": "Tui bị đau quặn bụng kéo dài hơn một tháng nay rồi, cứ đi vệ sinh xong thấy đỡ đau bụng, có lúc táo bón rồi lại đi ngoài phân lỏng kèm đầy hơi chướng bụng.",
+      "expected_confirmed": {
+        "dau_bung": 1.0,
+        "trieu_chung_tren_4_tuan": 1.0,
+        "dau_giam_sau_di_tieu": 1.0,
+        "tao_bon": 1.0,
+        "tieu_chay": 1.0,
+        "day_chuong_bung": 1.0
+      },
+      "expected_top_disease": "hoi_chung_ruot_kich_thich",
+      "forbidden_diseases": ["viem_da_day"]
+    },
+    {
+      "id": "E10_MIGRAINE",
+      "text": "Mỗi lần lên cơn là tui bị đau một bên đầu kiểu mạch đập, đi lại đầu nhức hơn, nhìn đèn thấy chói mắt, nghe tiếng ồn rất khó chịu và buồn nôn.",
+      "expected_confirmed": {
+        "dau_mot_ben_dau": 1.0,
+        "dau_kieu_mach_dap": 1.0,
+        "dau_nang_khi_van_dong": 1.0,
+        "so_anh_sang": 1.0,
+        "so_tieng_on": 1.0,
+        "buon_non": 1.0
+      },
+      "expected_top_disease": "migraine"
+    },
+    {
+      "id": "E11_TENSION_HEADACHE",
+      "text": "Tui hay bị đau hai bên đầu như bị siết chặt quanh đầu, sờ da đầu thấy đau nhưng vẫn làm việc bình thường, đâu có buồn nôn gì đâu.",
+      "expected_confirmed": {
+        "dau_hai_ben_dau": 1.0,
+        "dau_ep_siet_dau": 1.0,
+        "dau_cham_da_dau": 1.0,
+        "van_sinh_hoat_binh_thuong": 1.0,
+        "buon_non": -1.0
+      },
+      "expected_top_disease": "dau_dau_cang_thang"
+    },
+    {
+      "id": "E12_INSOMNIA",
+      "text": "Tui cả tháng nay không sao ngủ được, đêm nào cũng thức giấc giữa đêm rồi tỉnh giấc sớm không ngủ lại được, ban ngày người lờ đờ hay cáu gắt.",
+      "expected_confirmed": {
+        "mat_ngu": 1.0,
+        "thuc_giac_ban_dem": 1.0,
+        "thuc_day_som": 1.0,
+        "cau_gat_ban_ngay": 1.0
+      },
+      "expected_top_disease": "benh_mat_ngu"
+    },
+    {
+      "id": "E13_ECZEMA",
+      "text": "Ở nếp gấp khuỷu tay với khoeo chân của tui bị da khô nứt nẻ đóng vảy, lại ngứa ngáy khó chịu nữa, sợ bị vảy nến ghê.",
+      "expected_confirmed": {
+        "ton_thuong_nep_gap": 1.0,
+        "da_kho_bong_vay": 1.0,
+        "ngua_da": 1.0
+      },
+      "expected_top_disease": "eczema"
+    },
+    {
+      "id": "E14_HIVES",
+      "text": "Chiều nay trên tay chân nổi sẩn gồ từng mảng, cảm giác châm chích trên da và rất ngứa nhưng hổng có sưng môi hay khó thở gì hết.",
+      "expected_confirmed": {
+        "san_phu_noi_go": 1.0,
+        "da_cham_chich_rat": 1.0,
+        "ngua_da": 1.0,
+        "sung_moi_luoi_hong": -1.0,
+        "kho_tho": -1.0
+      },
+      "expected_top_disease": "hives",
+      "expected_red_flags": []
+    },
+    {
+      "id": "E15_ACNE",
+      "text": "Con tui mặt nhiều dầu nhờn bóng, nổi nhiều mụn đầu đen với mụn bọc cục sưng dưới da, có vài chỗ còn để lại sẹo rỗ nữa.",
+      "expected_confirmed": {
+        "da_dau_nhon": 1.0,
+        "mun_tren_da": 1.0,
+        "cuc_u_dau_duoi_da": 1.0,
+        "seo_sau_mun": 1.0
+      },
+      "expected_top_disease": "acne",
+      "expect_third_person": true
+    },
+    {
+      "id": "E16_VAGUE_ONLY",
+      "text": "Mấy hôm nay trong người nó cứ làm sao ấy, thấy người không được khỏe mà không biết bị gì.",
+      "expected_confirmed": {},
+      "expected_insufficient": true,
+      "expect_vague_notice": true,
+      "forbid_suggested_symptoms": ["sot"]
+    }
+  ]
+}

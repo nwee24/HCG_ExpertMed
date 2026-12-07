@@ -44,5 +44,18 @@
     - Vấn đề: Xác định ngưỡng độ C nào được ánh xạ khi người dùng nhập nhiệt độ.
     - Quyết định & lý do: Trang *High temperature (fever) in adults - NHS* (`https://www.nhs.uk/symptoms/fever-in-adults/`) nêu `"38C or above"` là sốt (`sot`), không có ngưỡng riêng cho `39C`, nên regex `38–42°C` ánh xạ về `sot` (không gán `sot_cao`).
 
+12. **Khớp cụm từ đệm, `"ói không ra"` / `"nôn khan"`, và `difflib` cùng số từ**:
+    - Vấn đề: Người lớn tuổi nói chen từ đệm (`ăn thì chán`, `cái nhà nó quay tròn`), nói `"ói không ra"` (không nôn ra thật) và câu mơ hồ `"trong người nó cứ làm sao ấy"`.
+    - Quyết định & lý do: Cho phép `0..2` từ đệm (`filler_words` trong `nlp.json`); gán `"ói không ra"`, `"nôn khan"`, `"muốn ói"` về `buon_non` (chưa nôn ra chất nôn); tách `"khó chịu trong người"` khỏi `met_moi` sang `vague_descriptions`; chỉ chạy `difflib` trên n-gram cùng số từ `1–3`, mỗi từ `>= 4` ký tự, tỷ lệ `>= 0.85`.
+
+13. **Thêm Red Flag Đột quỵ (`RF_14`) từ trang chính thức NHS**:
+    - Vấn đề: Bổ sung cảnh báo đột quỵ cho méo mặt, yếu tay chân, nói khó/líu lưỡi.
+    - Quyết định & lý do: Đã mở trực tiếp `https://www.nhs.uk/conditions/stroke/symptoms/`, thêm triệu chứng `mat_meo` và `RF_14` kèm `evidence` nguyên văn FAST (`face weakness`, `arm weakness`, `speech problems`).
+
+14. **Phân cấp cảnh báo 3 mức trên kết quả & tách `risk_groups`**:
+    - Vấn đề: Tránh nhầm dấu hiệu bệnh chưa có với red flag đã kích hoạt, và tách nhóm đối tượng dễ trở nặng.
+    - Quyết định & lý do: Khung đỏ + nút `tel:115` chỉ dùng cho Red Flag kích hoạt; `danger_signs_emergency` chưa gặp hiển thị dạng hộp trung tính thu gọn `"Gọi 115 nếu xuất hiện:"`; tách `risk_groups` thành mục `"Nhóm cần thận trọng hơn:"`.
+
+
 
 

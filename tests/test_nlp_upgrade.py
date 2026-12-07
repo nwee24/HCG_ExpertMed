@@ -69,11 +69,11 @@ def test_typo_suggestion_stays_unconfirmed_until_user_accepts(monkeypatch):
     extractor = SymptomExtractor(
         kb.symptoms.values(), nlp_config=kb.nlp, out_of_scope=kb.out_of_scope
     )
-    # "nghẹt mũii" gần giống "nghẹt mũi" -> suggested (CF 0), KHÔNG vào confirmed_symptoms
-    analysis = extractor.analyze("nghẹt mũii")
+    # "quay cuồngg" (cùng 2 từ >= 4 ký tự) gần giống "quay cuồng" -> suggested (CF 0), KHÔNG vào confirmed_symptoms
+    analysis = extractor.analyze("quay cuồngg")
     assert analysis.confirmed_symptoms == {}
     suggested = [i for i in analysis.items if i.status == "suggested"]
-    assert any(i.symptom_id == "nghet_chay_mui" and i.cf == 0.0 for i in suggested)
+    assert any(i.symptom_id == "chong_mat_quay_cuong" and i.cf == 0.0 for i in suggested)
 
 
 def test_extract_then_diagnose_two_phase_and_red_flag_asymmetric_safety(monkeypatch):
@@ -85,10 +85,10 @@ def test_extract_then_diagnose_two_phase_and_red_flag_asymmetric_safety(monkeypa
     assert r_oos["confirmed_symptoms"] == {}
     assert "chấn thương" in (r_oos["out_of_scope_notice"] or "")
 
-    # Pha 1: red flag hiện NGAY ở bước extract, kể cả với lỗi gõ nhẹ ở từ red flag ("mất thị lựcc")
-    r_rf_typo = client.post("/api/extract", json={"text": "mất thị lựcc"}).json()
+    # Pha 1: red flag hiện NGAY ở bước extract, kể cả với lỗi gõ nhẹ ở từ red flag ("lệch miệngg")
+    r_rf_typo = client.post("/api/extract", json={"text": "lệch miệngg"}).json()
     assert r_rf_typo["confirmed_symptoms"] == {}
-    assert any(rf["red_flag"]["id"] == "RF_13" for rf in r_rf_typo["red_flags"])
+    assert any(rf["red_flag"]["id"] == "RF_14" for rf in r_rf_typo["red_flags"])
 
     # Pha 1 -> Pha 2: user xác nhận danh sách sau bước 2 (ví dụ nhận "hình như hơi sốt" = 0.5)
     r_ext = client.post(
