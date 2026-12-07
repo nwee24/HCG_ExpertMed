@@ -20,27 +20,50 @@
 :root {
   color-scheme: light dark;
 
-  /* Màu chế độ sáng (mặc định) */
-  --bg: #F5F6FF;
+  /* 60% trung tính (chế độ sáng) */
+  --bg: #F6F8FB;
   --surface: #FFFFFF;
-  --surface-2: #F9FAFF;
-  --text: #111827;
-  --text-muted: #4B5563;
-  --text-subtle: #6B7280;
-  --border: #E5E7EB;
-  --border-strong: #D1D5DB;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
 
-  --primary: #4F46E5;
-  --primary-btn: #4F46E5;
-  --primary-hover: #4338CA;
-  --primary-press: #3730A3;
-  --primary-50: #EEF2FF;
+  /* Cấp chữ chuẩn */
+  --ink-900: #0F172A;
+  --ink-700: #334155;
+  --ink-500: #526077;
+
+  /* 30% thương hiệu xanh chàm */
+  --brand-600: #4F46E5;
+  --brand-700: #3730A3;
+  --brand-50: #EEF2FF;
+  --brand-200: #C7D2FE;
+  --on-brand: #FFFFFF;
+
+  /* 10% màu nhấn xanh ngọc */
+  --teal-600: #0F766E;
+  --teal-50: #F0FDFA;
+  --teal-border: #99F6E4;
+
+  /* Hero nền nhạt */
+  --hero-bg: linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 100%);
+  --hero-border: #C7D2FE;
+
+  /* Alias tương thích cho các thành phần dùng chung */
+  --text: var(--ink-900);
+  --text-muted: var(--ink-700);
+  --text-subtle: var(--ink-500);
+  --primary: var(--brand-600);
+  --primary-btn: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-press: #312E81;
+  --primary-50: var(--brand-50);
   --primary-100: #E0E7FF;
-  --primary-200: #C7D2FE;
-  --on-primary: #FFFFFF;
-  --focus-ring: #4F46E5;
+  --primary-200: var(--brand-200);
+  --on-primary: var(--on-brand);
+  --focus-ring: var(--brand-600);
   --focus-inner: #FFFFFF;
 
+  /* Ngữ nghĩa */
   --danger: #DC2626;
   --danger-bg: #FEF2F2;
   --danger-border: #FCA5A5;
@@ -54,54 +77,55 @@
   --info-bg: #EFF6FF;
   --info-border: #BFDBFE;
 
-  --success: #047857;
-  --disabled-bg: #E5E7EB;
-  --disabled-text: #4B5563;
+  --success: var(--teal-600);
+  --disabled-bg: #E2E8F0;
+  --disabled-text: #526077;
 
-  /* Thang mức phù hợp */
+  /* Thang mức phù hợp (vòng %) */
   --match-high: #4F46E5;
   --match-mid: #818CF8;
   --match-low: #A5B4FC;
 
-  /* Lưới khoảng cách 4/8 */
+  /* Lưới 8px */
   --space-1: 4px;
   --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
 
   /* Bo góc & bóng */
   --radius-card: 16px;
   --radius-control: 12px;
   --radius-alert: 14px;
   --radius-chip: 999px;
-  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(79, 70, 229, 0.08);
-  --shadow-hover: 0 4px 12px rgba(17, 24, 39, 0.08), 0 12px 28px rgba(79, 70, 229, 0.12);
-  --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.18);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.08), 0 10px 24px rgba(79, 70, 229, 0.08);
+  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.16);
   --motion-fast: 150ms ease-out;
   --motion-base: 200ms ease-out;
 
   --font-sans: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
 
-  /* Biến gốc cho chế độ tối (tái sử dụng cho cả data-theme="dark" và tự động hệ thống) */
-  --_dark-bg: #0F1020;
-  --_dark-surface: #1A1B30;
-  --_dark-surface-2: #212341;
-  --_dark-text: #F3F4F6;
-  --_dark-text-muted: #C4C7DB;
-  --_dark-text-subtle: #A5A9C4;
-  --_dark-border: #2E3050;
-  --_dark-border-strong: #43466E;
-  --_dark-primary: #818CF8;
-  --_dark-primary-btn: #554EE8;
-  --_dark-primary-hover: #4F46E5;
-  --_dark-primary-press: #4338CA;
-  --_dark-primary-50: #25274A;
-  --_dark-primary-100: #2E315E;
-  --_dark-primary-200: #434886;
-  --_dark-focus-inner: #0F1020;
+  /* Biến gốc chế độ tối */
+  --_dark-bg: #0B1020;
+  --_dark-surface: #131A2E;
+  --_dark-surface-2: #1B2440;
+  --_dark-border: #26314F;
+  --_dark-border-strong: #3B4970;
+  --_dark-ink-900: #F1F5F9;
+  --_dark-ink-700: #CBD5E1;
+  --_dark-ink-500: #94A3B8;
+  --_dark-brand-btn: #5B52EC;
+  --_dark-brand-accent: #A5B4FC;
+  --_dark-brand-50: #1E2547;
+  --_dark-brand-200: #3E487A;
+  --_dark-teal: #2DD4BF;
+  --_dark-teal-bg: #112A2E;
+  --_dark-teal-border: #1D4D52;
+  --_dark-hero-bg: linear-gradient(135deg, #17203B 0%, #132539 100%);
+  --_dark-hero-border: #2C3961;
+  --_dark-focus-inner: #0B1020;
   --_dark-danger: #F87171;
   --_dark-danger-bg: #2A1517;
   --_dark-danger-border: #7F1D1D;
@@ -112,9 +136,8 @@
   --_dark-info-bg: #14213D;
   --_dark-info-text: #BFDBFE;
   --_dark-info-border: #1E3A8A;
-  --_dark-success: #34D399;
-  --_dark-disabled-bg: #2E3050;
-  --_dark-disabled-text: #B4B8D0;
+  --_dark-disabled-bg: #26314F;
+  --_dark-disabled-text: #94A3B8;
 }
 
 :root[data-theme="light"] {
@@ -126,19 +149,26 @@
   --bg: var(--_dark-bg);
   --surface: var(--_dark-surface);
   --surface-2: var(--_dark-surface-2);
-  --text: var(--_dark-text);
-  --text-muted: var(--_dark-text-muted);
-  --text-subtle: var(--_dark-text-subtle);
   --border: var(--_dark-border);
   --border-strong: var(--_dark-border-strong);
-  --primary: var(--_dark-primary);
-  --primary-btn: var(--_dark-primary-btn);
-  --primary-hover: var(--_dark-primary-hover);
-  --primary-press: var(--_dark-primary-press);
-  --primary-50: var(--_dark-primary-50);
-  --primary-100: var(--_dark-primary-100);
-  --primary-200: var(--_dark-primary-200);
-  --focus-ring: var(--_dark-primary);
+  --ink-900: var(--_dark-ink-900);
+  --ink-700: var(--_dark-ink-700);
+  --ink-500: var(--_dark-ink-500);
+  --brand-600: var(--_dark-brand-btn);
+  --brand-700: var(--_dark-brand-accent);
+  --brand-50: var(--_dark-brand-50);
+  --brand-200: var(--_dark-brand-200);
+  --teal-600: var(--_dark-teal);
+  --teal-50: var(--_dark-teal-bg);
+  --teal-border: var(--_dark-teal-border);
+  --hero-bg: var(--_dark-hero-bg);
+  --hero-border: var(--_dark-hero-border);
+  --primary: var(--_dark-brand-accent);
+  --primary-btn: var(--_dark-brand-btn);
+  --primary-hover: #4F46E5;
+  --primary-press: #4338CA;
+  --primary-100: #252E56;
+  --focus-ring: var(--_dark-brand-accent);
   --focus-inner: var(--_dark-focus-inner);
   --danger: var(--_dark-danger);
   --danger-bg: var(--_dark-danger-bg);
@@ -150,7 +180,7 @@
   --info-bg: var(--_dark-info-bg);
   --info-text: var(--_dark-info-text);
   --info-border: var(--_dark-info-border);
-  --success: var(--_dark-success);
+  --success: var(--_dark-teal);
   --disabled-bg: var(--_dark-disabled-bg);
   --disabled-text: var(--_dark-disabled-text);
   --shadow-card: none;
@@ -164,19 +194,26 @@
     --bg: var(--_dark-bg);
     --surface: var(--_dark-surface);
     --surface-2: var(--_dark-surface-2);
-    --text: var(--_dark-text);
-    --text-muted: var(--_dark-text-muted);
-    --text-subtle: var(--_dark-text-subtle);
     --border: var(--_dark-border);
     --border-strong: var(--_dark-border-strong);
-    --primary: var(--_dark-primary);
-    --primary-btn: var(--_dark-primary-btn);
-    --primary-hover: var(--_dark-primary-hover);
-    --primary-press: var(--_dark-primary-press);
-    --primary-50: var(--_dark-primary-50);
-    --primary-100: var(--_dark-primary-100);
-    --primary-200: var(--_dark-primary-200);
-    --focus-ring: var(--_dark-primary);
+    --ink-900: var(--_dark-ink-900);
+    --ink-700: var(--_dark-ink-700);
+    --ink-500: var(--_dark-ink-500);
+    --brand-600: var(--_dark-brand-btn);
+    --brand-700: var(--_dark-brand-accent);
+    --brand-50: var(--_dark-brand-50);
+    --brand-200: var(--_dark-brand-200);
+    --teal-600: var(--_dark-teal);
+    --teal-50: var(--_dark-teal-bg);
+    --teal-border: var(--_dark-teal-border);
+    --hero-bg: var(--_dark-hero-bg);
+    --hero-border: var(--_dark-hero-border);
+    --primary: var(--_dark-brand-accent);
+    --primary-btn: var(--_dark-brand-btn);
+    --primary-hover: #4F46E5;
+    --primary-press: #4338CA;
+    --primary-100: #252E56;
+    --focus-ring: var(--_dark-brand-accent);
     --focus-inner: var(--_dark-focus-inner);
     --danger: var(--_dark-danger);
     --danger-bg: var(--_dark-danger-bg);
@@ -188,7 +225,7 @@
     --info-bg: var(--_dark-info-bg);
     --info-text: var(--_dark-info-text);
     --info-border: var(--_dark-info-border);
-    --success: var(--_dark-success);
+    --success: var(--_dark-teal);
     --disabled-bg: var(--_dark-disabled-bg);
     --disabled-text: var(--_dark-disabled-text);
     --shadow-card: none;

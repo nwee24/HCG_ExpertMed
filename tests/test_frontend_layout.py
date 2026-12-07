@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -7,7 +8,8 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = ROOT_DIR / "frontend"
 
 
 def test_frontend_static_assets_and_routes():
@@ -27,22 +29,28 @@ def test_frontend_static_assets_and_routes():
         resp = client.get(url)
         assert resp.status_code == 200, f"Route {url} trả về {resp.status_code}"
 
+    sym_resp = client.get("/api/symptoms")
+    assert sym_resp.status_code == 200
+    syms = sym_resp.json()["symptoms"]
+    assert len(syms) > 0
+    assert all(isinstance(s.get("short_name"), str) and 1 <= len(s["short_name"]) <= 24 for s in syms)
 
-def test_responsive_breakpoints_and_accessibility_markers():
+
+def test_responsive_breakpoints_and_design_rules():
     css = (FRONTEND_DIR / "style.css").read_text(encoding="utf-8")
     for expected in [
         "@media (min-width: 640px)",
         "@media (min-width: 1024px)",
-        "@media (min-width: 1280px)",
         "@media (max-width: 639px)",
         "@media (hover: hover)",
         "@media print",
         "max-width: 720px",
-        "max-width: 1120px",
-        "max-width: 1240px",
+        "max-width: 1200px",
         "max-width: 1400px",
         "max-width: 70ch",
-        "220px minmax(0, 1fr) 340px",
+        "minmax(0, 1fr) 360px",
+        "repeat(auto-fill, minmax(180px, 1fr))",
+        "height: 48px",
     ]:
         assert expected in css, f"Thiếu quy tắc bố cục {expected} trong style.css"
 
@@ -56,11 +64,19 @@ def test_responsive_breakpoints_and_accessibility_markers():
         assert 'data-theme-option="dark"' in html
         assert 'data-theme-option="auto"' in html
 
+    assert "Hôm nay" in index_html and "bạn thấy thế nào?" in index_html
     assert 'id="summarySidebar"' in index_html
-    assert "Tóm tắt phiên" in index_html
     assert 'id="howItWorksDialog"' in index_html
+    assert "illus-hero-medical" in index_html
     assert 'id="ruleDrawer"' in admin_html
     assert 'scope="col"' in admin_html
+
+    icons_svg = (FRONTEND_DIR / "icons.svg").read_text(encoding="utf-8")
+    for illus_id in ("illus-hero-medical", "illus-medical-empty", "illus-medical-badge"):
+        assert f'id="{illus_id}"' in icons_svg
+
+    raw_syms = json.loads((ROOT_DIR / "knowledge" / "symptoms.json").read_text(encoding="utf-8"))["symptoms"]
+    assert all(1 <= len(s["short_name"]) <= 24 for s in raw_syms)
 
 
 def test_frontend_js_avoids_innerhtml():

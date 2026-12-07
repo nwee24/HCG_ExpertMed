@@ -4,6 +4,7 @@
     {
       "id": "khoi_phat_tu_tu",
       "name": "Khởi phát từ từ (2–3 ngày)",
+      "short_name": "Khởi phát từ từ",
       "synonyms": [
         "khởi phát từ từ",
         "từ từ 2-3 ngày",
@@ -20,6 +21,7 @@
     {
       "id": "khoi_phat_dot_ngot",
       "name": "Khởi phát đột ngột (trong vài giờ)",
+      "short_name": "Khởi phát đột ngột",
       "synonyms": [
         "khởi phát đột ngột",
         "bắt đầu đột ngột",
@@ -37,6 +39,7 @@
     {
       "id": "nghet_chay_mui",
       "name": "Nghẹt mũi hoặc chảy nước mũi",
+      "short_name": "Nghẹt / chảy nước mũi",
       "synonyms": [
         "nghẹt mũi",
         "chảy nước mũi",
@@ -51,6 +54,7 @@
     {
       "id": "hat_hoi",
       "name": "Hắt hơi",
+      "short_name": "Hắt hơi",
       "synonyms": [
         "hắt hơi",
         "hắt xì",
@@ -65,6 +69,7 @@
     {
       "id": "dau_hong",
       "name": "Đau họng",
+      "short_name": "Đau họng",
       "synonyms": [
         "đau họng",
         "rát họng",
@@ -81,6 +86,7 @@
     {
       "id": "khan_tieng",
       "name": "Khàn tiếng",
+      "short_name": "Khàn tiếng",
       "synonyms": [
         "khàn tiếng",
         "khàn giọng",
@@ -96,6 +102,7 @@
     {
       "id": "ho",
       "name": "Ho",
+      "short_name": "Ho",
       "synonyms": [
         "ho",
         "bị ho",
@@ -119,6 +126,7 @@
     {
       "id": "ho_khan",
       "name": "Ho khan",
+      "short_name": "Ho khan",
       "synonyms": [
         "ho khan",
         "ho không có đờm",
@@ -137,6 +145,7 @@
     {
       "id": "co_dom",
       "name": "Ho có đờm",
+      "short_name": "Ho có đờm",
       "synonyms": [
         "ho có đờm",
         "có đờm",
@@ -156,6 +165,7 @@
     {
       "id": "sot",
       "name": "Sốt",
+      "short_name": "Sốt",
       "synonyms": [
         "sốt",
         "sốt nhẹ",
@@ -194,6 +204,7 @@
     {
       "id": "sot_cao",
       "name": "Sốt rất cao",
+      "short_name": "Sốt rất cao",
       "synonyms": [
         "sốt rất cao",
         "sốt cao",
@@ -210,6 +221,7 @@
     {
       "id": "sot_cao_dot_ngot",
       "name": "Sốt cao đột ngột",
+      "short_name": "Sốt cao đột ngột",
       "synonyms": [
         "sốt cao đột ngột",
         "đột ngột sốt cao",
@@ -226,6 +238,7 @@
     {
       "id": "met_moi",
       "name": "Mệt mỏi, khó chịu",
+      "short_name": "Mệt mỏi, khó chịu",
       "synonyms": [
         "mệt mỏi",
         "mệt",
@@ -243,6 +256,7 @@
     {
       "id": "met_kiet_suc",
       "name": "Mệt kiệt sức",
+      "short_name": "Mệt kiệt sức",
       "synonyms": [
         "mệt kiệt sức",
         "kiệt sức",
@@ -259,6 +273,7 @@
     {
       "id": "dau_nhuc_co_the",
       "name": "Đau nhức cơ thể / đau mỏi cơ",
+      "short_name": "Đau nhức cơ thể",
       "synonyms": [
         "đau nhức cơ thể",
         "đau nhức toàn thân",
@@ -282,6 +297,7 @@
     {
       "id": "mat_vi_khuu_giac",
       "name": "Mất vị giác hoặc khứu giác",
+      "short_name": "Mất vị / khứu giác",
       "synonyms": [
         "mất vị giác",
         "mất khứu giác",
@@ -297,6 +313,7 @@
     {
       "id": "tuc_tai_mat",
       "name": "Cảm giác tức ở tai và mặt",
+      "short_name": "Tức ở tai và mặt",
       "synonyms": [
         "tức tai",
         "tức mặt",
@@ -310,6 +327,7 @@
     {
       "id": "dau_dau",
       "name": "Đau đầu",
+      "short_name": "Đau đầu",
       "synonyms": [
         "đau đầu",
         "nhức đầu",
@@ -335,6 +353,7 @@
     {
       "id": "dau_dau_du_doi",
       "name": "Đau đầu cực kỳ dữ dội đột ngột",
+      "short_name": "Đau đầu cực dữ dội",
       "synonyms": [
         "đau đầu dữ dội đột ngột",
         "đau đầu cực kỳ dữ dội",
@@ -352,6 +371,7 @@
     {
       "id": "mat_ngu",
       "name": "Khó ngủ / mất ngủ",
+      "short_name": "Khó ngủ / mất ngủ",
       "synonyms": [
         "mất ngủ",
         "khó ngủ",
@@ -367,6 +387,7 @@
     {
       "id": "chan_an",
       "name": "Chán ăn / kém ăn",
+      "short_name": "Chán ăn / kém ăn",
       "synonyms": [
         "chán ăn",
         "kém ăn",
@@ -387,6 +408,7 @@
     {
       "id": "dau_nguc",
       "name": "Đau ngực",
+      "short_name": "Đau ngực",
       "synonyms": [
         "đau ngực",
         "đau tức ngực",
@@ -400,6 +422,7 @@
     {
       "id": "dau_nguc_du_doi",
       "name": "Đau ngực dữ dội đột ngột",
+      "short_name": "Đau ngực dữ dội",
       "synonyms": [
         "đau ngực dữ dội đột ngột",
         "đau ngực dữ dội",
@@ -416,6 +439,7 @@
     {
       "id": "kho_tho",
       "name": "Khó thở",
+      "short_name": "Khó thở",
       "synonyms": [
         "khó thở",
         "khó thở nhẹ",
@@ -431,6 +455,7 @@
     {
       "id": "kho_tho_nang",
       "name": "Khó thở nặng (thở dốc, nghẹt thở, không nói được)",
+      "short_name": "Khó thở nặng",
       "synonyms": [
         "thở dốc",
         "khó thở nặng",
@@ -448,6 +473,7 @@
     {
       "id": "tho_kho_khe",
       "name": "Thở khò khè",
+      "short_name": "Thở khò khè",
       "synonyms": [
         "thở khò khè",
         "khò khè",
@@ -462,6 +488,7 @@
     {
       "id": "lu_lan",
       "name": "Lú lẫn",
+      "short_name": "Lú lẫn",
       "synonyms": [
         "lú lẫn",
         "mất phương hướng",
@@ -477,6 +504,7 @@
     {
       "id": "lu_lan_dot_ngot",
       "name": "Lú lẫn đột ngột",
+      "short_name": "Lú lẫn đột ngột",
       "synonyms": [
         "đột nhiên lú lẫn",
         "bỗng không biết mình ở đâu",
@@ -493,6 +521,7 @@
     {
       "id": "o_nong",
       "name": "Ợ nóng",
+      "short_name": "Ợ nóng",
       "synonyms": [
         "ợ nóng",
         "nóng rát giữa ngực",
@@ -507,6 +536,7 @@
     {
       "id": "vi_chua_mieng",
       "name": "Vị chua trong miệng",
+      "short_name": "Vị chua trong miệng",
       "synonyms": [
         "vị chua trong miệng",
         "ợ chua",
@@ -525,6 +555,7 @@
     {
       "id": "nac_tai_dien",
       "name": "Nấc tái diễn",
+      "short_name": "Nấc tái diễn",
       "synonyms": [
         "nấc nhiều",
         "nấc tái diễn",
@@ -539,6 +570,7 @@
     {
       "id": "hoi_mieng",
       "name": "Hôi miệng",
+      "short_name": "Hôi miệng",
       "synonyms": [
         "hôi miệng",
         "hơi thở có mùi",
@@ -552,6 +584,7 @@
     {
       "id": "day_chuong_bung",
       "name": "Đầy bụng, chướng bụng",
+      "short_name": "Đầy bụng, chướng bụng",
       "synonyms": [
         "đầy bụng",
         "chướng bụng",
@@ -565,6 +598,7 @@
     {
       "id": "buon_non",
       "name": "Buồn nôn",
+      "short_name": "Buồn nôn",
       "synonyms": [
         "buồn nôn",
         "nôn nao",
@@ -583,6 +617,7 @@
     {
       "id": "non_mua",
       "name": "Nôn mửa",
+      "short_name": "Nôn mửa",
       "synonyms": [
         "nôn mửa",
         "nôn",
@@ -601,6 +636,7 @@
     {
       "id": "nang_hon_khi_nam",
       "name": "Nặng hơn khi nằm hoặc cúi",
+      "short_name": "Nặng hơn khi nằm/cúi",
       "synonyms": [
         "nặng hơn khi nằm",
         "đau khi nằm xuống",
@@ -617,6 +653,7 @@
     {
       "id": "dau_bung",
       "name": "Đau bụng",
+      "short_name": "Đau bụng",
       "synonyms": [
         "đau bụng",
         "đau quặn bụng",
@@ -632,6 +669,7 @@
     {
       "id": "dau_bung_du_doi",
       "name": "Đau bụng dữ dội đột ngột",
+      "short_name": "Đau bụng dữ dội",
       "synonyms": [
         "đau bụng dữ dội đột ngột",
         "đau bụng dữ dội",
@@ -648,6 +686,7 @@
     {
       "id": "kho_tieu",
       "name": "Khó tiêu",
+      "short_name": "Khó tiêu",
       "synonyms": [
         "khó tiêu",
         "ăn không tiêu",
@@ -663,6 +702,7 @@
     {
       "id": "nhanh_no",
       "name": "Nhanh no",
+      "short_name": "Nhanh no",
       "synonyms": [
         "nhanh no",
         "ăn ít đã no",
@@ -677,6 +717,7 @@
     {
       "id": "tieu_chay",
       "name": "Tiêu chảy",
+      "short_name": "Tiêu chảy",
       "synonyms": [
         "tiêu chảy",
         "đi ngoài phân lỏng",
@@ -697,6 +738,7 @@
     {
       "id": "trieu_chung_tren_4_tuan",
       "name": "Triệu chứng kéo dài > 4 tuần",
+      "short_name": "Kéo dài trên 4 tuần",
       "synonyms": [
         "kéo dài trên 4 tuần",
         "kéo dài 4 tuần",
@@ -714,6 +756,7 @@
     {
       "id": "dau_giam_sau_di_tieu",
       "name": "Đau bụng dịu hơn sau khi đi tiêu",
+      "short_name": "Đau dịu sau đi tiêu",
       "synonyms": [
         "đỡ đau sau khi đi ngoài",
         "đỡ sau đi tiêu",
@@ -727,6 +770,7 @@
     {
       "id": "tao_bon",
       "name": "Táo bón",
+      "short_name": "Táo bón",
       "synonyms": [
         "táo bón",
         "khó đi ngoài",
@@ -742,6 +786,7 @@
     {
       "id": "dau_mot_ben_dau",
       "name": "Đau một bên đầu",
+      "short_name": "Đau một bên đầu",
       "synonyms": [
         "đau một bên đầu",
         "đau nửa đầu",
@@ -758,6 +803,7 @@
     {
       "id": "dau_kieu_mach_dap",
       "name": "Đau đầu kiểu mạch đập",
+      "short_name": "Đau đầu kiểu mạch đập",
       "synonyms": [
         "đau kiểu mạch đập",
         "kiểu mạch đập",
@@ -773,6 +819,7 @@
     {
       "id": "dau_nang_khi_van_dong",
       "name": "Đau đầu nặng hơn khi cử động",
+      "short_name": "Đau tăng khi cử động",
       "synonyms": [
         "đau tăng khi đi lại",
         "nặng hơn khi cử động",
@@ -789,6 +836,7 @@
     {
       "id": "so_anh_sang",
       "name": "Sợ ánh sáng",
+      "short_name": "Sợ ánh sáng",
       "synonyms": [
         "sợ ánh sáng",
         "chói mắt",
@@ -804,6 +852,7 @@
     {
       "id": "so_tieng_on",
       "name": "Sợ tiếng ồn",
+      "short_name": "Sợ tiếng ồn",
       "synonyms": [
         "sợ tiếng ồn",
         "nhạy cảm tiếng ồn",
@@ -819,6 +868,7 @@
     {
       "id": "nhin_doi_mat_thi_luc",
       "name": "Nhìn đôi, nhìn mờ hoặc mất thị lực",
+      "short_name": "Nhìn đôi / mất thị lực",
       "synonyms": [
         "nhìn đôi",
         "mất thị lực",
@@ -833,6 +883,7 @@
     {
       "id": "hoa_mat_tien_trieu",
       "name": "Hoa mắt hoặc thấy chớp sáng (tiền triệu)",
+      "short_name": "Hoa mắt / chớp sáng",
       "synonyms": [
         "hoa mắt",
         "thấy chớp sáng",
@@ -847,6 +898,7 @@
     {
       "id": "te_bi",
       "name": "Tê bì hoặc kiến bò",
+      "short_name": "Tê bì hoặc kiến bò",
       "synonyms": [
         "tê bì",
         "kiến bò",
@@ -863,6 +915,7 @@
     {
       "id": "noi_kho",
       "name": "Nói khó",
+      "short_name": "Nói khó",
       "synonyms": [
         "nói khó",
         "nói ngọng",
@@ -881,6 +934,7 @@
     {
       "id": "cung_co",
       "name": "Cứng cổ",
+      "short_name": "Cứng cổ",
       "synonyms": [
         "cứng cổ",
         "đau cứng gáy",
@@ -895,6 +949,7 @@
     {
       "id": "dau_hai_ben_dau",
       "name": "Đau hai bên đầu, mặt hoặc cổ",
+      "short_name": "Đau hai bên đầu/mặt/cổ",
       "synonyms": [
         "đau hai bên đầu",
         "đau cả đầu",
@@ -912,6 +967,7 @@
     {
       "id": "dau_ep_siet_dau",
       "name": "Cảm giác đè ép hoặc siết chặt quanh đầu",
+      "short_name": "Đau đè ép quanh đầu",
       "synonyms": [
         "đè lên đầu",
         "siết chặt quanh đầu",
@@ -927,6 +983,7 @@
     {
       "id": "dau_cham_da_dau",
       "name": "Da đầu căng đau khi chạm",
+      "short_name": "Da đầu căng đau",
       "synonyms": [
         "đau da đầu khi chạm",
         "sờ da đầu thấy đau",
@@ -941,6 +998,7 @@
     {
       "id": "van_sinh_hoat_binh_thuong",
       "name": "Vẫn sinh hoạt bình thường",
+      "short_name": "Sinh hoạt bình thường",
       "synonyms": [
         "vẫn sinh hoạt bình thường",
         "vẫn đi làm bình thường",
@@ -955,6 +1013,7 @@
     {
       "id": "chong_mat_quay_cuong",
       "name": "Chóng mặt quay cuồng mất thăng bằng",
+      "short_name": "Chóng mặt quay cuồng",
       "synonyms": [
         "chóng mặt quay cuồng",
         "chóng mặt",
@@ -975,6 +1034,7 @@
     {
       "id": "u_tai",
       "name": "Ù tai",
+      "short_name": "Ù tai",
       "synonyms": [
         "ù tai",
         "tai kêu o o",
@@ -989,6 +1049,7 @@
     {
       "id": "giam_thinh_luc",
       "name": "Giảm hoặc mất thính lực",
+      "short_name": "Giảm hoặc mất thính lực",
       "synonyms": [
         "giảm thính lực",
         "mất thính lực",
@@ -1004,6 +1065,7 @@
     {
       "id": "thuc_giac_ban_dem",
       "name": "Thức giấc nhiều lần hoặc thao thức ban đêm",
+      "short_name": "Thức giấc ban đêm",
       "synonyms": [
         "thức giấc nhiều lần",
         "thức giấc giữa đêm",
@@ -1017,6 +1079,7 @@
     {
       "id": "thuc_day_som",
       "name": "Thức dậy sớm không ngủ lại được",
+      "short_name": "Thức dậy quá sớm",
       "synonyms": [
         "dậy sớm không ngủ lại được",
         "tỉnh giấc sớm",
@@ -1030,6 +1093,7 @@
     {
       "id": "cau_gat_ban_ngay",
       "name": "Cáu gắt hoặc khó tập trung ban ngày vì mệt",
+      "short_name": "Mệt / cáu gắt ban ngày",
       "synonyms": [
         "mệt ban ngày",
         "cáu gắt ban ngày",
@@ -1046,6 +1110,7 @@
     {
       "id": "ngua_da",
       "name": "Ngứa da",
+      "short_name": "Ngứa da",
       "synonyms": [
         "ngứa da",
         "ngứa",
@@ -1061,6 +1126,7 @@
     {
       "id": "da_kho_bong_vay",
       "name": "Da khô, nứt nẻ, đóng vảy hoặc dày da",
+      "short_name": "Da khô, nứt, bong vảy",
       "synonyms": [
         "da khô",
         "nứt nẻ",
@@ -1074,6 +1140,7 @@
     {
       "id": "ton_thuong_nep_gap",
       "name": "Tổn thương ở nếp gấp da",
+      "short_name": "Tổn thương nếp gấp da",
       "synonyms": [
         "ở nếp gấp",
         "khuỷu tay",
@@ -1087,6 +1154,7 @@
     {
       "id": "da_phong_rop_chay_mau",
       "name": "Da phồng rộp hoặc chảy máu",
+      "short_name": "Da phồng rộp, chảy máu",
       "synonyms": [
         "phồng rộp",
         "mụn nước",
@@ -1102,6 +1170,7 @@
     {
       "id": "san_phu_noi_go",
       "name": "Sẩn phù nổi gồ trên da",
+      "short_name": "Sẩn phù nổi gồ trên da",
       "synonyms": [
         "sẩn phù",
         "sẩn gồ",
@@ -1116,6 +1185,7 @@
     {
       "id": "da_cham_chich_rat",
       "name": "Da châm chích hoặc nóng rát",
+      "short_name": "Da châm chích, rát",
       "synonyms": [
         "châm chích trên da",
         "châm chích",
@@ -1129,6 +1199,7 @@
     {
       "id": "da_dau_nhon",
       "name": "Da dầu hoặc nhờn",
+      "short_name": "Da dầu hoặc nhờn",
       "synonyms": [
         "da dầu",
         "da nhờn",
@@ -1144,6 +1215,7 @@
     {
       "id": "mun_tren_da",
       "name": "Nổi nốt mụn trên da",
+      "short_name": "Nổi nốt mụn trên da",
       "synonyms": [
         "nổi mụn",
         "mụn trên da",
@@ -1160,6 +1232,7 @@
     {
       "id": "cuc_u_dau_duoi_da",
       "name": "Cục u sưng đau dưới da",
+      "short_name": "Cục u sưng đau dưới da",
       "synonyms": [
         "cục sưng dưới da",
         "u đau dưới da",
@@ -1175,6 +1248,7 @@
     {
       "id": "seo_sau_mun",
       "name": "Thay đổi sắc tố hoặc sẹo sau mụn",
+      "short_name": "Thâm / sẹo sau mụn",
       "synonyms": [
         "sẹo mụn",
         "thâm mụn",
@@ -1190,6 +1264,7 @@
     {
       "id": "tim_tai",
       "name": "Môi, lưỡi hoặc da tím tái / xanh nhợt",
+      "short_name": "Môi, lưỡi, da tím tái",
       "synonyms": [
         "môi tím",
         "da tím tái",
@@ -1204,6 +1279,7 @@
     {
       "id": "ho_ra_mau",
       "name": "Ho ra máu",
+      "short_name": "Ho ra máu",
       "synonyms": [
         "ho ra máu",
         "khạc ra máu",
@@ -1218,6 +1294,7 @@
     {
       "id": "non_ra_mau",
       "name": "Nôn ra máu hoặc chất nôn như bã cà phê",
+      "short_name": "Nôn máu / bã cà phê",
       "synonyms": [
         "nôn ra máu",
         "ói ra máu",
@@ -1232,6 +1309,7 @@
     {
       "id": "phan_den",
       "name": "Phân đen dính sệt mùi rất hôi",
+      "short_name": "Phân đen sệt mùi hôi",
       "synonyms": [
         "phân đen",
         "đi ngoài phân đen",
@@ -1246,6 +1324,7 @@
     {
       "id": "co_giat",
       "name": "Co giật",
+      "short_name": "Co giật",
       "synonyms": [
         "co giật",
         "lên cơn co giật",
@@ -1260,6 +1339,7 @@
     {
       "id": "yeu_liet_chi",
       "name": "Yếu hoặc liệt tay chân / mặt một bên",
+      "short_name": "Yếu / liệt một bên",
       "synonyms": [
         "yếu tay chân",
         "liệt nửa người",
@@ -1277,6 +1357,7 @@
     {
       "id": "sung_moi_luoi_hong",
       "name": "Sưng đột ngột môi, lưỡi, họng hoặc nuốt khó",
+      "short_name": "Sưng môi, lưỡi, họng",
       "synonyms": [
         "sưng môi",
         "sưng lưỡi",
@@ -1290,6 +1371,7 @@
     {
       "id": "ngat",
       "name": "Ngất xỉu hoặc không đánh thức được",
+      "short_name": "Ngất / khó đánh thức",
       "synonyms": [
         "ngất xỉu",
         "ngất",
@@ -1303,6 +1385,7 @@
     {
       "id": "chan_thuong_dau",
       "name": "Mới bị chấn thương đầu",
+      "short_name": "Mới bị chấn thương đầu",
       "synonyms": [
         "chấn thương đầu",
         "đập đầu",
@@ -1318,6 +1401,7 @@
     {
       "id": "mat_meo",
       "name": "Méo mặt hoặc xệ một bên mặt",
+      "short_name": "Méo / xệ một bên mặt",
       "synonyms": [
         "méo mặt",
         "xệ mặt",

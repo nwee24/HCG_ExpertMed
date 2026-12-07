@@ -10,7 +10,7 @@ Mở sẵn 2 tab: `http://127.0.0.1:8000/` và `http://127.0.0.1:8000/admin`.
 
 ## Các bước trình bày
 1. **Phút 1 — Giới thiệu kiến trúc tách tri thức & giao diện đa màn hình (4 bước)**:
-   - Trên laptop (`>= 1280px`): thanh điều hướng `64px` (có nút đổi giao diện `Sáng / Tối / Tự động` và hộp thoại **Cách hoạt động**), bố cục 3 cột (`Thanh bước dọc` — `Cột chính` — `Cột phụ Tóm tắt phiên` dính bên phải) và chân trang disclaimer nằm cuối nội dung; trên điện thoại có thêm thanh hành động dính đáy ngay trên disclaimer.
+   - Trên laptop (`>= 1024px`): thanh điều hướng có nút đổi giao diện `Sáng / Tối / Tự động` và hộp thoại **Cách hoạt động**, thanh bước ngang gọn, hero nền sáng (`Hôm nay bạn thấy thế nào?`) cùng ô nhập & nút **Tiếp tục** thấy ngay trong vùng nhìn thấy, cột phụ bên phải (`Tóm tắt phiên`), thẻ **Hoặc chọn từ danh sách** phân nhóm kèm nút **Xem thêm**; trên điện thoại có thanh hành động dính đáy ngay trên disclaimer.
 2. **Phút 2 — Nâng cấp NLP bằng luật JSON & Bước xác nhận**:
    - Nhập `"tôi bị sốt cao đột ngột, đau nhức người, ho khan"` -> bấm **Tiếp tục** -> qua Bước 2 thấy rõ các chip xác nhận -> bấm **Xác nhận và bắt đầu** -> sang Bước 3/4 ra **Cúm mùa** đứng đầu.
    - Nhập `"hình như hơi sốt"` -> Bước 2 hiện nhãn `Không chắc (50%)`; `"năm ngoái tôi từng bị sốt"` -> nằm mục `Đã bỏ qua (nói về quá khứ hoặc giả định)`.

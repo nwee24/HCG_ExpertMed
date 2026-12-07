@@ -30,6 +30,7 @@ class Symptom(BaseModel):
 
     id: str
     name: str
+    short_name: Optional[str] = None
     synonyms: list[str] = Field(default_factory=list)
     exclude_phrases: dict[str, list[str]] = Field(default_factory=dict)
     question: str

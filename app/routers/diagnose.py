@@ -240,6 +240,7 @@ def list_symptoms(request: Request) -> dict:
         {
             "id": sym.id,
             "name": sym.name,
+            "short_name": sym.short_name,
             "question": sym.question,
             "implies": sym.implies,
         }

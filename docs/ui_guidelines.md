@@ -1,42 +1,58 @@
 # Hướng dẫn thiết kế giao diện (UI Guidelines) — ExpertMed
 
-Tài liệu thiết kế (viết trước khi cài đặt `frontend/`) áp dụng hướng dẫn **ui-ux-pro-max**, **design-system** và **unslop**, vận hành **offline 100%** (không CDN, không thư viện JS/CSS ngoài).
+Tài liệu thiết kế (cập nhật trước khi chỉnh `frontend/`) áp dụng **ui-ux-pro-max**, **design-system**, **unslop** và các quy tắc thiết kế cơ bản (B1–B9), vận hành **offline 100%** (không CDN, không thư viện ngoài).
 
-## 1. Phong cách & Định hướng (Direction)
-- **Tinh thần:** Ứng dụng y tế sạch, dịu, đáng tin với nền lavender nhạt (`#F5F6FF`), sắc chàm (`#4F46E5`), font **Inter** nạp cục bộ (`woff2`, giấy phép OFL tại [frontend/fonts/LICENSE.txt](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/fonts/LICENSE.txt)), bộ icon nét mảnh thống nhất (`1.75px`, [frontend/icons.svg](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/icons.svg) — tự vẽ nguyên bản không phụ thuộc bên ngoài).
-- **Chống "slop" & giả mạo:** Không dùng ảnh bác sĩ/ảnh stock, không đánh giá sao/lời chứng thực giả, không đặt lịch hay "chat với bác sĩ", không sao chép logo bệnh viện có thật. Biểu tượng ExpertMed tự vẽ (ô vuông bo góc nền `--primary` với dấu cộng trắng).
+## 1. Hệ màu 60-30-10 & Token ([frontend/tokens.css](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/tokens.css))
+- **60% Trung tính:** Sáng `--bg: #F6F8FB`, `--surface: #FFFFFF`, `--surface-2: #F1F5F9`, `--border: #E2E8F0`, `--border-strong: #CBD5E1`; Chữ `--ink-900: #0F172A`, `--ink-700: #334155`, `--ink-500: #526077`. Tối `--bg: #0B1020`, `--surface: #131A2E`, `--surface-2: #1B2440`, `--border: #26314F`, `--ink-900: #F1F5F9`, `--ink-700: #CBD5E1`, `--ink-500: #94A3B8`.
+- **30% Thương hiệu xanh chàm:** Sáng `--brand-600: #4F46E5` (nút chính, chip đã chọn), `--brand-700: #3730A3` (hover, chữ nhấn), `--brand-50: #EEF2FF` (nền nhẹ hover/nhãn nhỏ). Tối: `--brand-600: #5B52EC` (nút chính đạt tương phản `5.44:1 >= 4.5:1`), `--brand-700: #A5B4FC` (chữ nhấn).
+- **10% Màu nhấn xanh ngọc (Teal):** Sáng `--teal-600: #0F766E`, `--teal-50: #F0FDFA`; Tối `--teal-600: #2DD4BF` — dùng cho dấu tích đã xác nhận, trạng thái tốt và nét ECG trong minh họa.
+- **Hero nền nhạt (bước 1):** Sáng `linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 100%)` với chữ `--ink-900` và từ nhấn `--brand-700` (KHÔNG dùng khối xanh chàm đặc để tránh "tím trên tím").
+- **Ngữ nghĩa giữ nguyên:** Đỏ `#DC2626`/`#FEF2F2`/`#991B1B` CHỈ dùng khi Red Flag kích hoạt; Hổ phách `#92400E`/`#FFFBEB` cho dấu hiệu cần đi khám sớm; Thông tin `#1E40AF`/`#EFF6FF`. Vòng `%` dùng thang `#4F46E5` (cao), `#818CF8` (trung bình), `#A5B4FC` (thấp) kèm chữ.
 
-## 2. Hệ thống Token ([frontend/tokens.css](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/tokens.css))
-- **Chế độ sáng (`:root`):** `--bg: #F5F6FF`, `--surface: #FFFFFF`, `--surface-2: #F9FAFF`, `--text: #111827`, `--text-muted: #4B5563`, `--text-subtle: #6B7280` (chỉ dùng cho chú thích `>= 14px`), `--border: #E5E7EB`, `--border-strong: #D1D5DB`, `--primary: #4F46E5`, `--primary-hover: #4338CA`, `--primary-press: #3730A3`, `--primary-50: #EEF2FF`, `--primary-100: #E0E7FF`, `--primary-200: #C7D2FE`, `--on-primary: #FFFFFF`, `--danger: #DC2626`, `--danger-bg: #FEF2F2`, `--danger-border: #FCA5A5`, `--danger-text: #991B1B`, `--warning-text: #92400E`, `--warning-bg: #FFFBEB`, `--warning-border: #FCD34D`, `--info-text: #1E40AF`, `--info-bg: #EFF6FF`, `--info-border: #BFDBFE`, `--success: #047857`, `--disabled-bg: #E5E7EB`, `--disabled-text: #6B7280`.
-- **Chế độ tối (`@media (prefers-color-scheme: dark)`):** `--bg: #0F1020`, `--surface: #1A1B30`, `--surface-2: #212341`, `--text: #F3F4F6`, `--text-muted: #C4C7DB`, `--border: #2E3050`, `--primary: #818CF8`, `--primary-btn: #554EE8` (điều chỉnh từ `#6366F1` để chữ `#FFFFFF` đạt tương phản `5.77:1 >= 4.5:1`), `--primary-50: #25274A`, `--danger: #F87171`, `--danger-bg: #2A1517`, `--danger-text: #FECACA`, `--warning-bg: #2A2210`, `--warning-text: #FCD34D`, `--info-bg: #14213D`, `--info-text: #BFDBFE`. Bỏ bóng màu ở dark mode, dùng viền `--border`.
-- **Thang mức phù hợp:** Cao `#4F46E5`, Trung bình `#818CF8`, Thấp `#A5B4FC`; luôn kèm nhãn chữ `"cao / trung bình / thấp"`.
-- **Lưới & Hình khối:** `--space-1: 4px` .. `--space-7: 48px`; bo góc thẻ `16px`, nút/ô nhập `12px`, chip `999px`, khung cảnh báo `14px`; chuyển động `150–200ms ease-out` và tắt hoàn toàn khi `prefers-reduced-motion: reduce`.
+## 2. Thang phân cấp chữ 6 cấp (Font Inter cục bộ OFL)
+1. **Cấp 1 — Tiêu đề hero:** `clamp(26px, 2.4vw, 32px)` / `40px` (`26px/34px` ở mobile), `700`, `--ink-900`. Văn bản: `"Hôm nay bạn thấy thế nào?"` (tối đa 1 dòng `>= 1024px`).
+2. **Cấp 2 — Tiêu đề thẻ:** `22px/30px`, `700`, `--ink-900` (cỡ riêng của đầu thẻ/trang bước 2–4).
+3. **Cấp 3 — Nhãn trường / Tiêu đề phụ:** `15px/22px`, `600`, `--ink-900` (chênh `7px` so với cấp 2, không phẳng).
+4. **Cấp 4 — Thân bài:** `16px/26px`, `400`, `--ink-700` (phù hợp người lớn tuổi, dễ đọc).
+5. **Cấp 5 — Chú thích:** `14px/20px`, `400`, `--ink-500`.
+6. **Cấp 6 — Overline ngắn:** `12px/16px`, `700`, viết hoa, `letter-spacing: .08em`, `--brand-700` (ví dụ `"BƯỚC 1/4"`).
+- **Số liệu & Nút:** Số `%` `28px/700` (`tabular-nums`); nút bấm `16px/600`.
 
-## 3. Kết quả tự kiểm tra tương phản ([tools/check_contrast.py](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/tools/check_contrast.py))
-- Light mode: `--text/--bg = 16.48:1`, `--text/--surface = 17.74:1`, `--text-muted/--surface = 7.56:1`, `--text-subtle/--surface = 4.83:1`, `--on-primary/--primary = 6.29:1`, `--primary/--primary-50 = 5.62:1`, `--on-primary/--danger = 4.83:1`, `--danger-text/--danger-bg = 7.60:1`, `--warning-text/--warning-bg = 6.84:1`, `--info-text/--info-bg = 8.01:1`, `--success/--surface = 5.48:1`.
-- Dark mode: `--text/--bg = 17.11:1`, `--text/--surface = 15.35:1`, `--text-muted/--surface = 10.08:1`, `--on-primary/--primary-btn (#554EE8) = 5.77:1`, `--primary/--primary-50 = 4.80:1`, `--success/--surface = 8.79:1`, `--text-subtle/--surface = 7.30:1`, `--disabled-text/--disabled-bg = 6.47:1`, `--danger-text/--danger-bg = 11.92:1`, `--warning-text/--warning-bg = 10.91:1`, `--info-text/--info-bg = 11.24:1`. **26/26 cặp PASS >= 4.5:1.**
+## 3. Bố cục theo kích thước màn hình (Mobile-first)
+- **`< 640px` (điện thoại):** Một cột toàn màn hình (`16px` padding). Hero thu nhỏ (`<= 120px`), thanh bước gọn (`"Bước n/4"` + tên bước), nút chính nằm trong thanh hành động dính đáy ngay trên disclaimer (`bottom: 48px`).
+- **`640px – 1023px` (máy tính bảng):** Một cột trung tâm tối đa `720px` (`24px` padding), lưới chip `2–3` cột (`repeat(auto-fill, minmax(180px, 1fr))`), nút `Có / Không / Không rõ` 3 cột ngang.
+- **`>= 1024px` (laptop & màn hình lớn `1440px+`):** Bỏ thanh bước dọc trái. Container tối đa `1200px` (`padding: 32px`), hai bên nền `--bg`. Thanh bước ngang gọn (`~56px`) nằm ngay dưới thanh điều hướng `56–64px`.
+  - **Bước 1:** Hero nền sáng kéo hết chiều ngang container (`max-height: 168px`). Dưới hero là lưới 2 cột (`minmax(0, 1fr) 360px`, `gap: 24px`): cột chính chứa thẻ nhập liệu (`textarea` cao `140px`, mẫu ngang 1 hàng, nút `Tiếp tục` nằm ngay dưới ô nhập để nhìn thấy trọn vẹn trong `650px` đầu ở `1366x768`), thẻ thứ hai bên dưới chứa `"Hoặc chọn từ danh sách"`. Cột phụ dính (không thanh cuộn riêng) chứa đúng 2 thẻ ngắn (`Cách hoạt động`, `Mẹo mô tả`) + 1 dòng quyền riêng tư.
+  - **Bước 2–4:** Ẩn hero, thay bằng tiêu đề trang cấp 2 + 1 dòng phụ; cột phụ giữ `"Triệu chứng đã hiểu"` và `"Khi nào cần đi khám ngay"` (trung tính).
+- **Không cuộn lồng nhau (B6):** Ngoài `textarea` và bảng quản trị `/admin`, mọi danh sách chip không dùng `overflow-y: auto`. Mỗi nhóm hiện tối đa `12` chip đầu + nút `"Xem thêm n triệu chứng"`; mọi chip cao đúng `48px`, nhãn 1 dòng cắt `…` (`short_name <= 24` ký tự, `title` hiện đầy đủ).
 
-## 4. Bố cục theo kích thước màn hình (Mobile-first)
-- **`< 640px` (điện thoại):** Giữ nguyên một cột rộng toàn màn hình (`16px` padding). Thêm thanh hành động dính đáy (`.mobile-sticky-bar`, nền `--surface`, viền trên `--border`) nằm ngay **trên** thanh disclaimer (`bottom: 48px`) để nút chính (`Tiếp tục`, `Xác nhận và bắt đầu`, `Xem kết quả ngay`) luôn sát ngón cái; `body` chừa `padding-bottom` đủ lớn để không che nội dung.
-- **`640px – 1023px` (máy tính bảng):** Một cột trung tâm tối đa `720px` (`24px` padding); danh sách chip xác nhận và chọn nhanh dùng lưới 2 cột; 3 nút `Có / Không / Không rõ` xếp 3 cột ngang; nút hành động trở về dạng luồng bình thường (không dính đáy).
-- **`1024px – 1279px` (laptop nhỏ):** Container tối đa `1120px`, padding `32px`. Thanh điều hướng trên `64px` nền `--surface` phủ toàn chiều ngang; thanh tiến trình ngang nằm trên cột chính; bên dưới là lưới 2 cột: **cột chính (`62%`)** + **cột phụ dính (`38%`)** (`Tóm tắt phiên`).
-- **`>= 1280px` (laptop / màn hình lớn):** Container tối đa `1240px`, padding `32px`, hai bên là nền `--bg`. Lưới 3 cột: **thanh bước dọc trái (`220px`)** + **cột chính giữa (`minmax(0, 1fr)`)** + **cột phụ dính phải (`340px`)**. Văn bản dài trong cột chính giới hạn `<= 70ch`. Chân trang disclaimer trả về cuối nội dung (không dính đè) với câu bổ sung về quyền riêng tư.
-- **Trang quản trị (`/admin`):** Trên `>= 1024px`, container tối đa `1400px`, thanh công cụ lọc/tìm/Validate/Sandbox/Duyệt nhóm xếp một hàng, bảng đủ 8 cột có `thead th` dính khi cuộn, bấm dòng để mở ngăn kéo chi tiết bên phải (`440px`). Dưới `1024px`, bảng cuộn ngang trong `.table-scroll` và ngăn kéo mở toàn màn hình.
+## 4. Không khí y tế & Minh họa gốc ([frontend/icons.svg](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/frontend/icons.svg))
+- **Minh họa gốc SVG (`#illus-hero-medical`, `#illus-medical-empty`, `#illus-medical-badge`):** Hình họa flat nhiều lớp với bác sĩ tưởng tượng áo blouse trắng, ống nghe xanh ngọc, bảng ghi chú có dấu tích và trái tim ECG trên nền dấu cộng/ECG mờ (`<= 8%` độ mờ).
+- **Cách thay ảnh hero bằng ảnh riêng của người dùng:** Đặt tệp ảnh có giấy phép hợp lệ vào `frontend/images/` (ví dụ `frontend/images/hero-medical.png`), sau đó thay phần tử `<svg class="hero-illustration">...</svg>` trong `frontend/index.html` bằng một dòng `<img class="hero-illustration" src="/static/images/hero-medical.png" alt="Minh họa chăm sóc sức khỏe" />`. **Lưu ý:** Không sử dụng ảnh chân dung bác sĩ thật, đánh giá sao hay giao diện "chat với bác sĩ" khiến người dùng hiểu lầm có bác sĩ thật đang tư vấn trực tiếp.
+- **Tham khảo bố cục các hệ thống sàng lọc triệu chứng (NHS 111 online, Ada, Infermedica, healthdirect):**
+  1. Đưa nhiệm vụ chính (ô mô tả hoặc câu hỏi hiện tại) lên nửa trên màn hình ngay đầu phiên, không đẩy xuống dưới banner lớn.
+  2. Tách bạch cảnh báo khẩn cấp (`999`/`115`) ở trên cùng với nền tương phản cao, chỉ hiện khi thật sự kích hoạt.
+  3. Dùng một tiến trình tuyến tính ngắn (mỗi màn hình một câu hỏi hoặc một nhóm lựa chọn đồng đều) thay vì nhồi quá nhiều cột phụ.
+  4. Cỡ chữ câu hỏi/kết quả đứng đầu lớn và dứt khoát hơn hẳn nhãn phụ để mắt định hướng tức thì.
+  5. Nút lựa chọn/triệu chứng có kích thước đồng nhất, cắt nhãn gọn kèm giải thích ngắn để tránh lưới lệch hàng.
 
-## 5. Thành phần, Trạng thái & Chế độ Sáng/Tối
-- **Thanh điều hướng & chuyển giao diện:** Chiều cao `64px` trên laptop; hỗ trợ chọn **Sáng / Tối / Tự động** qua `[data-theme]` trên `<html>` (lưu `localStorage` trong `try/catch`, mặc định theo hệ thống).
-- **Thanh cố định / Chân trang:** Trên điện thoại thanh disclaimer cố định đáy `48px`; trên `>= 1024px` nằm cuối nội dung nền `--surface-2`.
-- **Trạng thái đầy đủ & An toàn:** Skeleton khi tải; banner lỗi tiếng Việt rõ hướng xử lý kèm nút đóng; thẻ trống thân thiện; phím tắt Bước 3 (`1` = Có, `2` = Không, `3` = Không rõ); `aria-live="assertive"` cho Red Flag và `aria-live="polite"` cho hỏi đáp/kết quả; liên kết `"Bỏ qua tới nội dung chính"` đầu trang.
-- **Cảnh báo 3 mức:** (1) Đỏ ĐÃ KÍCH HOẠT (`6px` viền trái, nút `Gọi 115`, luôn đặt ở đầu cột chính và không đặt ở cột phụ), (2) Hổ phách `"Nên đi khám sớm nếu:"`, (3) Xám trung tính thu gọn `"Gọi 115 nếu xuất hiện:"` (không nút gọi, không màu đỏ) & `"Nhóm cần thận trọng hơn"`.
-
-## 6. Checklist tự phê bình (Mục 9)
-*(Không có trình duyệt kết nối Chrome DevTools — thiếu `DevToolsActivePort` — nên chưa thể chụp ảnh kiểm chứng trực quan tại `docs/screenshots/` cho 390/768/1024/1280/1440/1920px; toàn bộ quy tắc bố cục, tương phản, vùng chạm, an toàn mã và route đã được kiểm chứng bằng `tools/check_contrast.py`, `pytest` và rà soát trực tiếp CSS/HTML/JS.)*
-- [x] `1280px` & `1440px` / `1920px`: container giới hạn `1240px` (admin `1400px`), lưới 3 cột `220px | minmax(0, 1fr) | 340px`, hai bên nền `--bg`, cột phụ `position: sticky` cuộn riêng (`overflow-y: auto`), không cuộn ngang theo quy tắc CSS.
-- [x] `1024px`: lưới 2 cột `62fr | 38fr` (`max-width: 1120px`, `padding: 32px`), thanh bước ngang trên cột chính, không chen chúc theo quy tắc CSS.
-- [x] `768px` (`640–1023px`): một cột tối đa `720px`, `.chips-grid` 2 cột, `.answer-grid` 3 cột.
-- [x] `390px` (`< 640px`): giữ 1 cột gọn, thanh `.mobile-sticky-bar` dính ngay trên `.bottom-disclaimer` (`bottom: 48px`), `body` có `padding-bottom: 138px` tránh che nội dung.
-- [x] Phân cấp thị giác: Red Flag (`6px` viền đỏ, chỉ đầu cột chính) > bệnh hạng #1 (`96px` vòng % trên laptop, hai khối cảnh báo cạnh nhau) > bệnh #2/#3 (lưới 2 cột) > cột phụ trung tính không tranh chú ý.
-- [x] Mỗi màn hình tối đa 1 nút `.btn-primary`; khoảng cách theo lưới `--space-1..--space-7` (`4/8px`); vùng chạm `>= 48px` trên điện thoại (`52px`/`56px`) và `>= 44px` trên laptop (`44px–60px`).
-- [x] Focus & thứ tự Tab: có `.skip-link` `"Bỏ qua tới nội dung chính"`, thứ tự DOM `site-header -> stepper -> mainContent -> summarySidebar -> bottom-disclaimer`, phím tắt Bước 3 (`1`/`2`/`3`), `:focus-visible` `3px` + `2px` offset.
-- [x] In PDF gọn: `@media print` ẩn `.site-header`, `.stepper`, `.summary-sidebar`, `.mobile-sticky-bar`, `.no-print`; giữ cảnh báo, kết quả và disclaimer.
-- [x] Chế độ Sáng / Tối / Tự động (`tokens.css` + `theme.js`, `26/26` cặp PASS >= 4.5:1); `0` `innerHTML`, không chữ thô tiếng Anh, `lang="vi"`.
+## 5. Kết quả kiểm tra tương phản ([tools/check_contrast.py](file:///e:/CaNhan/VoNhatHuy_Namba/HECHUYENGIA/ExpertMed/tools/check_contrast.py)) & Kiểm định thực tế
+- **Tương phản WCAG AA (`>= 4.5:1`):** **29/29 cặp PASS** ở cả chế độ sáng (`--ink-900/--bg = 16.78:1`, `--ink-700/--surface = 10.35:1`, `--ink-500/--surface = 6.37:1`, `--on-brand/--brand-600 = 6.29:1`, `--teal-600/--teal-50 = 5.25:1`) và chế độ tối (`--ink-900/--bg = 17.28:1`, `--on-brand/#5B52EC = 5.44:1`, `#A5B4FC/#1E2547 = 7.47:1`, `#2DD4BF/--surface = 9.29:1`).
+- **7 số đo thực tế bằng Microsoft Edge headless (vòng 3, ảnh lưu tại `docs/screenshots/`):**
+  1. **Số dòng tiêu đề hero:** `1` dòng ở `768`, `1024`, `1366`, `1440`, `1920px` (cao `121–128px <= 168px`); `2` dòng ở `390px` (cao `161px`).
+  2. **Vị trí `#symptomText` & `#btnContinue` (Bước 1):** Ở `1366x768` và `1440x900`: `textarea` (`top: 326px, bottom: 466px`), nút `"Tiếp tục"` (`top: 577px, bottom: 625px <= 650px`) — nằm trọn trong `650px` đầu, không cần cuộn.
+  3. **Khung cuộn lồng nhau (trừ `textarea` & bảng admin):** `0` ở `768–1920px` (sáng & tối); ở `390px` chỉ còn thanh tab nhóm cuộn ngang `scroll-snap` (`overflow-x: auto` kèm bóng mờ mép phải), `0` khung cuộn dọc lồng nhau.
+  4. **Chiều cao chip & số hàng tab nhóm:** mọi chip triệu chứng cao đúng `48px` (`chipHeightsUnique = [48]`), số hàng tab nhóm = `1` trên mọi độ rộng.
+  5. **Số cỡ chữ đang dùng:** `7` cỡ ở Bước 1 (`12, 14, 15, 16, 18, 22, 32px`), `6` cỡ ở Bước 2–3, `8` cỡ ở Bước 4 (`12, 14, 15, 16, 18, 22, 24, 28px`) — đều `<= 8` cỡ.
+  6. **Cuộn ngang trang:** `False` (`scrollWidth == innerWidth`) ở toàn bộ 390, 768, 1024, 1366, 1440, 1920px (cả sáng & tối).
+  7. **Vùng trống:** Đã bỏ thanh bước dọc; hero trải ngang 2 cột; không còn cột trống vô nghĩa hay thanh cuộn riêng ở cột phụ.
+- **Đối chiếu quy tắc B1–B9:**
+  - `B1` (Đạt): Mỗi màn hình 1 điểm nhấn & 1 nút `.btn-primary`; các cấp chữ chênh rõ cỡ/đậm/màu (`32 -> 22 -> 15/600 -> 16/400 -> 14 -> 12/700`).
+  - `B2` (Đạt): Hero 1 dòng ở `>= 768px`, 2 dòng ở `390px`.
+  - `B3` (Đạt): Lưới 8px, `.chips-grid` CSS Grid ô `48px` đồng đều, `.confirm-grid` 2 cột đồng đều.
+  - `B4` (Đạt): Nhóm liên quan gom chung thẻ (`padding: 20–24px`), khoảng cách giữa thẻ/nhóm `>= 24px`.
+  - `B5` (Đạt): Hệ màu 60-30-10 (`#F6F8FB` trung tính, `#4F46E5` thương hiệu, `#0F766E` teal nhấn), hero nền sáng.
+  - `B6` (Đạt): Bỏ khung cuộn dọc trong bộ chọn triệu chứng & cột phụ; dùng `"Xem thêm n triệu chứng"` sau `12` chip.
+  - `B7` (Đạt): Bỏ cột bước dọc trống; cột phụ gọn 2 thẻ + 1 dòng chú thích.
+  - `B8` (Đạt): Ở `1366x768` & `1440x900`, `btnContinue` kết thúc tại `y = 625px <= 650px`.
+  - `B9` (Đạt): `29/29` cặp `>= 4.5:1`, vùng chạm `>= 44px` (`>= 48px` trên mobile), trạng thái luôn kèm icon + nhãn chữ.

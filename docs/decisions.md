@@ -64,6 +64,11 @@
     - Vấn đề: Cần giữ một nguồn quản lý `data-theme` (`Sáng`/`Tối`/`Tự động`) giữa trang người dùng và trang quản trị, mở được `"Cách hoạt động"` ở mọi bước 1–4, và giữ bảng `/admin` gọn khi bổ sung đủ 8 cột.
     - Quyết định & lý do: Tách `frontend/theme.js` (`localStorage` bọc `try/catch`, mặc định theo hệ thống) nạp cho cả 2 trang; dùng `<dialog id="howItWorksDialog">` cho `"Cách hoạt động"`; chuyển thao tác duyệt/xóa từng luật vào ngăn kéo bên phải (`#ruleDrawer`) thay vì nhồi nút vào ô bảng.
 
+17. **Bổ sung `short_name` vào schema `Symptom` và `/api/symptoms` + chọn màu nút tối `#5B52EC`**:
+    - Vấn đề: Frontend cần hiển thị `short_name` (`<= 24` ký tự) từ `knowledge/symptoms.json` để chip cao đồng đều `48px`, trong khi `Symptom` và `/api/symptoms` chưa trả trường này; đồng thời chữ `#FFFFFF` trên `#6366F1` ở chế độ tối chỉ đạt `4.47:1` (dưới ngưỡng `4.5:1`).
+    - Quyết định & lý do: Thêm trường tùy chọn `short_name: Optional[str] = None` vào `Symptom` và trả kèm trong `GET /api/symptoms` (tương thích ngược hoàn toàn); dùng `#5B52EC` (`5.44:1`) cho nền nút chính chế độ tối để đạt WCAG AA >= `4.5:1`.
+
+
 
 
 

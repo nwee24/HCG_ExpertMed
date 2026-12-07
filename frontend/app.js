@@ -1,5 +1,6 @@
 (() => {
   const MAX_SELECTED_SYMPTOMS = 50;
+  const INITIAL_GROUP_LIMIT = 12;
   const SVG_NS = "http://www.w3.org/2000/svg";
 
   const GROUP_ICONS = {
@@ -13,14 +14,14 @@
   let allSymptoms = [];
   let allGroups = [];
   let activeGroupFilter = "all";
+  let expandedGroups = new Set();
+  let searchExpanded = false;
   let selectedIds = new Set();
   let pendingConfirmed = {};
   let currentSessionId = null;
   let currentQuestionSymptomId = null;
   let activeStep = 1;
-  let maxReachedStep = 1;
   let isLoadingRequest = false;
-  let answeredHistory = [];
   let latestResultData = null;
 
   const heroCard = document.getElementById("heroCard");
@@ -58,6 +59,9 @@
 
   const symptomTextEl = document.getElementById("symptomText");
   const charCounterEl = document.getElementById("charCounter");
+  const selectedTray = document.getElementById("selectedTray");
+  const selectedTrayTitle = document.getElementById("selectedTrayTitle");
+  const selectedTrayList = document.getElementById("selectedTrayList");
   const symptomSearchEl = document.getElementById("symptomSearch");
   const groupTabsEl = document.getElementById("groupTabs");
   const symptomPickerEl = document.getElementById("symptomPicker");
@@ -129,10 +133,10 @@
     }
     const lower = rawDetail.toLowerCase();
     if (lower.includes("not found") || lower.includes("hết hạn")) {
-      return "Phiên làm việc đã hết hạn hoặc không tồn tại. Vui lòng quay lại bước mô tả triệu chứng để bắt đầu phiên mới.";
+      return "Phiên làm việc đã hết hạn hoặc không tồn tại. Vui lòng quay lại bước mô tả để bắt đầu mới.";
     }
     if (lower.includes("failed to fetch") || lower.includes("network")) {
-      return "Không kết nối được tới máy chủ. Vui lòng kiểm tra xem máy chủ đã chạy chưa và thử lại.";
+      return "Không kết nối được tới máy chủ. Vui lòng kiểm tra máy chủ và thử lại.";
     }
     if (lower === "internal server error") {
       return "Máy chủ gặp sự cố tạm thời, vui lòng thử lại sau ít phút.";
@@ -167,17 +171,22 @@
     btnContinue.disabled = isLoadingRequest || (!text.trim() && selectedIds.size === 0);
   }
 
+  function getSymptomById(symId) {
+    return allSymptoms.find((s) => s.id === symId) || null;
+  }
+
   function getSymptomName(symId) {
-    const found = allSymptoms.find((s) => s.id === symId);
+    const found = getSymptomById(symId);
     return found ? found.name : symId;
+  }
+
+  function getSymptomShortName(sym) {
+    return sym.short_name || sym.name;
   }
 
   function makeSidebarCard(titleText, iconId) {
     const card = createEl("section", null, "sidebar-card");
-    const head = createEl("div", null, "sidebar-row");
-    head.style.marginBottom = "10px";
-    head.style.fontWeight = "700";
-    head.style.fontSize = "15px";
+    const head = createEl("div", null, "sidebar-head");
     head.appendChild(createSpriteIcon(iconId));
     head.appendChild(createEl("span", titleText));
     card.appendChild(head);
@@ -189,12 +198,12 @@
     clearChildren(sidebarContent);
 
     if (activeStep === 1) {
-      const howCard = makeSidebarCard("Cách hệ thống hoạt động", "book-open");
+      const howCard = makeSidebarCard("Cách hoạt động", "book-open");
       const ulHow = createEl("ul", null, "sidebar-list");
       [
-        ["stethoscope", "1. Bạn mô tả triệu chứng tự nhiên hoặc chọn từ danh sách."],
-        ["help-circle", "2. Hệ thống hiểu ý, cho bạn kiểm tra lại và hỏi thêm nếu cần."],
-        ["heart-pulse", "3. Đưa ra gợi ý tham khảo kèm hướng chăm sóc an toàn."],
+        ["stethoscope", "Bạn mô tả triệu chứng hoặc chọn nhanh bên cạnh."],
+        ["help-circle", "Hệ thống kiểm tra lại và hỏi thêm nếu cần."],
+        ["heart-pulse", "Đưa ra gợi ý tham khảo kèm dấu hiệu cần lưu ý."],
       ].forEach(([ico, txt]) => {
         const li = createEl("li", null, "sidebar-row");
         li.appendChild(createSpriteIcon(ico));
@@ -204,12 +213,12 @@
       howCard.appendChild(ulHow);
       sidebarContent.appendChild(howCard);
 
-      const tipsCard = makeSidebarCard("Mẹo mô tả tốt", "info");
+      const tipsCard = makeSidebarCard("Mẹo mô tả", "info");
       const ulTips = createEl("ul", null, "sidebar-list");
       [
-        "Nói rõ triệu chứng bắt đầu từ khi nào (hôm nay hay vài ngày).",
-        "Cho biết có sốt hay không và khoảng bao nhiêu độ.",
-        "Nêu rõ vị trí đau hoặc khó chịu (ngực, bụng, đầu, họng...).",
+        "Nêu rõ triệu chứng bắt đầu từ bao lâu.",
+        "Cho biết có sốt hay không, khoảng mấy độ.",
+        "Chỉ rõ vùng đau hoặc khó chịu (ngực, bụng, đầu...).",
       ].forEach((tip) => {
         const li = createEl("li", null, "sidebar-row");
         li.appendChild(createSpriteIcon("check"));
@@ -219,19 +228,17 @@
       tipsCard.appendChild(ulTips);
       sidebarContent.appendChild(tipsCard);
 
-      const privCard = makeSidebarCard("Quyền riêng tư", "shield");
-      privCard.appendChild(
-        createEl(
-          "p",
-          "Nội dung bạn nhập chỉ giữ tạm trong bộ nhớ phiên hiện tại và không lưu trữ thành hồ sơ cá nhân.",
-          "caption"
-        )
+      const privNote = createEl(
+        "p",
+        "Quyền riêng tư: dữ liệu chỉ giữ tạm trong phiên, không lưu lại.",
+        "caption"
       );
-      sidebarContent.appendChild(privCard);
+      privNote.style.margin = "8px 4px 0";
+      sidebarContent.appendChild(privNote);
       return;
     }
 
-    // Bước 2 - 4: Tóm tắt phiên trực tiếp từ trạng thái trang (không gọi thêm API)
+    // Bước 2–4: đúng 2 thẻ gọn (Triệu chứng đã hiểu + Khi nào cần đi khám ngay)
     const symCard = makeSidebarCard("Triệu chứng đã hiểu", "check");
     const entries = Object.entries(pendingConfirmed || {});
     if (entries.length === 0) {
@@ -241,6 +248,8 @@
     } else {
       const pills = createEl("div", null, "sidebar-chips");
       entries.forEach(([sid, cfVal]) => {
+        const sym = getSymptomById(sid);
+        const labelBase = sym ? getSymptomShortName(sym) : sid;
         const isNeg = cfVal < 0;
         const isUncert = cfVal > 0 && cfVal < 1;
         const cls = isNeg
@@ -249,34 +258,13 @@
           ? "sidebar-pill is-uncertain"
           : "sidebar-pill";
         const suffix = isNeg ? " (Không)" : isUncert ? " (50%)" : "";
-        pills.appendChild(createEl("span", `${getSymptomName(sid)}${suffix}`, cls));
+        const pill = createEl("span", `${labelBase}${suffix}`, cls);
+        if (sym) pill.title = sym.name;
+        pills.appendChild(pill);
       });
       symCard.appendChild(pills);
     }
     sidebarContent.appendChild(symCard);
-
-    const ansCard = makeSidebarCard(`Đã trả lời: ${answeredHistory.length} câu`, "help-circle");
-    if (answeredHistory.length === 0) {
-      ansCard.appendChild(
-        createEl("p", "Chưa có câu trả lời làm rõ nào.", "caption")
-      );
-    } else {
-      const ulAns = createEl("ul", null, "sidebar-list");
-      answeredHistory.forEach((item) => {
-        const li = createEl("li", null, "sidebar-row");
-        const label =
-          item.answer === "yes"
-            ? "Có"
-            : item.answer === "no"
-            ? "Không"
-            : "Không rõ";
-        li.appendChild(createSpriteIcon(item.answer === "yes" ? "check" : item.answer === "no" ? "x" : "help-circle"));
-        li.appendChild(createEl("span", `${getSymptomName(item.symptom_id)}: ${label}`));
-        ulAns.appendChild(li);
-      });
-      ansCard.appendChild(ulAns);
-    }
-    sidebarContent.appendChild(ansCard);
 
     const watchCard = makeSidebarCard("Khi nào cần đi khám ngay", "clock");
     const urgentTips = [];
@@ -292,7 +280,7 @@
     if (urgentTips.length === 0) {
       urgentTips.push(
         "Triệu chứng nặng dần hoặc không đỡ sau vài ngày.",
-        "Sốt cao kéo dài, khó thở, đau ngực hoặc lú lẫn bất thường."
+        "Sốt cao kéo dài, khó thở, đau ngực hoặc lú lẫn."
       );
     }
     const ulWatch = createEl("ul", null, "sidebar-list");
@@ -304,61 +292,14 @@
     });
     watchCard.appendChild(ulWatch);
     sidebarContent.appendChild(watchCard);
-
-    if (activeStep === 4) {
-      const riskItems = [];
-      if (latestResultData && Array.isArray(latestResultData.explanation)) {
-        latestResultData.explanation.forEach((exp) => {
-          (exp.risk_groups || []).forEach((rg) => {
-            if (!riskItems.includes(rg)) riskItems.push(rg);
-          });
-        });
-      }
-      const riskCard = makeSidebarCard("Nhóm cần thận trọng hơn", "shield");
-      if (riskItems.length === 0) {
-        riskCard.appendChild(
-          createEl(
-            "p",
-            "Trẻ nhỏ, người cao tuổi, phụ nữ mang thai hoặc người có bệnh nền nên đi khám sớm.",
-            "caption"
-          )
-        );
-      } else {
-        const ulRisk = createEl("ul", null, "sidebar-list");
-        riskItems.slice(0, 4).forEach((rg) => {
-          const li = createEl("li", null, "sidebar-row");
-          li.appendChild(createSpriteIcon("info"));
-          li.appendChild(createEl("span", rg));
-          ulRisk.appendChild(li);
-        });
-        riskCard.appendChild(ulRisk);
-      }
-      const neutralCall = createEl("a", null, "btn btn-outline");
-      neutralCall.href = "tel:115";
-      neutralCall.style.width = "100%";
-      neutralCall.style.marginTop = "12px";
-      neutralCall.appendChild(createSpriteIcon("phone"));
-      neutralCall.appendChild(createEl("span", "Đường dây cấp cứu 115"));
-      riskCard.appendChild(neutralCall);
-      sidebarContent.appendChild(riskCard);
-    }
   }
 
   function setActiveStep(stepNumber) {
     activeStep = stepNumber;
-    if (stepNumber > maxReachedStep) {
-      maxReachedStep = stepNumber;
-    }
-
-    const stepNames = [
-      "Mô tả triệu chứng",
-      "Xác nhận triệu chứng",
-      "Hỏi đáp làm rõ",
-      "Kết quả tham khảo",
-    ];
+    const stepNames = ["Mô tả", "Xác nhận", "Hỏi đáp", "Kết quả"];
     mobileStepLabel.textContent = `Bước ${stepNumber}/4: ${stepNames[stepNumber - 1]}`;
     mobileStepCount.textContent = `${stepNumber}/4`;
-    heroCard.classList.toggle("is-compact", stepNumber > 1);
+    heroCard.classList.toggle("hidden", stepNumber > 1);
 
     stepNodes.forEach((node, idx) => {
       const n = idx + 1;
@@ -402,14 +343,57 @@
     return map;
   }
 
+  function renderSelectedTray() {
+    clearChildren(selectedTrayList);
+    if (selectedIds.size === 0) {
+      selectedTray.classList.add("hidden");
+      return;
+    }
+    selectedTray.classList.remove("hidden");
+    selectedTrayTitle.textContent = `Đã chọn (${selectedIds.size})`;
+    selectedIds.forEach((sid) => {
+      const sym = getSymptomById(sid);
+      const label = sym ? getSymptomShortName(sym) : sid;
+      const pill = createEl("span", null, "selected-pill");
+      if (sym) pill.title = sym.name;
+      pill.appendChild(createSpriteIcon("check", "icon icon-check"));
+      pill.appendChild(createEl("span", label));
+
+      const btnRemove = createEl("button", null, "chip-mini-btn");
+      btnRemove.type = "button";
+      btnRemove.style.minWidth = "32px";
+      btnRemove.style.minHeight = "32px";
+      btnRemove.style.padding = "0 6px";
+      btnRemove.setAttribute("aria-label", `Bỏ chọn ${sym ? sym.name : sid}`);
+      btnRemove.appendChild(createSpriteIcon("x"));
+      btnRemove.addEventListener("click", () => {
+        selectedIds.delete(sid);
+        renderSelectedTray();
+        renderSymptomPicker();
+        updateStep1Controls();
+      });
+      pill.appendChild(btnRemove);
+      selectedTrayList.appendChild(pill);
+    });
+  }
+
   function renderGroupTabs() {
     clearChildren(groupTabsEl);
-    const tabs = [{ id: "all", label: "Tất cả" }].concat(
-      allGroups.map((g) => ({
-        id: g.group_id,
-        label: g.group_name.replace("Nhóm bệnh ", ""),
-      }))
+    const symGroups = buildSymptomGroupLookup();
+
+    const tabs = [{ id: "all", label: "Tất cả", count: allSymptoms.length }].concat(
+      allGroups.map((g) => {
+        const count = allSymptoms.filter(
+          (s) => symGroups[s.id] && symGroups[s.id].has(g.group_id)
+        ).length;
+        return {
+          id: g.group_id,
+          label: g.group_name.replace("Nhóm bệnh ", ""),
+          count,
+        };
+      })
     );
+
     tabs.forEach((tab) => {
       const btn = createEl(
         "button",
@@ -420,7 +404,7 @@
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(activeGroupFilter === tab.id));
       btn.appendChild(createSpriteIcon(GROUP_ICONS[tab.id] || "stethoscope"));
-      btn.appendChild(createEl("span", tab.label));
+      btn.appendChild(createEl("span", `${tab.label} ${tab.count}`));
       btn.addEventListener("click", () => {
         activeGroupFilter = tab.id;
         renderGroupTabs();
@@ -430,55 +414,140 @@
     });
   }
 
+  function createUniformSymptomChip(sym) {
+    const isSelected = selectedIds.has(sym.id);
+    const chip = createEl("button", null, "chip" + (isSelected ? " is-selected" : ""));
+    chip.type = "button";
+    chip.title = sym.name;
+    chip.setAttribute("aria-pressed", String(isSelected));
+    if (isSelected) {
+      chip.appendChild(createSpriteIcon("check"));
+    }
+    chip.appendChild(createEl("span", getSymptomShortName(sym), "chip-text"));
+    chip.addEventListener("click", () => {
+      if (selectedIds.has(sym.id)) {
+        selectedIds.delete(sym.id);
+      } else {
+        if (selectedIds.size >= MAX_SELECTED_SYMPTOMS) {
+          showError(`Bạn chỉ chọn được tối đa ${MAX_SELECTED_SYMPTOMS} triệu chứng.`);
+          return;
+        }
+        selectedIds.add(sym.id);
+      }
+      showError("");
+      renderSelectedTray();
+      renderSymptomPicker();
+      updateStep1Controls();
+    });
+    return chip;
+  }
+
+  function renderChipSection(titleText, list, groupKey, isExpanded, onToggleExpand) {
+    if (!list || list.length === 0) return;
+    const sec = createEl("div", null, "symptom-group-block");
+    if (titleText) {
+      sec.appendChild(createEl("h3", `${titleText} (${list.length})`, "group-heading"));
+    }
+    const visible = isExpanded ? list : list.slice(0, INITIAL_GROUP_LIMIT);
+    const grid = createEl("div", null, "chips-grid");
+    visible.forEach((sym) => grid.appendChild(createUniformSymptomChip(sym)));
+    sec.appendChild(grid);
+
+    if (list.length > INITIAL_GROUP_LIMIT && !isExpanded) {
+      const rem = list.length - INITIAL_GROUP_LIMIT;
+      const btnMore = createEl("button", `Xem thêm ${rem} triệu chứng`, "btn btn-outline btn-sm show-more-btn");
+      btnMore.type = "button";
+      btnMore.addEventListener("click", onToggleExpand);
+      sec.appendChild(btnMore);
+    }
+    symptomPickerEl.appendChild(sec);
+  }
+
   function renderSymptomPicker() {
     clearChildren(symptomPickerEl);
     const q = symptomSearchEl.value.trim().toLowerCase();
     const symGroups = buildSymptomGroupLookup();
 
-    const filtered = allSymptoms.filter((s) => {
-      const matchesText =
-        !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
-      const matchesGroup =
-        activeGroupFilter === "all" ||
-        (symGroups[s.id] && symGroups[s.id].has(activeGroupFilter));
-      return matchesText && matchesGroup;
-    });
-
-    if (filtered.length === 0) {
-      symptomPickerEl.appendChild(
-        createEl("p", "Không tìm thấy triệu chứng khớp từ khóa. Bạn có thể mô tả trực tiếp ở ô phía trên.", "caption")
-      );
+    // Khi gõ tìm: lọc toàn bộ danh sách, không phân nhóm
+    if (q) {
+      const matches = allSymptoms.filter((s) => {
+        const shortN = (s.short_name || "").toLowerCase();
+        return (
+          s.name.toLowerCase().includes(q) ||
+          shortN.includes(q) ||
+          s.id.toLowerCase().includes(q)
+        );
+      });
+      if (matches.length === 0) {
+        const emptyBox = createEl("div", null, "card-subtle");
+        emptyBox.style.display = "flex";
+        emptyBox.style.alignItems = "center";
+        emptyBox.style.gap = "14px";
+        const svg = document.createElementNS(SVG_NS, "svg");
+        svg.setAttribute("viewBox", "0 0 96 96");
+        svg.style.width = "64px";
+        svg.style.height = "64px";
+        svg.style.flexShrink = "0";
+        svg.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS(SVG_NS, "use");
+        use.setAttribute("href", "/static/icons.svg#illus-medical-empty");
+        svg.appendChild(use);
+        emptyBox.appendChild(svg);
+        emptyBox.appendChild(
+          createEl(
+            "p",
+            "Không tìm thấy triệu chứng khớp từ khóa. Bạn có thể mô tả trực tiếp ở ô phía trên.",
+            "caption"
+          )
+        );
+        symptomPickerEl.appendChild(emptyBox);
+        return;
+      }
+      renderChipSection(`Kết quả tìm kiếm`, matches, "search", searchExpanded, () => {
+        searchExpanded = true;
+        renderSymptomPicker();
+      });
       return;
     }
 
-    const grid = createEl("div", null, "chips-grid");
-    grid.style.marginTop = "0";
-    filtered.forEach((sym) => {
-      const isSelected = selectedIds.has(sym.id);
-      const chip = createEl("button", null, "chip" + (isSelected ? " is-selected" : ""));
-      chip.type = "button";
-      chip.setAttribute("aria-pressed", String(isSelected));
-      if (isSelected) {
-        chip.appendChild(createSpriteIcon("check"));
-      }
-      chip.appendChild(createEl("span", sym.name));
-      chip.addEventListener("click", () => {
-        if (selectedIds.has(sym.id)) {
-          selectedIds.delete(sym.id);
-        } else {
-          if (selectedIds.size >= MAX_SELECTED_SYMPTOMS) {
-            showError(`Bạn chỉ chọn được tối đa ${MAX_SELECTED_SYMPTOMS} triệu chứng.`);
-            return;
-          }
-          selectedIds.add(sym.id);
+    const groupsToShow =
+      activeGroupFilter === "all"
+        ? allGroups
+        : allGroups.filter((g) => g.group_id === activeGroupFilter);
+
+    const renderedIds = new Set();
+    groupsToShow.forEach((g) => {
+      const list = allSymptoms.filter(
+        (s) => symGroups[s.id] && symGroups[s.id].has(g.group_id)
+      );
+      list.forEach((s) => renderedIds.add(s.id));
+      renderChipSection(
+        g.group_name.replace("Nhóm bệnh ", ""),
+        list,
+        g.group_id,
+        expandedGroups.has(g.group_id),
+        () => {
+          expandedGroups.add(g.group_id);
+          renderSymptomPicker();
         }
-        showError("");
-        renderSymptomPicker();
-        updateStep1Controls();
-      });
-      grid.appendChild(chip);
+      );
     });
-    symptomPickerEl.appendChild(grid);
+
+    if (activeGroupFilter === "all") {
+      const otherList = allSymptoms.filter((s) => !renderedIds.has(s.id));
+      if (otherList.length > 0) {
+        renderChipSection(
+          "Dấu hiệu chung & cấp cứu",
+          otherList,
+          "other",
+          expandedGroups.has("other"),
+          () => {
+            expandedGroups.add("other");
+            renderSymptomPicker();
+          }
+        );
+      }
+    }
   }
 
   async function loadInitialCatalog() {
@@ -492,6 +561,7 @@
       allSymptoms = dSym.symptoms || [];
       allGroups = dGrp.groups || [];
       renderGroupTabs();
+      renderSelectedTray();
       renderSymptomPicker();
       renderSidebar();
     } catch (_err) {
@@ -542,6 +612,26 @@
     });
   }
 
+  function buildConfirmCard(nameText, badgeLabel, badgeClass, badgeIcon, cardClass, actionLabel, onAction) {
+    const card = createEl("div", null, "chip-status" + (cardClass ? ` ${cardClass}` : ""));
+    const info = createEl("div", null, "chip-status-info");
+    info.appendChild(createEl("span", nameText, "chip-status-name"));
+
+    const pill = createEl("span", null, `status-pill ${badgeClass}`);
+    if (badgeIcon) pill.appendChild(createSpriteIcon(badgeIcon));
+    pill.appendChild(createEl("span", badgeLabel));
+    info.appendChild(pill);
+    card.appendChild(info);
+
+    if (actionLabel && onAction) {
+      const btn = createEl("button", actionLabel, "chip-mini-btn");
+      btn.type = "button";
+      btn.addEventListener("click", onAction);
+      card.appendChild(btn);
+    }
+    return card;
+  }
+
   function renderStep2Confirmation(data) {
     pendingConfirmed = { ...(data.confirmed_symptoms || {}) };
     renderRedFlags(data.red_flags || []);
@@ -581,7 +671,7 @@
         confirmChipsContainer.appendChild(
           createEl(
             "p",
-            "Chưa ghi nhận triệu chứng chắc chắn nào. Bạn có thể bấm Quay lại chỉnh sửa để mô tả rõ hơn hoặc chọn gợi ý bên dưới.",
+            "Chưa ghi nhận triệu chứng chắc chắn nào. Hãy bấm Quay lại để bổ sung hoặc chọn gợi ý bên dưới.",
             "caption"
           )
         );
@@ -589,50 +679,41 @@
         confirmedEntries.forEach(([symId, cfVal]) => {
           const isNeg = cfVal < 0;
           const isUncert = cfVal > 0 && cfVal < 1;
-          const chip = createEl(
-            "div",
-            null,
-            "chip-status" + (isUncert ? " is-uncertain" : "")
+          const badgeLabel = isNeg ? "Phủ định" : isUncert ? "Không chắc (50%)" : "Chắc chắn";
+          const badgeClass = isNeg ? "is-negative" : isUncert ? "is-uncertain" : "is-certain";
+          const badgeIcon = isNeg ? "x" : isUncert ? "clock" : "check";
+          confirmChipsContainer.appendChild(
+            buildConfirmCard(
+              getSymptomName(symId),
+              badgeLabel,
+              badgeClass,
+              badgeIcon,
+              "",
+              "Bỏ",
+              () => {
+                delete pendingConfirmed[symId];
+                drawChips();
+                renderSidebar();
+              }
+            )
           );
-          const leftPart = createEl("div", null, "chip-status-main");
-          leftPart.appendChild(
-            createSpriteIcon(isNeg ? "x" : isUncert ? "clock" : "check")
-          );
-          const statusText = isNeg
-            ? "Không có"
-            : isUncert
-            ? "Không chắc (50%)"
-            : "Có";
-          leftPart.appendChild(
-            createEl("span", `${getSymptomName(symId)} — ${statusText}`)
-          );
-          chip.appendChild(leftPart);
-
-          const btnRemove = createEl("button", null, "chip-mini-btn");
-          btnRemove.type = "button";
-          btnRemove.appendChild(createSpriteIcon("x"));
-          btnRemove.appendChild(createEl("span", "Bỏ"));
-          btnRemove.addEventListener("click", () => {
-            delete pendingConfirmed[symId];
-            drawChips();
-            renderSidebar();
-          });
-          chip.appendChild(btnRemove);
-          confirmChipsContainer.appendChild(chip);
         });
       }
 
       const ignoredItems = (data.items || []).filter((it) => it.status === "ignored");
       ignoredBlock.classList.toggle("hidden", ignoredItems.length === 0);
       ignoredItems.forEach((it) => {
-        const chip = createEl("div", null, "chip-status is-ignored");
-        const leftPart = createEl("div", null, "chip-status-main");
-        leftPart.appendChild(createSpriteIcon("clock"));
-        leftPart.appendChild(
-          createEl("span", `${it.symptom_name || it.symptom_id} (${it.reason || "bỏ qua"})`)
+        ignoredChipsContainer.appendChild(
+          buildConfirmCard(
+            it.symptom_name || it.symptom_id,
+            `Bỏ qua (${it.reason || "quá khứ"})`,
+            "is-ignored",
+            "clock",
+            "is-ignored",
+            null,
+            null
+          )
         );
-        chip.appendChild(leftPart);
-        ignoredChipsContainer.appendChild(chip);
       });
 
       const suggestedItems = (data.items || []).filter(
@@ -640,25 +721,21 @@
       );
       suggestedCard.classList.toggle("hidden", suggestedItems.length === 0);
       suggestedItems.forEach((it) => {
-        const chip = createEl("div", null, "chip-status is-suggested");
-        const leftPart = createEl("div", null, "chip-status-main");
-        leftPart.appendChild(createSpriteIcon("help-circle"));
-        leftPart.appendChild(
-          createEl("span", `"${it.matched_phrase}" gần giống ${it.symptom_name || it.symptom_id}`)
+        suggestedChipsContainer.appendChild(
+          buildConfirmCard(
+            it.symptom_name || it.symptom_id,
+            `Gợi ý từ "${it.matched_phrase}"`,
+            "is-suggested",
+            "help-circle",
+            "",
+            "Thêm",
+            () => {
+              pendingConfirmed[it.symptom_id] = 1.0;
+              drawChips();
+              renderSidebar();
+            }
+          )
         );
-        chip.appendChild(leftPart);
-
-        const btnAccept = createEl("button", null, "chip-mini-btn");
-        btnAccept.type = "button";
-        btnAccept.appendChild(createSpriteIcon("check"));
-        btnAccept.appendChild(createEl("span", "Xác nhận"));
-        btnAccept.addEventListener("click", () => {
-          pendingConfirmed[it.symptom_id] = 1.0;
-          drawChips();
-          renderSidebar();
-        });
-        chip.appendChild(btnAccept);
-        suggestedChipsContainer.appendChild(chip);
       });
 
       const unrec = data.unrecognized_phrases || [];
@@ -672,8 +749,10 @@
     setActiveStep(2);
   }
 
-  function createMatchRingSvg(cfPercent) {
-    const radius = 28;
+  function createMatchRingSvg(cfPercent, isTop) {
+    const size = isTop ? 96 : 64;
+    const center = size / 2;
+    const radius = isTop ? 41 : 26;
     const circumference = 2 * Math.PI * radius;
     const pct = Math.max(0, Math.min(100, cfPercent));
     const offset = circumference * (1 - pct / 100);
@@ -688,20 +767,20 @@
     const wrap = createEl("div", null, "match-ring-wrap");
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "ring-svg");
-    svg.setAttribute("viewBox", "0 0 72 72");
+    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", `Độ phù hợp ${pct} phần trăm, mức ${levelLabel}`);
 
     const bg = document.createElementNS(SVG_NS, "circle");
     bg.setAttribute("class", "ring-bg");
-    bg.setAttribute("cx", "36");
-    bg.setAttribute("cy", "36");
+    bg.setAttribute("cx", String(center));
+    bg.setAttribute("cy", String(center));
     bg.setAttribute("r", String(radius));
 
     const fg = document.createElementNS(SVG_NS, "circle");
     fg.setAttribute("class", "ring-fg");
-    fg.setAttribute("cx", "36");
-    fg.setAttribute("cy", "36");
+    fg.setAttribute("cx", String(center));
+    fg.setAttribute("cy", String(center));
     fg.setAttribute("r", String(radius));
     fg.setAttribute("stroke", color);
     fg.setAttribute("stroke-dasharray", String(circumference));
@@ -709,8 +788,8 @@
 
     const txt = document.createElementNS(SVG_NS, "text");
     txt.setAttribute("class", "ring-text");
-    txt.setAttribute("x", "36");
-    txt.setAttribute("y", "42");
+    txt.setAttribute("x", String(center));
+    txt.setAttribute("y", String(isTop ? center + 10 : center + 7));
     txt.setAttribute("text-anchor", "middle");
     txt.textContent = `${pct}%`;
 
@@ -720,17 +799,16 @@
     wrap.appendChild(svg);
 
     const lbl = createEl("div", null);
-    lbl.appendChild(createEl("div", `Mức phù hợp: ${levelLabel}`, "caption"));
+    lbl.appendChild(createEl("div", `Phù hợp: ${levelLabel}`, "caption"));
     wrap.appendChild(lbl);
     return wrap;
   }
 
-  function createAlertListBox(title, items, boxClass, iconId, collapsible = false, defaultOpen = false) {
+  function createAlertListBox(title, items, boxClass, iconId, collapsible = false) {
     if (!items || items.length === 0) return null;
     if (collapsible) {
       const details = document.createElement("details");
       details.className = "alert-box alert-neutral";
-      if (defaultOpen) details.open = true;
       const summary = createEl("summary", null, "alert-title");
       summary.style.cursor = "pointer";
       summary.appendChild(createSpriteIcon(iconId));
@@ -754,7 +832,8 @@
   }
 
   function buildDiseaseCard(exp, idx) {
-    const card = createEl("article", null, "card disease-card" + (idx === 0 ? " is-top" : ""));
+    const isTop = idx === 0;
+    const card = createEl("article", null, "card disease-card" + (isTop ? " is-top" : ""));
 
     const rank = createEl("div", null, "rank-tag");
     rank.appendChild(createSpriteIcon("stethoscope"));
@@ -763,7 +842,7 @@
 
     const topRow = createEl("div", null, "disease-top-row");
     const nameBlock = createEl("div", null);
-    nameBlock.appendChild(createEl("h3", exp.disease_name));
+    nameBlock.appendChild(createEl("h3", exp.disease_name, "disease-title"));
     nameBlock.appendChild(createEl("p", `Khoa nên khám: ${exp.department}`, "caption"));
     if (exp.unverified_label) {
       const b = createEl("span", null, "badge badge-draft");
@@ -773,54 +852,53 @@
       nameBlock.appendChild(b);
     }
     topRow.appendChild(nameBlock);
-    topRow.appendChild(createMatchRingSvg(exp.cf_percent));
+    topRow.appendChild(createMatchRingSvg(exp.cf_percent, isTop));
     card.appendChild(topRow);
 
     const summaryP = createEl("p", exp.summary_text);
     summaryP.style.marginTop = "12px";
     card.appendChild(summaryP);
 
-    const careBox = createAlertListBox(
-      "Hướng dẫn chăm sóc tham khảo",
-      exp.care_advice,
-      "alert-info",
-      "heart-pulse",
-      false
-    );
-    if (careBox) card.appendChild(careBox);
+    if (isTop) {
+      const careBox = createAlertListBox(
+        "Hướng dẫn chăm sóc tham khảo",
+        exp.care_advice,
+        "alert-info",
+        "heart-pulse",
+        false
+      );
+      if (careBox) card.appendChild(careBox);
 
-    const urgentBox = createAlertListBox(
-      "Nên đi khám sớm nếu:",
-      exp.danger_signs_urgent,
-      "alert-amber",
-      "clock",
-      false
-    );
-    const watch115Box = createAlertListBox(
-      "Gọi 115 nếu xuất hiện:",
-      exp.danger_signs_emergency,
-      "alert-neutral",
-      "info",
-      true,
-      idx === 0
-    );
+      const urgentBox = createAlertListBox(
+        "Nên đi khám sớm nếu:",
+        exp.danger_signs_urgent,
+        "alert-amber",
+        "clock",
+        false
+      );
+      const watch115Box = createAlertListBox(
+        "Gọi 115 nếu xuất hiện:",
+        exp.danger_signs_emergency,
+        "alert-neutral",
+        "info",
+        true
+      );
+      if (urgentBox || watch115Box) {
+        const split = createEl("div", null, "alerts-split");
+        if (urgentBox) split.appendChild(urgentBox);
+        if (watch115Box) split.appendChild(watch115Box);
+        card.appendChild(split);
+      }
 
-    if (urgentBox || watch115Box) {
-      const split = createEl("div", null, "alerts-split");
-      if (urgentBox) split.appendChild(urgentBox);
-      if (watch115Box) split.appendChild(watch115Box);
-      card.appendChild(split);
+      const riskBox = createAlertListBox(
+        "Nhóm cần thận trọng hơn",
+        exp.risk_groups,
+        "alert-neutral",
+        "shield",
+        true
+      );
+      if (riskBox) card.appendChild(riskBox);
     }
-
-    const riskBox = createAlertListBox(
-      "Nhóm cần thận trọng hơn",
-      exp.risk_groups,
-      "alert-neutral",
-      "shield",
-      true,
-      false
-    );
-    if (riskBox) card.appendChild(riskBox);
 
     if (exp.steps && exp.steps.length > 0) {
       const acc = createEl("div", null, "accordion");
@@ -829,11 +907,39 @@
       trigger.type = "button";
       trigger.setAttribute("aria-expanded", "false");
       trigger.setAttribute("aria-controls", panelId);
-      trigger.appendChild(createEl("span", "Vì sao hệ thống gợi ý?"));
+      trigger.appendChild(createEl("span", isTop ? "Vì sao hệ thống gợi ý?" : "Chi tiết & lưu ý bệnh này"));
       trigger.appendChild(createSpriteIcon("chevron-down", "icon accordion-chevron"));
 
       const panel = createEl("div", null, "accordion-panel hidden");
       panel.id = panelId;
+
+      if (!isTop) {
+        const careBox = createAlertListBox(
+          "Hướng dẫn chăm sóc",
+          exp.care_advice,
+          "alert-info",
+          "heart-pulse",
+          false
+        );
+        if (careBox) panel.appendChild(careBox);
+        const urgentBox = createAlertListBox(
+          "Nên đi khám sớm nếu:",
+          exp.danger_signs_urgent,
+          "alert-amber",
+          "clock",
+          false
+        );
+        if (urgentBox) panel.appendChild(urgentBox);
+        const watchBox = createAlertListBox(
+          "Gọi 115 nếu xuất hiện:",
+          exp.danger_signs_emergency,
+          "alert-neutral",
+          "info",
+          false
+        );
+        if (watchBox) panel.appendChild(watchBox);
+      }
+
       const ul = createEl("ul", null, "alert-list");
       exp.steps.forEach((step) => {
         const li = createEl("li", null);
@@ -924,7 +1030,7 @@
     if (data.next_question && !data.should_stop) {
       currentQuestionSymptomId = data.next_question.symptom_id;
       const num = (data.asked_count || 0) + 1;
-      questionStepLabel.textContent = `Câu ${num}/10`;
+      questionStepLabel.textContent = `CÂU ${num}/10`;
       miniProgressFill.style.width = `${Math.min(100, num * 10)}%`;
       questionText.textContent = data.next_question.question;
       setActiveStep(3);
@@ -967,7 +1073,6 @@
 
   async function handleStep2Confirm() {
     showError("");
-    answeredHistory = [];
     latestResultData = null;
     setLoading(true);
     try {
@@ -996,7 +1101,6 @@
     if (!currentSessionId) return;
     showError("");
     const askedSymId = currentQuestionSymptomId;
-    const askedQ = questionText.textContent;
     setLoading(true);
     try {
       const payload = finish
@@ -1021,11 +1125,6 @@
         return;
       }
       if (!finish && askedSymId) {
-        answeredHistory.push({
-          symptom_id: askedSymId,
-          question: askedQ,
-          answer,
-        });
         if (answer === "yes") pendingConfirmed[askedSymId] = 1.0;
         else if (answer === "no") pendingConfirmed[askedSymId] = -1.0;
       }
@@ -1041,14 +1140,15 @@
     symptomTextEl.value = "";
     symptomSearchEl.value = "";
     activeGroupFilter = "all";
+    expandedGroups.clear();
+    searchExpanded = false;
     selectedIds.clear();
     pendingConfirmed = {};
     currentSessionId = null;
     currentQuestionSymptomId = null;
-    answeredHistory = [];
     latestResultData = null;
-    maxReachedStep = 1;
     renderGroupTabs();
+    renderSelectedTray();
     renderSymptomPicker();
     renderRedFlags([]);
     showError("");
@@ -1088,7 +1188,6 @@
     });
   }
 
-  // Phím tắt ở Bước 3: 1 = Có, 2 = Không, 3 = Không rõ (Enter giữ mặc định trên nút focus)
   document.addEventListener("keydown", (e) => {
     if (activeStep !== 3 || isLoadingRequest || !currentQuestionSymptomId) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1109,7 +1208,10 @@
   });
 
   symptomTextEl.addEventListener("input", updateStep1Controls);
-  symptomSearchEl.addEventListener("input", renderSymptomPicker);
+  symptomSearchEl.addEventListener("input", () => {
+    searchExpanded = false;
+    renderSymptomPicker();
+  });
 
   document.querySelectorAll(".sample-pill").forEach((btn) => {
     btn.addEventListener("click", () => {

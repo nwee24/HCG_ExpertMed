@@ -11,12 +11,12 @@
 <body>
   <a class="skip-link" href="#mainContent">Bỏ qua tới nội dung chính</a>
 
-  <!-- 1) Thanh điều hướng toàn chiều ngang -->
+  <!-- Thanh điều hướng -->
   <header class="site-header no-print">
     <div class="header-inner">
       <a class="brand-link" href="/" aria-label="ExpertMed Trang chủ">
         <span class="brand-logo" aria-hidden="true">
-          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
         </span>
@@ -68,69 +68,59 @@
   </header>
 
   <div class="app-container">
+    <!-- Thanh bước ngang gọn dưới thanh điều hướng -->
+    <nav class="stepper no-print" aria-label="Tiến trình 4 bước">
+      <div class="stepper-mobile-label">
+        <span id="mobileStepLabel">Bước 1/4: Mô tả</span>
+        <span id="mobileStepCount">1/4</span>
+      </div>
+      <div class="stepper-track">
+        <div id="stepNode1" class="step-node is-active">
+          <button id="stepTrigger1" class="step-trigger" type="button" data-step="1" data-clickable="false" disabled>
+            <span class="step-dot" aria-hidden="true">1</span>
+            <span class="step-label">Mô tả</span>
+          </button>
+        </div>
+        <div id="stepNode2" class="step-node">
+          <button id="stepTrigger2" class="step-trigger" type="button" data-step="2" data-clickable="false" disabled>
+            <span class="step-dot" aria-hidden="true">2</span>
+            <span class="step-label">Xác nhận</span>
+          </button>
+        </div>
+        <div id="stepNode3" class="step-node">
+          <button id="stepTrigger3" class="step-trigger" type="button" data-step="3" data-clickable="false" disabled>
+            <span class="step-dot" aria-hidden="true">3</span>
+            <span class="step-label">Hỏi đáp</span>
+          </button>
+        </div>
+        <div id="stepNode4" class="step-node">
+          <button id="stepTrigger4" class="step-trigger" type="button" data-step="4" data-clickable="false" disabled>
+            <span class="step-dot" aria-hidden="true">4</span>
+            <span class="step-label">Kết quả</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero bước 1 nền sáng, kéo hết chiều ngang container; ẩn ở bước 2-4 -->
+    <section id="heroCard" class="hero-card no-print">
+      <svg class="hero-bg-pattern" viewBox="0 0 800 160" fill="none" aria-hidden="true">
+        <path d="M40 40v28M26 54h28M240 24v22M229 35h22M470 90v26M457 103h26M690 22v20M680 32h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M0 112h120l20-34 22 58 18-26h150l18-28 20 48 16-20h170l22-30 18 46 18-16h188" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="hero-copy">
+        <span class="overline">BƯỚC 1/4 · SÀNG LỌC BAN ĐẦU</span>
+        <h1>Hôm nay <span class="hero-accent">bạn thấy thế nào?</span></h1>
+        <p class="hero-desc">Mô tả triệu chứng, hệ thống sẽ gợi ý tham khảo.</p>
+      </div>
+      <svg class="hero-illustration" viewBox="0 0 220 136" aria-hidden="true">
+        <use href="/static/icons.svg#illus-hero-medical" />
+      </svg>
+    </section>
+
     <div class="workspace-grid">
-      <!-- 2) Thanh tiến trình 4 bước (ngang < 1280px, dọc >= 1280px) -->
-      <nav class="stepper no-print" aria-label="Tiến trình 4 bước">
-        <div class="stepper-mobile-label">
-          <span id="mobileStepLabel">Bước 1/4: Mô tả triệu chứng</span>
-          <span id="mobileStepCount">1/4</span>
-        </div>
-        <div class="stepper-track">
-          <div id="stepNode1" class="step-node is-active">
-            <button id="stepTrigger1" class="step-trigger" type="button" data-step="1" data-clickable="false" disabled>
-              <span class="step-dot" aria-hidden="true">1</span>
-              <span class="step-meta">
-                <span class="step-label">Mô tả</span>
-                <span class="step-desc">Nhập hoặc chọn triệu chứng</span>
-              </span>
-            </button>
-          </div>
-          <div id="stepNode2" class="step-node">
-            <button id="stepTrigger2" class="step-trigger" type="button" data-step="2" data-clickable="false" disabled>
-              <span class="step-dot" aria-hidden="true">2</span>
-              <span class="step-meta">
-                <span class="step-label">Xác nhận</span>
-                <span class="step-desc">Kiểm tra lại thông tin</span>
-              </span>
-            </button>
-          </div>
-          <div id="stepNode3" class="step-node">
-            <button id="stepTrigger3" class="step-trigger" type="button" data-step="3" data-clickable="false" disabled>
-              <span class="step-dot" aria-hidden="true">3</span>
-              <span class="step-meta">
-                <span class="step-label">Hỏi đáp</span>
-                <span class="step-desc">Trả lời ngắn làm rõ</span>
-              </span>
-            </button>
-          </div>
-          <div id="stepNode4" class="step-node">
-            <button id="stepTrigger4" class="step-trigger" type="button" data-step="4" data-clickable="false" disabled>
-              <span class="step-dot" aria-hidden="true">4</span>
-              <span class="step-meta">
-                <span class="step-label">Kết quả</span>
-                <span class="step-desc">Gợi ý tham khảo &amp; lưu ý</span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <!-- 3) CỘT CHÍNH -->
+      <!-- CỘT CHÍNH -->
       <main id="mainContent" class="main-col" tabindex="-1">
-        <section id="heroCard" class="hero-card no-print">
-          <div>
-            <h1>Xin chào! Hôm nay bạn thấy trong người thế nào?</h1>
-            <p class="hero-desc">Mô tả triệu chứng, hệ thống sẽ gợi ý tham khảo.</p>
-          </div>
-          <svg class="hero-illustration" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-            <rect x="6" y="6" width="84" height="84" rx="22" fill="rgba(255,255,255,0.16)" />
-            <path d="M48 67s-16-9.8-16-22a9.5 9.5 0 0 1 16-7 9.5 9.5 0 0 1 16 7c0 12.2-16 22-16 22z" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,255,255,0.12)" />
-            <path d="M48 41v10M43 46h10" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="72" cy="70" r="9" fill="#EEF2FF" />
-            <path d="M72 66v8M68 70h8" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </section>
-
         <!-- Toast lỗi / thông báo -->
         <div id="errorToast" class="toast-banner toast-error hidden no-print" role="alert">
           <div style="display:flex; gap:10px; align-items:flex-start;">
@@ -153,66 +143,82 @@
         <section id="redFlagSection" class="alert-box alert-red-active hidden" aria-live="assertive"></section>
 
         <!-- BƯỚC 1: MÔ TẢ TRIỆU CHỨNG -->
-        <section id="step1Section" class="card no-print">
-          <h2>Mô tả các triệu chứng bạn đang gặp</h2>
-          <label class="field-label" for="symptomText">Kể ngắn gọn bằng tiếng Việt (tự nhiên như nói chuyện)</label>
-          <div class="textarea-wrap">
-            <textarea id="symptomText" maxlength="2000" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan..."></textarea>
-            <span id="charCounter" class="char-counter">0/2000</span>
-          </div>
-          <p class="caption" style="margin-top:6px;">Thông tin bạn nhập chỉ giữ tạm trong bộ nhớ phiên hiện tại, không lưu lại.</p>
-
-          <div class="sample-row" aria-label="Gợi ý câu mẫu">
-            <button class="sample-pill" type="button" data-sample="tôi bị sốt cao đột ngột, đau nhức người, ho khan">Mẫu: sốt cao, nhức người, ho khan</button>
-            <button class="sample-pill" type="button" data-sample="ợ nóng, vị chua trong miệng, nặng hơn khi nằm">Mẫu: ợ nóng, vị chua</button>
-            <button class="sample-pill" type="button" data-sample="đau một bên đầu kiểu mạch đập, buồn nôn, sợ ánh sáng">Mẫu: đau nửa đầu, sợ sáng</button>
-          </div>
-
-          <div style="margin-top: 20px;">
-            <label class="field-label" for="symptomSearch">Hoặc chọn nhanh triệu chứng theo nhóm</label>
-            <div class="picker-toolbar">
-              <div class="search-box">
-                <svg class="icon search-icon" aria-hidden="true"><use href="/static/icons.svg#search" /></svg>
-                <input id="symptomSearch" type="search" placeholder="Tìm triệu chứng..." />
+        <section id="step1Section" class="no-print">
+          <!-- Thẻ 1: Ô nhập chính + nút Tiếp tục nằm ngay bên dưới -->
+          <div class="card">
+            <label class="field-label" for="symptomText">Mô tả triệu chứng của bạn</label>
+            <div class="textarea-wrap">
+              <textarea id="symptomText" maxlength="2000" placeholder="Ví dụ: tôi bị sốt cao đột ngột, đau nhức người, ho khan..."></textarea>
+              <span id="charCounter" class="char-counter">0/2000</span>
+            </div>
+            <div class="step1-footer-row">
+              <p class="caption" style="margin:0;">Giữ tạm trong phiên hiện tại, không lưu lại.</p>
+              <div class="sample-row" aria-label="Gợi ý câu mẫu">
+                <button class="sample-pill" type="button" data-sample="tôi bị sốt cao đột ngột, đau nhức người, ho khan">Sốt cao, nhức người, ho khan</button>
+                <button class="sample-pill" type="button" data-sample="ợ nóng, vị chua trong miệng, nặng hơn khi nằm">Ợ nóng, vị chua miệng</button>
+                <button class="sample-pill" type="button" data-sample="đau một bên đầu kiểu mạch đập, buồn nôn, sợ ánh sáng">Đau nửa đầu, sợ sáng</button>
               </div>
+            </div>
+            <div class="mobile-sticky-bar step1-actions">
+              <button id="btnContinue" class="btn btn-primary" type="button" disabled>
+                <span>Tiếp tục</span>
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow-right" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thẻ 2: Bộ chọn triệu chứng từ danh sách (không cuộn lồng nhau) -->
+          <div class="card">
+            <h2>Hoặc chọn từ danh sách</h2>
+            <div id="selectedTray" class="selected-tray hidden">
+              <span id="selectedTrayTitle" class="field-label" style="margin-bottom:0;">Đã chọn (0)</span>
+              <div id="selectedTrayList" class="selected-tray-list"></div>
+            </div>
+
+            <div class="search-box">
+              <svg class="icon search-icon" aria-hidden="true"><use href="/static/icons.svg#search" /></svg>
+              <input id="symptomSearch" type="search" aria-label="Tìm triệu chứng" placeholder="Tìm nhanh triệu chứng..." />
+            </div>
+
+            <div class="group-tabs-wrap">
               <div id="groupTabs" class="group-tabs" role="tablist" aria-label="Nhóm triệu chứng"></div>
             </div>
-            <div id="symptomPicker" class="symptom-picker-box"></div>
-          </div>
 
-          <div class="mobile-sticky-bar">
-            <button id="btnContinue" class="btn btn-primary" type="button" disabled>
-              <span>Tiếp tục</span>
-              <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow-right" /></svg>
-            </button>
+            <div id="symptomPicker"></div>
           </div>
         </section>
 
         <!-- BƯỚC 2: XÁC NHẬN TRIỆU CHỨNG -->
         <section id="step2Section" class="hidden no-print" aria-live="polite">
+          <div class="step-page-header">
+            <div>
+              <span class="overline">BƯỚC 2/4</span>
+              <h2>Xác nhận triệu chứng</h2>
+              <p class="caption" style="margin:0;">Kiểm tra lại danh sách hệ thống hiểu được trước khi hỏi tiếp.</p>
+            </div>
+          </div>
+
           <div id="thirdPersonStep2" class="alert-box alert-info hidden" style="margin-top:0; margin-bottom:16px;"></div>
           <div id="vagueNoticeStep2" class="alert-box alert-amber hidden" style="margin-top:0; margin-bottom:16px;"></div>
           <div id="oosNoticeStep2" class="alert-box alert-neutral hidden" style="margin-top:0; margin-bottom:16px;"></div>
 
           <div class="card">
-            <h2>Hệ thống hiểu bạn có:</h2>
-            <p class="caption">Kiểm tra lại danh sách dưới đây. Bạn có thể bấm Bỏ nếu hệ thống hiểu nhầm.</p>
-            <div id="confirmChipsContainer" class="chips-grid"></div>
+            <span class="field-label">Triệu chứng đã ghi nhận</span>
+            <div id="confirmChipsContainer" class="confirm-grid"></div>
             <div id="ignoredBlock" class="card-subtle hidden">
-              <p class="field-label" style="margin-bottom:6px;">Đã bỏ qua (nói về quá khứ hoặc giả định)</p>
-              <div id="ignoredChipsContainer" class="chips-grid" style="margin-top:0;"></div>
+              <span class="field-label">Đã bỏ qua (quá khứ hoặc giả định)</span>
+              <div id="ignoredChipsContainer" class="confirm-grid"></div>
             </div>
           </div>
 
           <div id="suggestedCard" class="card hidden">
-            <h3 style="margin-bottom:6px;">Gợi ý gần đúng (chưa tính vào kết quả)</h3>
-            <p class="caption">Nếu đúng với triệu chứng của bạn, hãy bấm Xác nhận để thêm vào.</p>
-            <div id="suggestedChipsContainer" class="chips-grid"></div>
+            <span class="field-label">Gợi ý gần đúng (chưa tính vào kết quả)</span>
+            <div id="suggestedChipsContainer" class="confirm-grid"></div>
           </div>
 
           <div id="unrecognizedAccordionWrap" class="accordion hidden" style="margin-bottom:16px; background:var(--surface);">
             <button id="btnToggleUnrecognized" class="accordion-trigger" type="button" aria-expanded="false" aria-controls="unrecognizedPanel">
-              <span>Hệ thống chưa hiểu các cụm sau</span>
+              <span>Cụm từ hệ thống chưa hiểu</span>
               <svg class="icon accordion-chevron" aria-hidden="true"><use href="/static/icons.svg#chevron-down" /></svg>
             </button>
             <div id="unrecognizedPanel" class="accordion-panel hidden">
@@ -223,7 +229,7 @@
           <div class="mobile-sticky-bar step2-actions">
             <button id="btnBackToStep1" class="btn btn-outline" type="button">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#arrow-left" /></svg>
-              <span>Quay lại chỉnh sửa</span>
+              <span>Quay lại</span>
             </button>
             <button id="btnConfirmProceed" class="btn btn-primary" type="button">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#check" /></svg>
@@ -235,7 +241,7 @@
         <!-- BƯỚC 3: HỎI ĐÁP TỪNG CÂU -->
         <section id="step3Section" class="card hidden no-print" aria-live="polite">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-            <span id="questionStepLabel" class="caption" style="font-weight:600; color:var(--primary);">Câu 1/10</span>
+            <span id="questionStepLabel" class="overline">CÂU 1/10</span>
             <span class="caption">Mỗi câu hỏi đúng 1 triệu chứng</span>
           </div>
           <div class="mini-progress" aria-hidden="true">
@@ -248,17 +254,17 @@
           </div>
 
           <div class="answer-grid">
-            <button id="btnYes" class="btn btn-secondary answer-btn" type="button" aria-label="Có, nhấn phím 1">
+            <button id="btnYes" class="btn answer-btn" type="button" aria-label="Có, nhấn phím 1">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#check" /></svg>
               <span>Có</span>
               <kbd class="kbd-hint" aria-hidden="true">1</kbd>
             </button>
-            <button id="btnNo" class="btn btn-outline answer-btn" type="button" aria-label="Không, nhấn phím 2">
+            <button id="btnNo" class="btn answer-btn" type="button" aria-label="Không, nhấn phím 2">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#x" /></svg>
               <span>Không</span>
               <kbd class="kbd-hint" aria-hidden="true">2</kbd>
             </button>
-            <button id="btnUnknown" class="btn btn-outline answer-btn" type="button" aria-label="Không rõ, nhấn phím 3">
+            <button id="btnUnknown" class="btn answer-btn" type="button" aria-label="Không rõ, nhấn phím 3">
               <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#help-circle" /></svg>
               <span>Không rõ</span>
               <kbd class="kbd-hint" aria-hidden="true">3</kbd>
@@ -289,7 +295,13 @@
           <div id="thirdPersonStep4" class="alert-box alert-info hidden" style="margin-top:0; margin-bottom:16px;"></div>
 
           <div class="step4-title-group">
-            <h2 style="margin:0;">Kết quả gợi ý tham khảo</h2>
+            <svg class="step-page-badge" viewBox="0 0 72 72" aria-hidden="true">
+              <use href="/static/icons.svg#illus-medical-badge" />
+            </svg>
+            <div>
+              <span class="overline">BƯỚC 4/4</span>
+              <h2 style="margin:0;">Kết quả gợi ý tham khảo</h2>
+            </div>
             <span id="unverifiedBadge" class="badge badge-draft hidden">
               <svg class="icon" aria-hidden="true" style="width:16px;height:16px;"><use href="/static/icons.svg#info" /></svg>
               <span>chưa kiểm duyệt</span>
@@ -308,12 +320,14 @@
           </div>
 
           <div id="insufficientCard" class="card hidden">
-            <div style="display:flex; gap:12px; align-items:flex-start;">
-              <svg class="icon icon-lg" aria-hidden="true" style="color:var(--primary); margin-top:2px;"><use href="/static/icons.svg#stethoscope" /></svg>
-              <div>
-                <h3 style="margin-bottom:6px;">Chưa đủ cơ sở để gợi ý bệnh cụ thể</h3>
+            <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+              <svg style="width:88px; height:88px; flex-shrink:0;" viewBox="0 0 96 96" aria-hidden="true">
+                <use href="/static/icons.svg#illus-medical-empty" />
+              </svg>
+              <div style="flex:1 1 260px;">
+                <h2 style="margin-bottom:8px;">Chưa đủ cơ sở để gợi ý</h2>
                 <p id="insufficientText">Hiện chưa đủ thông tin để gợi ý bệnh cụ thể. Bạn nên đến cơ sở y tế để được khám.</p>
-                <p class="caption">Hướng tiếp theo: bạn có thể bấm Quay lại ở thanh bước bên trái để bổ sung thêm triệu chứng (thời điểm khởi phát, sốt, vị trí đau) hoặc đi khám trực tiếp.</p>
+                <p class="caption" style="margin:0;">Bạn có thể bấm Quay lại ở thanh bước phía trên để bổ sung triệu chứng.</p>
               </div>
             </div>
           </div>
@@ -322,18 +336,13 @@
         </section>
       </main>
 
-      <!-- 4) CỘT PHỤ DÍNH: TÓM TẮT PHIÊN (trên laptop >= 1024px) -->
-      <aside id="summarySidebar" class="summary-sidebar no-print" aria-label="Tóm tắt phiên">
-        <div class="sidebar-header">
-          <h2 style="margin:0; font-size:18px;">Tóm tắt phiên</h2>
-          <span class="badge badge-support">Tham khảo</span>
-        </div>
+      <!-- CỘT PHỤ DÍNH (360px trên laptop, không thanh cuộn riêng) -->
+      <aside id="summarySidebar" class="summary-sidebar no-print" aria-label="Thông tin hỗ trợ">
         <div id="sidebarContent"></div>
       </aside>
     </div>
   </div>
 
-  <!-- Hộp thoại Cách hoạt động -->
   <dialog id="howItWorksDialog" class="info-dialog" aria-labelledby="howDialogTitle">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
       <h2 id="howDialogTitle" style="margin:0;">Cách ExpertMed hoạt động</h2>
@@ -344,21 +353,20 @@
     <ul class="sidebar-list" style="margin-bottom:16px;">
       <li class="sidebar-row">
         <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#stethoscope" /></svg>
-        <span><strong>1. Mô tả tự nhiên:</strong> Bạn nhập triệu chứng bằng tiếng Việt đời thường hoặc chọn nhanh trong danh mục.</span>
+        <span><strong>1. Mô tả tự nhiên:</strong> Nhập triệu chứng bằng tiếng Việt hoặc chọn từ danh sách.</span>
       </li>
       <li class="sidebar-row">
         <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#help-circle" /></svg>
-        <span><strong>2. Xác nhận &amp; hỏi thêm:</strong> Bạn kiểm tra lại các triệu chứng hiểu được và trả lời thêm tối đa 10 câu hỏi ngắn.</span>
+        <span><strong>2. Xác nhận &amp; hỏi thêm:</strong> Kiểm tra lại thông tin và trả lời ngắn nếu cần.</span>
       </li>
       <li class="sidebar-row">
         <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#shield" /></svg>
-        <span><strong>3. Suy diễn theo luật y khoa:</strong> Hệ thống dùng luật quy nạp rõ ràng (không dùng LLM hay học máy), có trích dẫn nguồn cho từng kết luận.</span>
+        <span><strong>3. Suy diễn theo luật y khoa:</strong> Giải thích rõ luật và nguồn tài liệu tham khảo.</span>
       </li>
     </ul>
-    <p class="caption">Lưu ý: Mọi thông tin chỉ mang tính tham khảo ban đầu, không thay thế bác sĩ và không kê đơn thuốc. Dữ liệu chỉ lưu tạm trong phiên trình duyệt hiện tại.</p>
+    <p class="caption">Chỉ để tham khảo, không thay thế bác sĩ, không kê thuốc. Dữ liệu chỉ giữ tạm trong phiên.</p>
   </dialog>
 
-  <!-- 5) Chân trang / Thanh cố định đáy -->
   <footer class="bottom-disclaimer" role="note">
     <div class="disclaimer-inner">
       <span style="display:inline-flex; align-items:center; gap:8px;">
