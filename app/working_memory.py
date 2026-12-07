@@ -19,6 +19,7 @@ class InferenceTraceStep(BaseModel):
 
     rule_id: str
     rule_name: str
+    rule_role: Optional[str] = None
     cf_premise: float
     rule_cf: float
     cf_contribution: float

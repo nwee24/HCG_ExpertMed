@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "group": "da",
+  "rules": [
+    {
+      "id": "R_DA_ECZ_01",
+      "name": "Luật lõi Viêm da cơ địa (da khô nứt bong vảy hoặc tổn thương vùng nếp gấp khuỷu tay/khoeo chân)",
+      "role": "core",
+      "if": {
+        "all": [],
+        "any": ["da_kho_bong_vay", "ton_thuong_nep_gap"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "eczema"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Atopic eczema - NHS",
+        "url": "https://www.nhs.uk/conditions/atopic-eczema/symptoms/"
+      },
+      "evidence": [
+        "Atopic eczema can appear in different areas of the body, but it's common on the elbows, knees and hands. In babies and toddlers, it's also common on the face.",
+        "Atopic eczema can make your skin:",
+        "dry, cracked, crusty, scaly or thickened"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_DA_ECZ_02",
+      "name": "Luật phụ Viêm da cơ địa (ngứa da hoặc phồng rộp chảy máu)",
+      "role": "support",
+      "if": {
+        "all": [],
+        "any": ["ngua_da", "da_phong_rop_chay_mau"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "eczema"
+      },
+      "cf": 0.4,
+      "priority": 5,
+      "source": {
+        "title": "Atopic eczema - NHS",
+        "url": "https://www.nhs.uk/conditions/atopic-eczema/symptoms/"
+      },
+      "evidence": [
+        "Atopic eczema can make your skin:",
+        "itchy",
+        "blister or bleed"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_DA_HIV_01",
+      "name": "Luật lõi Mày đay (sẩn phù nổi gồ trên da nhiều hình dạng kích thước)",
+      "role": "core",
+      "if": {
+        "all": ["san_phu_noi_go"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "hives"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Hives - NHS",
+        "url": "https://www.nhs.uk/conditions/hives/"
+      },
+      "evidence": [
+        "The rash can:",
+        "be raised bumps or patches in many shapes and sizes"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_DA_HIV_02",
+      "name": "Luật phụ Mày đay (ngứa da hoặc cảm giác châm chích nóng rát)",
+      "role": "support",
+      "if": {
+        "all": [],
+        "any": ["ngua_da", "da_cham_chich_rat"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "hives"
+      },
+      "cf": 0.45,
+      "priority": 5,
+      "source": {
+        "title": "Hives - NHS",
+        "url": "https://www.nhs.uk/conditions/hives/"
+      },
+      "evidence": [
+        "The main symptom of hives is an itchy rash.",
+        "The rash can:",
+        "feel itchy, sting or burn"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_DA_ACN_01",
+      "name": "Luật lõi Mụn trứng cá (nổi mụn trên da, da dầu nhờn hoặc cục u đau dưới da)",
+      "role": "core",
+      "if": {
+        "all": [],
+        "any": ["mun_tren_da", "da_dau_nhon", "cuc_u_dau_duoi_da"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "acne"
+      },
+      "cf": 0.7,
+      "priority": 6,
+      "source": {
+        "title": "Acne - NHS",
+        "url": "https://www.nhs.uk/conditions/acne/"
+      },
+      "evidence": [
+        "Symptoms of acne can include:",
+        "oily or greasy skin",
+        "spots on your skin",
+        "large, sometimes painful lumps under your skin"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_DA_ACN_02",
+      "name": "Luật phụ Mụn trứng cá (thay đổi sắc tố hoặc sẹo sau mụn)",
+      "role": "support",
+      "if": {
+        "all": ["seo_sau_mun"],
+        "any": [],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "acne"
+      },
+      "cf": 0.4,
+      "priority": 5,
+      "source": {
+        "title": "Acne - NHS",
+        "url": "https://www.nhs.uk/conditions/acne/"
+      },
+      "evidence": [
+        "Symptoms of acne can include:",
+        "changes to your skin colour and texture, or scars where you've had spots"
+      ],
+      "status": "draft"
+    }
+  ]
+}

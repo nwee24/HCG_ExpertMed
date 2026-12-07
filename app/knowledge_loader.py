@@ -312,6 +312,19 @@ def _validate_loaded_kb(
         )
         if not (-1.0 <= rule.cf <= 1.0):
             errors.append(f"Luật '{rule.id}' có cf={rule.cf} nằm ngoài [-1.0, 1.0]")
+        if rule.then.type == "disease":
+            if rule.role is None:
+                errors.append(
+                    f"Luật bệnh '{rule.id}' thiếu trường 'role' (core | support | negative)"
+                )
+            elif rule.cf < 0.0 and rule.role != "negative":
+                errors.append(
+                    f"Luật '{rule.id}' có cf={rule.cf} < 0 nhưng role='{rule.role}' (phải là 'negative')"
+                )
+            elif rule.cf >= 0.0 and rule.role == "negative":
+                errors.append(
+                    f"Luật '{rule.id}' có role='negative' nhưng cf={rule.cf} >= 0"
+                )
         if rule.then.type == "disease" and rule.then.fact_id not in disease_ids:
             errors.append(
                 f"Luật '{rule.id}' kết luận bệnh '{rule.then.fact_id}' không tồn tại trong danh sách bệnh"
@@ -326,6 +339,15 @@ def _validate_loaded_kb(
             warnings.append(
                 f"Luật chẩn đoán '{rule.id}' đang dùng 'not'; nên ưu tiên tách thành luật có cf < 0."
             )
+
+    core_diseases = {
+        rule.then.fact_id
+        for rule in rules
+        if rule.then.type == "disease" and rule.role == "core" and rule.cf > 0.0
+    }
+    for did in sorted(disease_ids):
+        if did not in core_diseases:
+            errors.append(f"Bệnh '{did}' thiếu luật lõi (role='core')")
 
     for rf in red_flags:
         if rf.id in rule_ids:
@@ -343,7 +365,8 @@ def _validate_loaded_kb(
         )
 
     _warn_shared_symptoms_same_target(rules, symptom_ids, warnings)
-    common_symptoms = _compute_common_symptoms(rules, symptom_ids)
+    common_symptoms = _compute_common_symptoms(rules, symptom_ids, raw_frames)
+    _validate_core_rule_paths(rules, symptom_ids, common_symptoms, errors)
     _warn_common_and_secondary_rules(rules, symptom_ids, common_symptoms, raw_frames, warnings)
     _detect_rule_cycles(rules, errors)
 
@@ -351,8 +374,9 @@ def _validate_loaded_kb(
 def _compute_common_symptoms(
     rules: list[ProductionRule],
     symptom_ids: set[str],
+    raw_frames: Optional[dict[str, DiseaseFrame]] = None,
 ) -> set[str]:
-    """Tự động xác định symptom_id xuất hiện trong luật của >= 3 bệnh khác nhau."""
+    """Xác định triệu chứng chung: xuất hiện ở >= 2 bệnh cùng nhóm hoặc >= 3 bệnh nói chung."""
     rules_by_target: dict[str, list[ProductionRule]] = {}
     for rule in rules:
         rules_by_target.setdefault(rule.then.fact_id, []).append(rule)
@@ -373,14 +397,90 @@ def _compute_common_symptoms(
         return found
 
     sym_to_diseases: dict[str, set[str]] = {}
+    sym_to_group_diseases: dict[tuple[str, str], set[str]] = {}
     for rule in rules:
         if rule.then.type != "disease" or rule.cf <= 0.0:
             continue
         disease_id = rule.then.fact_id
+        frame = raw_frames.get(disease_id) if raw_frames else None
+        group_id = (frame.group if frame and frame.group else rule.group) or "__default__"
         for sym_id in collect_for_fact(disease_id, set()):
             sym_to_diseases.setdefault(sym_id, set()).add(disease_id)
+            sym_to_group_diseases.setdefault((sym_id, group_id), set()).add(disease_id)
 
-    return {sym_id for sym_id, diseases in sym_to_diseases.items() if len(diseases) >= 3}
+    common = {sym_id for sym_id, diseases in sym_to_diseases.items() if len(diseases) >= 3}
+    for (sym_id, _), diseases in sym_to_group_diseases.items():
+        if len(diseases) >= 2:
+            common.add(sym_id)
+    return common
+
+
+def _expand_fact_paths(
+    fact_id: str,
+    rules_by_target: dict[str, list[ProductionRule]],
+    symptom_ids: set[str],
+    visited: set[str],
+) -> list[frozenset[str]]:
+    if fact_id in symptom_ids:
+        return [frozenset({fact_id})]
+    if fact_id in visited:
+        return []
+    next_visited = visited | {fact_id}
+    paths: list[frozenset[str]] = []
+    for r in rules_by_target.get(fact_id, []):
+        if r.cf <= 0.0:
+            continue
+        paths.extend(_expand_rule_paths(r, rules_by_target, symptom_ids, next_visited))
+    return paths
+
+
+def _expand_rule_paths(
+    rule: ProductionRule,
+    rules_by_target: dict[str, list[ProductionRule]],
+    symptom_ids: set[str],
+    visited: set[str],
+) -> list[frozenset[str]]:
+    paths: list[frozenset[str]] = [frozenset()]
+    for fact_id in rule.if_.all:
+        sub_paths = _expand_fact_paths(fact_id, rules_by_target, symptom_ids, visited)
+        if not sub_paths:
+            return []
+        paths = [p | sp for p in paths for sp in sub_paths]
+
+    if rule.if_.any:
+        any_paths: list[frozenset[str]] = []
+        for fact_id in rule.if_.any:
+            any_paths.extend(_expand_fact_paths(fact_id, rules_by_target, symptom_ids, visited))
+        if not any_paths:
+            return []
+        paths = [p | ap for p in paths for ap in any_paths]
+    return paths
+
+
+def _validate_core_rule_paths(
+    rules: list[ProductionRule],
+    symptom_ids: set[str],
+    common_symptoms: set[str],
+    errors: list[str],
+) -> None:
+    """Lỗi nếu luật core tồn tại đường kích hoạt chỉ cần <= 1 triệu chứng chung."""
+    rules_by_target: dict[str, list[ProductionRule]] = {}
+    for rule in rules:
+        rules_by_target.setdefault(rule.then.fact_id, []).append(rule)
+
+    for rule in rules:
+        if rule.then.type != "disease" or rule.role != "core" or rule.cf <= 0.0:
+            continue
+        paths = _expand_rule_paths(rule, rules_by_target, symptom_ids, set())
+        for path in paths:
+            has_distinctive = any(s not in common_symptoms for s in path)
+            common_count = sum(1 for s in path if s in common_symptoms)
+            if not has_distinctive and common_count < 2:
+                errors.append(
+                    f"Luật lõi '{rule.id}' vi phạm điều kiện triệu chứng chung: "
+                    f"tồn tại đường kích hoạt chỉ cần 1 triệu chứng chung ({sorted(path)})."
+                )
+                break
 
 
 def _warn_common_and_secondary_rules(
@@ -390,7 +490,7 @@ def _warn_common_and_secondary_rules(
     raw_frames: dict[str, DiseaseFrame],
     warnings: list[str],
 ) -> None:
-    """Cảnh báo luật CF > 0.35 chỉ dùng triệu chứng chung hoặc luật chỉ dùng triệu chứng có thể kèm."""
+    """Cảnh báo luật support CF > 0.35 chỉ dùng triệu chứng chung hoặc luật chỉ dùng triệu chứng có thể kèm."""
     secondary_markers = ("you may also have", "may also get", "can also cause", "có thể kèm")
     primary_markers = (
         "main symptoms",
@@ -407,10 +507,14 @@ def _warn_common_and_secondary_rules(
         if not pos_syms or has_intermediate:
             continue
 
-        if rule.cf > 0.35 and all(s in common_symptoms for s in pos_syms):
+        if (
+            rule.role == "support"
+            and rule.cf > 0.35
+            and all(s in common_symptoms for s in pos_syms)
+        ):
             warnings.append(
                 f"Triệu chứng chung: luật '{rule.id}' có cf={rule.cf} > 0.35 "
-                f"nhưng mọi symptom_id trong all/any ({pos_syms}) đều xuất hiện ở >= 3 bệnh."
+                f"nhưng mọi symptom_id trong all/any ({pos_syms}) đều là triệu chứng chung."
             )
 
         warned_secondary = False

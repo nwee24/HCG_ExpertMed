@@ -20,9 +20,13 @@ def format_stats(kb: KnowledgeBase) -> str:
         group_rules = [r for r in kb.rules if r.group == group_id]
         draft_count = sum(1 for r in group_rules if r.status == "draft")
         verified_count = sum(1 for r in group_rules if r.status == "verified")
+        core_count = sum(1 for r in group_rules if r.role == "core")
+        support_count = sum(1 for r in group_rules if r.role == "support")
+        neg_count = sum(1 for r in group_rules if r.role == "negative")
         lines.append(
             f"- {group_id}: tổng {len(group_rules)} luật "
-            f"(draft: {draft_count}, verified: {verified_count})"
+            f"(core: {core_count}, support: {support_count}, negative: {neg_count} | "
+            f"draft: {draft_count}, verified: {verified_count})"
         )
 
     rf_draft = sum(1 for rf in kb.red_flags if rf.status == "draft")
@@ -61,10 +65,20 @@ def format_group_rules(kb: KnowledgeBase, group: Optional[str] = None) -> str:
             ev_str = f"\n    - {ev_lines}"
         else:
             ev_str = rule.evidence
+        role_labels = {
+            "core": "luật lõi",
+            "support": "luật phụ",
+            "negative": "luật loại trừ",
+        }
+        role_str = (
+            f" | role={rule.role} ({role_labels[rule.role]})"
+            if rule.role in role_labels
+            else " | role=intermediate"
+        )
         lines.append(
             "\n".join(
                 [
-                    f"[{rule.id}] ({rule.status}) | CF={rule.cf} | priority={rule.priority}",
+                    f"[{rule.id}] ({rule.status}){role_str} | CF={rule.cf} | priority={rule.priority}",
                     f"  Tên     : {rule.name}",
                     f"  Điều kiện: {' ; '.join(cond_parts)} -> {rule.then.type}:{rule.then.fact_id}",
                     f"  Nguồn   : {src_str}",

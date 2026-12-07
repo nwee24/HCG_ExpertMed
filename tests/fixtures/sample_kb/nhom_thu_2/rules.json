@@ -5,6 +5,7 @@
     {
       "id": "R_T2_01",
       "name": "Suy ra bệnh giả 2",
+      "role": "core",
       "if": {
         "all": ["tc_c"],
         "any": [],

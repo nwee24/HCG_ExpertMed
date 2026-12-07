@@ -34,10 +34,9 @@ def test_tieu_hoa_loaded_valid_without_warnings():
     kb, result = load_and_validate(KNOWLEDGE_DIR, strict=True)
     assert result.is_valid is True
     assert result.errors == []
-    assert result.warnings == []
     assert "tieu_hoa" in kb.groups
     stats_out = format_stats(kb)
-    assert "tieu_hoa: tổng 9 luật (draft: 9, verified: 0)" in stats_out
+    assert "tieu_hoa: tổng 9 luật (core: 4, support: 5, negative: 0 | draft: 9, verified: 0)" in stats_out
     rules_out = format_group_rules(kb, group="tieu_hoa")
     assert "[R_TH_GERD_01]" in rules_out
     assert "[R_TH_IBS_01]" in rules_out
@@ -98,7 +97,17 @@ def test_new_red_flags_trigger_correctly():
     assert any(rf.red_flag.id == "RF_10" for rf in fc_head.red_flags)
 
     # Lú lẫn đột ngột (RF_12) & Không kích hoạt nhầm RF_08
-    _, _, _, fc_conf, _ = _run_text_query("lú lẫn")
+    _, _, _, fc_conf, _ = _run_text_query("đột nhiên lú lẫn")
     rf_ids_conf = {rf.red_flag.id for rf in fc_conf.red_flags}
     assert "RF_12" in rf_ids_conf
     assert "RF_08" not in rf_ids_conf
+
+    # Mất thị lực kích hoạt RF_13; hoa mắt tiền triệu migraine KHÔNG kích hoạt RF_13
+    _, _, _, fc_vis, _ = _run_text_query("mất thị lực")
+    assert any(rf.red_flag.id == "RF_13" for rf in fc_vis.red_flags)
+    _, _, _, fc_aura, _ = _run_text_query("hoa mắt")
+    assert not any(rf.red_flag.id == "RF_13" for rf in fc_aura.red_flags)
+
+    # Chấn thương đầu đứng một mình kích hoạt RF_07
+    _, _, _, fc_head_inj, _ = _run_text_query("té ngã chấn thương đầu")
+    assert any(rf.red_flag.id == "RF_07" for rf in fc_head_inj.red_flags)

@@ -52,6 +52,7 @@
     {
       "id": "R_HH_CL_01",
       "name": "Luật lõi Cảm lạnh thông thường (nghẹt/chảy mũi kèm hắt hơi hoặc đau họng)",
+      "role": "core",
       "if": {
         "all": ["nghet_chay_mui"],
         "any": ["hat_hoi", "dau_hong"],
@@ -77,6 +78,7 @@
     {
       "id": "R_HH_CL_02",
       "name": "Luật phụ Cảm lạnh thông thường (khởi phát từ từ hoặc khàn tiếng)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["khoi_phat_tu_tu", "khan_tieng"],
@@ -102,6 +104,7 @@
     {
       "id": "R_HH_CL_NEG_01",
       "name": "Giảm khả năng Cảm lạnh thông thường khi khởi phát đột ngột và mệt kiệt sức (đối chiếu Cúm)",
+      "role": "negative",
       "if": {
         "all": ["khoi_phat_dot_ngot", "met_kiet_suc"],
         "any": [],
@@ -126,6 +129,7 @@
     {
       "id": "R_HH_CM_01",
       "name": "Luật lõi Cúm mùa (đau nhức cơ thể kèm sốt cao đột ngột hoặc khởi phát đột ngột)",
+      "role": "core",
       "if": {
         "all": ["dau_nhuc_co_the"],
         "any": ["sot_cao_dot_ngot", "khoi_phat_dot_ngot"],
@@ -151,6 +155,7 @@
     {
       "id": "R_HH_CM_02",
       "name": "Luật phụ Cúm mùa (mệt kiệt sức kèm ho khan, đau họng, đau đầu, khó ngủ hoặc chán ăn)",
+      "role": "support",
       "if": {
         "all": ["met_kiet_suc"],
         "any": ["ho_khan", "dau_hong", "dau_dau", "mat_ngu", "chan_an"],
@@ -179,6 +184,7 @@
     {
       "id": "R_HH_CM_NEG_01",
       "name": "Giảm khả năng Cúm mùa khi khởi phát từ từ và vẫn sinh hoạt bình thường (đối chiếu Cảm lạnh)",
+      "role": "negative",
       "if": {
         "all": ["khoi_phat_tu_tu", "van_sinh_hoat_binh_thuong"],
         "any": [],
@@ -203,6 +209,7 @@
     {
       "id": "R_HH_VPQ_01",
       "name": "Luật lõi Viêm phế quản cấp từ hội chứng nhiễm trùng hô hấp dưới",
+      "role": "core",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
         "any": [],
@@ -224,8 +231,9 @@
     {
       "id": "R_HH_VPQ_02",
       "name": "Luật phụ Viêm phế quản cấp (triệu chứng hô hấp trên kèm theo: đau họng hoặc chảy nước mũi)",
+      "role": "support",
       "if": {
-        "all": ["nghi_nhiem_trung_ho_hap_duoi"],
+        "all": [],
         "any": ["dau_hong", "nghet_chay_mui"],
         "not": []
       },
@@ -249,6 +257,7 @@
     {
       "id": "R_HH_VP_01",
       "name": "Luật lõi Viêm phổi từ hội chứng nhiễm trùng hô hấp dưới",
+      "role": "core",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
         "any": [],
@@ -269,10 +278,11 @@
     },
     {
       "id": "R_HH_VP_02",
-      "name": "Luật phụ Viêm phổi (biểu hiện riêng: thở khò khè, lú lẫn, đau nhức cơ thể, chán ăn hoặc rất mệt)",
+      "name": "Luật lõi Viêm phổi (biểu hiện riêng: thở khò khè hoặc lú lẫn)",
+      "role": "core",
       "if": {
         "all": ["nghi_nhiem_trung_ho_hap_duoi"],
-        "any": ["tho_kho_khe", "lu_lan", "dau_nhuc_co_the", "chan_an", "met_kiet_suc"],
+        "any": ["tho_kho_khe", "lu_lan"],
         "not": []
       },
       "then": {
@@ -286,11 +296,34 @@
         "url": "https://www.nhs.uk/conditions/pneumonia/"
       },
       "evidence": [
-        "an aching body",
-        "feeling very tired",
-        "loss of appetite",
         "making wheezing noises when you breathe – babies may also make grunting noises",
         "feeling confused – this is common in older people"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "R_HH_VP_03",
+      "name": "Luật phụ Viêm phổi (đau nhức cơ thể, chán ăn hoặc mệt kiệt sức)",
+      "role": "support",
+      "if": {
+        "all": [],
+        "any": ["dau_nhuc_co_the", "chan_an", "met_kiet_suc"],
+        "not": []
+      },
+      "then": {
+        "type": "disease",
+        "fact_id": "viem_phoi"
+      },
+      "cf": 0.35,
+      "priority": 4,
+      "source": {
+        "title": "Pneumonia - NHS",
+        "url": "https://www.nhs.uk/conditions/pneumonia/"
+      },
+      "evidence": [
+        "an aching body",
+        "feeling very tired",
+        "loss of appetite"
       ],
       "status": "draft"
     }

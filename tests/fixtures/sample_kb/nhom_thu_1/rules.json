@@ -26,6 +26,7 @@
     {
       "id": "R_T1_01",
       "name": "Suy ra bệnh giả 1",
+      "role": "core",
       "if": {
         "all": ["trung_gian_1"],
         "any": [],

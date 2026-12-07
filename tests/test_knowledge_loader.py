@@ -105,6 +105,7 @@ def test_dynamic_third_group_discovered_without_code_change(tmp_path: Path):
                     {
                         "id": "R_T3_01",
                         "name": "Luật giả 3",
+                        "role": "core",
                         "if": {"all": ["tc_a"], "any": [], "not": []},
                         "then": {"type": "disease", "fact_id": "benh_gia_3"},
                         "cf": 0.5,
@@ -466,6 +467,7 @@ def test_validate_warns_when_cf_gt_035_uses_only_common_symptoms(tmp_path: Path)
                 {
                     "id": "R_CM_1",
                     "name": "Dùng tc_c 1",
+                    "role": "support",
                     "if": {"all": ["tc_c"], "any": [], "not": []},
                     "then": {"type": "disease", "fact_id": "benh_gia_1"},
                     "cf": 0.35,
@@ -474,8 +476,20 @@ def test_validate_warns_when_cf_gt_035_uses_only_common_symptoms(tmp_path: Path)
                     "status": "draft",
                 },
                 {
+                    "id": "R_CM_1B_CORE",
+                    "name": "Core cho benh_gia_1b",
+                    "role": "core",
+                    "if": {"all": ["tc_a", "tc_b"], "any": [], "not": []},
+                    "then": {"type": "disease", "fact_id": "benh_gia_1b"},
+                    "cf": 0.7,
+                    "source": {"title": "Src", "url": "https://example.org/cm1bc"},
+                    "evidence": "Main symptom B.",
+                    "status": "draft",
+                },
+                {
                     "id": "R_CM_1B",
                     "name": "Dùng tc_c 1b với CF > 0.35",
+                    "role": "support",
                     "if": {"all": ["tc_c"], "any": [], "not": []},
                     "then": {"type": "disease", "fact_id": "benh_gia_1b"},
                     "cf": 0.5,
@@ -484,6 +498,25 @@ def test_validate_warns_when_cf_gt_035_uses_only_common_symptoms(tmp_path: Path)
                     "status": "draft",
                 },
             ]
+        ),
+    )
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: (
+            d["rules"][0].__setitem__("role", "support"),
+            d["rules"].append(
+                {
+                    "id": "R_T2_CORE",
+                    "name": "Core giả 2",
+                    "role": "core",
+                    "if": {"all": ["tc_a", "tc_b"], "any": [], "not": []},
+                    "then": {"type": "disease", "fact_id": "benh_gia_2"},
+                    "cf": 0.7,
+                    "source": {"title": "Src", "url": "https://example.org/t2c"},
+                    "evidence": "Main symptom B.",
+                    "status": "draft",
+                }
+            ),
         ),
     )
 
@@ -516,3 +549,112 @@ def test_validate_warns_when_rule_uses_only_secondary_symptoms(tmp_path: Path):
     )
     _, res2 = load_and_validate(kb_dir2, strict=True)
     assert any("có thể kèm" in w and "R_T2_01" in w for w in res2.warnings)
+
+
+def test_validate_requires_role_and_core_rule_for_each_disease(tmp_path: Path):
+    kb_dir = _copy_fixture_kb(tmp_path / "missing_role")
+    _mutate_json(
+        kb_dir / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].__setitem__("role", "support"),
+    )
+    _, res = load_and_validate(kb_dir, strict=False)
+    assert res.is_valid is False
+    assert any("thiếu luật lõi" in err and "benh_gia_2" in err for err in res.errors)
+
+    kb_dir2 = _copy_fixture_kb(tmp_path / "none_role")
+    _mutate_json(
+        kb_dir2 / "nhom_thu_2" / "rules.json",
+        lambda d: d["rules"][0].pop("role", None),
+    )
+    _, res2 = load_and_validate(kb_dir2, strict=False)
+    assert res2.is_valid is False
+    assert any("thiếu trường 'role'" in err and "R_T2_01" in err for err in res2.errors)
+
+
+def test_validate_core_rule_paths_with_common_symptoms(tmp_path: Path):
+    # tc_c xuất hiện ở 2 bệnh cùng nhóm -> là triệu chứng chung
+    kb_dir = _copy_fixture_kb(tmp_path / "core_bad")
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "diseases.json",
+        lambda d: d["frames"].append(
+            {
+                "id": "benh_gia_1b",
+                "is_frame_class": False,
+                "name": "Bệnh giả 1b",
+                "group": "nhom_thu_1",
+                "is_a": "frame_nhom_1",
+                "typical_symptoms": ["tc_c"],
+                "source": {"title": "Src 1b", "url": "https://example.org/1b"},
+            }
+        ),
+    )
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"].append(
+            {
+                "id": "R_BAD_CORE",
+                "name": "Core vi phạm vì ANY=[tc_c, tc_b]",
+                "role": "core",
+                "if": {"all": [], "any": ["tc_c", "tc_b"], "not": []},
+                "then": {"type": "disease", "fact_id": "benh_gia_1b"},
+                "cf": 0.7,
+                "source": {"title": "Src", "url": "https://example.org/bad"},
+                "evidence": "Main symptom C or B.",
+                "status": "draft",
+            }
+        ),
+    )
+    _, res = load_and_validate(kb_dir, strict=False)
+    assert res.is_valid is False
+    assert any("vi phạm điều kiện triệu chứng chung" in e and "R_BAD_CORE" in e for e in res.errors)
+
+    # Đổi thành ALL=[tc_c], ANY=[tc_b, tc_a] -> mọi đường đều có >= 2 triệu chứng chung khác nhau -> hợp lệ
+    _mutate_json(
+        kb_dir / "nhom_thu_1" / "rules.json",
+        lambda d: d["rules"][-1].__setitem__("if", {"all": ["tc_c"], "any": ["tc_b", "tc_a"], "not": []}),
+    )
+    _, res_ok = load_and_validate(kb_dir, strict=True)
+    assert res_ok.is_valid is True
+
+
+def test_forward_chain_requires_core_rule_before_concluding_disease():
+    from app.inference_engine import forward_chain
+    from app.schemas import ProductionRule
+    from app.working_memory import WorkingMemory
+
+    r_support = ProductionRule.model_validate(
+        {
+            "id": "R_SUP",
+            "name": "Support only",
+            "role": "support",
+            "if": {"all": ["tc_a"], "any": [], "not": []},
+            "then": {"type": "disease", "fact_id": "benh_x"},
+            "cf": 0.5,
+            "source": {"title": "S", "url": "https://example.org/s"},
+            "evidence": "Symptom A.",
+            "status": "verified",
+        }
+    )
+    r_core = ProductionRule.model_validate(
+        {
+            "id": "R_CORE",
+            "name": "Core rule",
+            "role": "core",
+            "if": {"all": ["tc_b"], "any": [], "not": []},
+            "then": {"type": "disease", "fact_id": "benh_x"},
+            "cf": 0.7,
+            "source": {"title": "S", "url": "https://example.org/c"},
+            "evidence": "Symptom B.",
+            "status": "verified",
+        }
+    )
+    wm = WorkingMemory()
+    wm.set_fact("tc_a", 1.0, fact_type="symptom", source_type="user")
+    res_only_sup = forward_chain(wm, [r_support, r_core], [], include_draft=False)
+    assert res_only_sup.diseases == []
+
+    wm.set_fact("tc_b", 1.0, fact_type="symptom", source_type="user")
+    res_with_core = forward_chain(wm, [r_support, r_core], [], include_draft=False)
+    assert len(res_with_core.diseases) == 1
+    assert res_with_core.diseases[0].fact_id == "benh_x"
+    assert res_with_core.diseases[0].cf > 0.7

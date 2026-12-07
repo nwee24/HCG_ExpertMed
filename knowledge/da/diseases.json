@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "group_id": "da",
+  "group_name": "Nhóm bệnh Da liễu",
+  "frames": [
+    {
+      "id": "nhom_da",
+      "is_frame_class": true,
+      "name": "Bệnh Da liễu",
+      "group": "da",
+      "is_a": "benh_tong_quat",
+      "typical_symptoms": [
+        "ngua_da"
+      ],
+      "secondary_symptoms": [],
+      "risk_level": "thap",
+      "department": "Khoa Da liễu",
+      "care_advice": [
+        "Giữ vùng da sạch, khô thoáng; tránh gãi hoặc cạy nặn làm trầy xước và nhiễm trùng da",
+        "Hạn chế tiếp xúc xà phòng mạnh, chất tẩy rửa hoặc tác nhân dễ gây kích ứng"
+      ],
+      "danger_signs_urgent": [
+        "Tổn thương da lan rộng nhanh, đau nóng, sưng nề, chảy dịch hoặc mưng mủ kèm sốt"
+      ],
+      "danger_signs_emergency": [
+        "Phát ban kèm sưng môi/lưỡi/họng đột ngột, khó thở hoặc ngất xỉu (nghi phản vệ)"
+      ],
+      "source": {
+        "title": "NHS - Skin conditions",
+        "url": "https://www.nhs.uk/conditions/atopic-eczema/"
+      }
+    },
+    {
+      "id": "eczema",
+      "is_frame_class": false,
+      "name": "Viêm da cơ địa (Chàm / Eczema)",
+      "group": "da",
+      "is_a": "nhom_da",
+      "typical_symptoms": [
+        "da_kho_bong_vay",
+        "ton_thuong_nep_gap",
+        "da_phong_rop_chay_mau"
+      ],
+      "secondary_symptoms": [
+        "ngua_da"
+      ],
+      "risk_level": "thap",
+      "department": "Khoa Da liễu",
+      "care_advice": [
+        "Thoa kem dưỡng ẩm (emollient) thường xuyên ít nhất 2 lần mỗi ngày, kể cả khi da đã dịu",
+        "Dùng dung dịch dịu nhẹ thay cho xà phòng; tránh gãi mạnh, giữ mát cơ thể và cắt ngắn móng tay",
+        "Tránh các yếu tố kích phát như xà phòng, bột giặt mạnh, lông thú hoặc chất liệu dễ kích ứng"
+      ],
+      "danger_signs_urgent": [
+        "Vùng chàm phồng rộp, đóng vảy tiết dịch hoặc có nốt mủ, đau nóng sưng, lan nhanh hoặc kèm sốt/mệt mỏi"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Atopic eczema - NHS",
+        "url": "https://www.nhs.uk/conditions/atopic-eczema/symptoms/"
+      }
+    },
+    {
+      "id": "hives",
+      "is_frame_class": false,
+      "name": "Mày đay",
+      "group": "da",
+      "is_a": "nhom_da",
+      "typical_symptoms": [
+        "san_phu_noi_go",
+        "da_cham_chich_rat"
+      ],
+      "secondary_symptoms": [
+        "ngua_da"
+      ],
+      "risk_level": "thap",
+      "department": "Khoa Da liễu / Dị ứng",
+      "care_advice": [
+        "Theo dõi và tránh yếu tố nghi ngờ kích phát như thức ăn lạ, thuốc, phấn hoa, côn trùng đốt hoặc quần áo bó sát",
+        "Có thể hỏi dược sĩ hoặc bác sĩ về thuốc kháng histamin phù hợp nếu ngứa nhiều"
+      ],
+      "danger_signs_urgent": [
+        "Mày đay không cải thiện sau 2 ngày, lan rộng nhanh, tái đi tái lại, kèm sốt hoặc sưng phù dưới da"
+      ],
+      "danger_signs_emergency": [
+        "Sưng môi, miệng, họng hoặc lưỡi đột ngột; khó thở, thở khò khè; choáng váng hoặc ngất xỉu (gọi 115 ngay)"
+      ],
+      "source": {
+        "title": "Hives - NHS",
+        "url": "https://www.nhs.uk/conditions/hives/"
+      }
+    },
+    {
+      "id": "acne",
+      "is_frame_class": false,
+      "name": "Mụn trứng cá",
+      "group": "da",
+      "is_a": "nhom_da",
+      "typical_symptoms": [
+        "mun_tren_da",
+        "da_dau_nhon",
+        "cuc_u_dau_duoi_da",
+        "seo_sau_mun"
+      ],
+      "secondary_symptoms": [],
+      "risk_level": "thap",
+      "department": "Khoa Da liễu",
+      "care_advice": [
+        "Rửa mặt dịu nhẹ tối đa 2 lần/ngày; tẩy trang sạch cuối ngày và chọn sản phẩm không gây bít tắc lỗ chân lông",
+        "Không tự ý nặn hoặc chà xát mạnh vùng mụn vì dễ gây viêm nặng hơn và để lại sẹo"
+      ],
+      "danger_signs_urgent": [
+        "Mụn nhiều, cục u sâu đau, để lại sẹo hoặc có dấu hiệu nhiễm trùng (nóng, đỏ, sưng nhiều)"
+      ],
+      "danger_signs_emergency": [],
+      "source": {
+        "title": "Acne - NHS",
+        "url": "https://www.nhs.uk/conditions/acne/"
+      }
+    }
+  ]
+}

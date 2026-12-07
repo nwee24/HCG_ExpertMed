@@ -1,0 +1,217 @@
+{
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "HH_01",
+      "text": "nghẹt mũi, hắt hơi, đau họng, khàn tiếng",
+      "expected_top_disease": "cam_lanh",
+      "forbidden_diseases": ["trao_nguoc_da_day"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_02",
+      "text": "nghẹt mũi, hắt hơi",
+      "expected_top_disease": "cam_lanh",
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_03",
+      "text": "sốt cao đột ngột, đau nhức cơ thể, ho khan, mệt kiệt sức",
+      "expected_top_disease": "cum_mua",
+      "forbidden_diseases": ["benh_mat_ngu"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_04",
+      "text": "sốt cao đột ngột, đau nhức cơ thể",
+      "expected_top_disease": "cum_mua",
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_05",
+      "text": "ho có đờm, đau ngực khi ho, sốt",
+      "expected_any_diseases": ["viem_phe_quan_cap", "viem_phoi"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_06",
+      "text": "sốt cao đột ngột và ho có đờm",
+      "expected_any_diseases": ["viem_phe_quan_cap", "viem_phoi"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "HH_RF_01",
+      "text": "khó thở nặng, môi tím",
+      "expected_red_flags": ["RF_01"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "HH_RF_02",
+      "text": "thở dốc không nói được",
+      "expected_red_flags": ["RF_01"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "TH_01",
+      "text": "ợ nóng, vị chua trong miệng, nặng hơn khi nằm",
+      "expected_top_disease": "trao_nguoc_da_day",
+      "expected_insufficient": false
+    },
+    {
+      "id": "TH_02",
+      "text": "tiêu chảy, nôn, sốt, bắt đầu đột ngột",
+      "expected_top_disease": "viem_da_day_ruot_cap",
+      "forbidden_diseases": ["migraine", "viem_da_day"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "TH_03",
+      "text": "đau quặn bụng đỡ sau đi tiêu, đầy hơi, táo bón xen tiêu chảy kéo dài 4 tuần",
+      "expected_top_disease": "hoi_chung_ruot_kich_thich",
+      "forbidden_diseases": ["viem_da_day"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "TH_04",
+      "text": "đau bụng, khó tiêu, đầy chướng bụng, nhanh no, buồn nôn",
+      "expected_top_disease": "viem_da_day",
+      "forbidden_diseases": ["migraine"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_01",
+      "text": "đau một bên đầu kiểu mạch đập, buồn nôn, sợ ánh sáng",
+      "expected_top_disease": "migraine",
+      "forbidden_diseases": ["viem_da_day"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_02",
+      "text": "đau hai bên đầu như bị siết chặt, vẫn sinh hoạt bình thường",
+      "expected_top_disease": "dau_dau_cang_thang",
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_03",
+      "text": "chóng mặt quay cuồng khi xoay đầu",
+      "expected_top_disease": "chong_mat_tien_dinh",
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_04",
+      "text": "khó ngủ, thức giấc nhiều lần, mệt ban ngày",
+      "expected_top_disease": "benh_mat_ngu",
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_05",
+      "text": "tôi không ngủ được",
+      "expected_top_disease": "benh_mat_ngu",
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_06",
+      "text": "tôi đau đầu",
+      "expected_insufficient": true
+    },
+    {
+      "id": "TK_RF_01",
+      "text": "chóng mặt quay cuồng, nói khó",
+      "expected_top_disease": "chong_mat_tien_dinh",
+      "expected_red_flags": ["RF_08"],
+      "expected_insufficient": false
+    },
+    {
+      "id": "TK_RF_02",
+      "text": "đột nhiên lú lẫn",
+      "expected_red_flags": ["RF_12"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "TK_RF_03",
+      "text": "mất thị lực",
+      "expected_red_flags": ["RF_13"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "TK_NO_RF_AURA",
+      "text": "hoa mắt",
+      "forbidden_red_flags": ["RF_13"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "TK_RF_07",
+      "text": "té ngã chấn thương đầu",
+      "expected_red_flags": ["RF_07"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "DA_01",
+      "text": "da khô nứt bong vảy ở khuỷu tay, ngứa",
+      "expected_top_disease": "eczema",
+      "expected_insufficient": false
+    },
+    {
+      "id": "DA_02",
+      "text": "nổi sẩn gồ ngứa châm chích",
+      "expected_top_disease": "hives",
+      "expected_insufficient": false
+    },
+    {
+      "id": "DA_03",
+      "text": "da nhờn nhiều mụn đầu đen",
+      "expected_top_disease": "acne",
+      "expected_insufficient": false
+    },
+    {
+      "id": "DA_04",
+      "text": "tôi bị ngứa",
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_HUNGRY",
+      "text": "tôi đang đói",
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_NAUSEA",
+      "text": "tôi bị buồn nôn",
+      "forbidden_diseases": ["migraine"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_TIRED",
+      "text": "tôi mệt",
+      "forbidden_diseases": ["benh_mat_ngu"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_NORMAL",
+      "text": "tôi vẫn sinh hoạt bình thường",
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_TINNITUS",
+      "text": "tôi bị ù tai",
+      "forbidden_diseases": ["chong_mat_tien_dinh"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_DIARRHOEA",
+      "text": "tôi bị tiêu chảy",
+      "forbidden_diseases": ["hoi_chung_ruot_kich_thich"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_LYING",
+      "text": "nặng hơn khi nằm",
+      "forbidden_diseases": ["trao_nguoc_da_day"],
+      "expected_insufficient": true
+    },
+    {
+      "id": "NOISE_HOARSE",
+      "text": "khàn tiếng",
+      "expected_insufficient": true
+    }
+  ]
+}

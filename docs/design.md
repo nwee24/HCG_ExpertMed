@@ -206,8 +206,9 @@ Mọi nhóm dùng chung danh mục này, không trùng `id`.
 
 ### 3.4. `knowledge/<nhom>/rules.json` (Luật sản xuất)
 
-> **Quy ước sử dụng `not` và luật `CF` âm:**
-> - **Loại trừ / giảm niềm tin bệnh bằng luật có `cf` âm** (`cf ∈ [-1, 0)`), ví dụ có triệu chứng nặng đối nghịch (`tho_nhanh_nang`) thì gán `cf = -0.6` vào bệnh nhẹ tương ứng; khi đó `COMBINE_CF` sẽ áp dụng công thức kết hợp hai giá trị trái dấu.
+> **Quy ước `role` và sử dụng `not` / luật `CF` âm:**
+> - Mỗi luật chẩn đoán bệnh (`then.type == "disease"`) **bắt buộc** khai báo `"role": "core" | "support" | "negative"` (luật `intermediate` không cần `role`). Một bệnh chỉ được đưa vào kết quả khi có **ít nhất 1 luật `core`** đã bắn dương; luật `support` chỉ cộng thêm CF khi bệnh đã có luật `core` bắn; luật `negative` luôn áp dụng khi bắn.
+> - **Loại trừ / giảm niềm tin bệnh bằng luật có `cf` âm** (`cf ∈ [-1, 0)`), gán `"role": "negative"`, ví dụ có triệu chứng nặng đối nghịch (`tho_nhanh_nang`) thì gán `cf = -0.6` vào bệnh nhẹ tương ứng; khi đó `COMBINE_CF` sẽ áp dụng công thức kết hợp hai giá trị trái dấu.
 > - **Không dùng `"not"` trong các luật thông thường.** Trường `"not"` vẫn được giữ trong schema cho các trường hợp thật sự cần thiết, nhưng phải hiểu chặt rằng: **luật có `"not"` chỉ bắn khi người dùng đã trả lời rõ `"Không"`** (`CF < -0.2`, tức `-CF > 0.2`), tuyệt đối không bắn khi triệu chứng chưa hỏi (`CF = 0.0`) hay trả lời `"Không rõ"` (`CF = 0.0`).
 
 ```json
@@ -468,13 +469,15 @@ HÀM FORWARD_CHAIN(WM, all_rules, red_flags, include_draft = False):
 
             cf_đóng_góp = cf_premise * rule.cf
             fact_đích = rule.then.fact_id
+            Nếu rule.then.type == "disease" VÀ rule.role == "core" VÀ cf_đóng_góp > 0:
+                đánh_dấu fact_đích vào tập_bệnh_có_core
             cf_cũ = WM.get_cf(fact_đích, mặc_định = 0.0)
             cf_mới = COMBINE_CF(cf_cũ, cf_đóng_góp)
 
             WM.set_fact(fact_đích, cf_mới, type = rule.then.type, source_type = "inferred")
-            WM.ghi_vết(rule, cf_premise, cf_đóng_góp, cf_cũ, cf_mới)
+            WM.ghi_vết(rule, cf_premise, cf_đóng_góp, cf_cũ, cf_mới)   // ghi kèm rule.role ("luật lõi" / "luật phụ" / "luật loại trừ")
 
-    kết_quả_bệnh = Sắp xếp các disease fact trong WM (cf > 0) theo CF giảm dần
+    kết_quả_bệnh = Sắp xếp các disease fact trong WM (cf > 0 VÀ thuộc tập_bệnh_có_core) theo CF giảm dần
     Trả về (cảnh_báo_đỏ, kết_quả_bệnh, đã_dùng_draft)
 ```
 

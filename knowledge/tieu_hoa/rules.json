@@ -5,6 +5,7 @@
     {
       "id": "R_TH_GERD_01",
       "name": "Luật lõi Trào ngược dạ dày thực quản (ợ nóng hoặc vị chua trong miệng)",
+      "role": "core",
       "if": {
         "all": [],
         "any": ["o_nong", "vi_chua_mieng"],
@@ -30,6 +31,7 @@
     {
       "id": "R_TH_GERD_02",
       "name": "Luật phụ Trào ngược dạ dày thực quản (triệu chứng nặng hơn sau ăn, khi nằm hoặc cúi người)",
+      "role": "support",
       "if": {
         "all": ["nang_hon_khi_nam"],
         "any": [],
@@ -50,10 +52,11 @@
     },
     {
       "id": "R_TH_VDD_01",
-      "name": "Luật lõi Viêm dạ dày (đau bụng hoặc khó tiêu)",
+      "name": "Luật lõi Viêm dạ dày (đau bụng kèm khó tiêu hoặc nhanh no)",
+      "role": "core",
       "if": {
-        "all": [],
-        "any": ["dau_bung", "kho_tieu"],
+        "all": ["dau_bung"],
+        "any": ["kho_tieu", "nhanh_no"],
         "not": []
       },
       "then": {
@@ -69,16 +72,18 @@
       "evidence": [
         "Symptoms of gastritis include:",
         "tummy pain",
-        "indigestion"
+        "indigestion",
+        "you feel full after a very small meal"
       ],
       "status": "draft"
     },
     {
       "id": "R_TH_VDD_02",
-      "name": "Luật phụ Viêm dạ dày (đầy chướng bụng, nhanh no hoặc kém ăn)",
+      "name": "Luật phụ Viêm dạ dày (đầy chướng bụng hoặc kém ăn)",
+      "role": "support",
       "if": {
         "all": [],
-        "any": ["day_chuong_bung", "nhanh_no", "chan_an"],
+        "any": ["day_chuong_bung", "chan_an"],
         "not": []
       },
       "then": {
@@ -93,14 +98,14 @@
       },
       "evidence": [
         "feeling full and bloated",
-        "not feeling as hungry as usual",
-        "you feel full after a very small meal"
+        "not feeling as hungry as usual"
       ],
       "status": "draft"
     },
     {
       "id": "R_TH_VDD_03",
       "name": "Luật phụ Viêm dạ dày (buồn nôn hoặc nôn mửa)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["buon_non", "non_mua"],
@@ -125,6 +130,7 @@
     {
       "id": "R_TH_VDDR_01",
       "name": "Luật lõi Viêm dạ dày ruột cấp (tiêu chảy kèm nôn mửa hoặc buồn nôn)",
+      "role": "core",
       "if": {
         "all": ["tieu_chay"],
         "any": ["non_mua", "buon_non"],
@@ -151,6 +157,7 @@
     {
       "id": "R_TH_VDDR_02",
       "name": "Luật phụ Viêm dạ dày ruột cấp (khởi phát đột ngột kèm sốt, đau đầu hoặc đau nhức cơ thể)",
+      "role": "support",
       "if": {
         "all": ["khoi_phat_dot_ngot"],
         "any": ["sot", "dau_dau", "dau_nhuc_co_the"],
@@ -177,6 +184,7 @@
     {
       "id": "R_TH_IBS_01",
       "name": "Luật lõi Hội chứng ruột kích thích IBS (đau quặn bụng đỡ sau đi tiêu hoặc kèm táo bón)",
+      "role": "core",
       "if": {
         "all": ["dau_bung"],
         "any": ["dau_giam_sau_di_tieu", "tao_bon"],
@@ -202,6 +210,7 @@
     {
       "id": "R_TH_IBS_02",
       "name": "Luật phụ Hội chứng ruột kích thích IBS (triệu chứng trên 4 tuần, đầy bụng hoặc tiêu chảy)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["trieu_chung_tren_4_tuan", "day_chuong_bung", "tieu_chay"],

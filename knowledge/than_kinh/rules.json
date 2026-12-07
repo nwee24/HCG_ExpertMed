@@ -4,9 +4,10 @@
   "rules": [
     {
       "id": "R_TK_MIG_01",
-      "name": "Luật lõi Đau nửa đầu Migraine (đau một bên đầu, kiểu mạch đập hoặc nặng hơn khi cử động)",
+      "name": "Luật lõi Đau nửa đầu Migraine (đau đầu một bên, kiểu mạch đập hoặc nặng hơn khi cử động)",
+      "role": "core",
       "if": {
-        "all": [],
+        "all": ["dau_dau"],
         "any": ["dau_mot_ben_dau", "dau_kieu_mach_dap", "dau_nang_khi_van_dong"],
         "not": []
       },
@@ -28,10 +29,11 @@
     },
     {
       "id": "R_TK_MIG_02",
-      "name": "Luật phụ Đau nửa đầu Migraine (sợ ánh sáng, sợ tiếng ồn hoặc kèm buồn nôn, nôn)",
+      "name": "Luật phụ Đau nửa đầu Migraine (sợ ánh sáng, sợ tiếng ồn, hoa mắt tiền triệu hoặc kèm buồn nôn, nôn)",
+      "role": "support",
       "if": {
         "all": [],
-        "any": ["so_anh_sang", "so_tieng_on", "buon_non", "non_mua"],
+        "any": ["so_anh_sang", "so_tieng_on", "buon_non", "non_mua", "hoa_mat_tien_trieu"],
         "not": []
       },
       "then": {
@@ -54,6 +56,7 @@
     {
       "id": "R_TK_MIG_NEG_01",
       "name": "Giảm khả năng Migraine khi đau cả hai bên đầu và vẫn sinh hoạt bình thường (đối chiếu Đau đầu căng thẳng)",
+      "role": "negative",
       "if": {
         "all": ["dau_hai_ben_dau", "van_sinh_hoat_binh_thuong"],
         "any": [],
@@ -79,8 +82,9 @@
     {
       "id": "R_TK_TH_01",
       "name": "Luật lõi Đau đầu căng thẳng (đau hai bên đầu/mặt/cổ hoặc cảm giác đè ép, siết chặt)",
+      "role": "core",
       "if": {
-        "all": [],
+        "all": ["dau_dau"],
         "any": ["dau_hai_ben_dau", "dau_ep_siet_dau"],
         "not": []
       },
@@ -104,6 +108,7 @@
     {
       "id": "R_TK_TH_02",
       "name": "Luật phụ Đau đầu căng thẳng (nhạy cảm đau khi chạm da đầu hoặc vẫn sinh hoạt bình thường)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["dau_cham_da_dau", "van_sinh_hoat_binh_thuong"],
@@ -128,6 +133,7 @@
     {
       "id": "R_TK_TH_NEG_01",
       "name": "Giảm khả năng Đau đầu căng thẳng khi đau một bên kèm buồn nôn hoặc sợ ánh sáng (đối chiếu Migraine)",
+      "role": "negative",
       "if": {
         "all": ["dau_mot_ben_dau"],
         "any": ["buon_non", "so_anh_sang"],
@@ -154,6 +160,7 @@
     {
       "id": "R_TK_VD_01",
       "name": "Luật lõi Chóng mặt / Rối loạn tiền đình (cảm giác quay cuồng mất thăng bằng)",
+      "role": "core",
       "if": {
         "all": ["chong_mat_quay_cuong"],
         "any": [],
@@ -175,6 +182,7 @@
     {
       "id": "R_TK_VD_02",
       "name": "Luật phụ Chóng mặt / Rối loạn tiền đình (triệu chứng tai trong kèm theo: ù tai hoặc giảm thính lực)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["u_tai", "giam_thinh_luc"],
@@ -196,6 +204,7 @@
     {
       "id": "R_TK_MN_01",
       "name": "Luật lõi Mất ngủ (khó ngủ, thức giấc nhiều lần ban đêm hoặc thức dậy sớm)",
+      "role": "core",
       "if": {
         "all": [],
         "any": ["mat_ngu", "thuc_giac_ban_dem", "thuc_day_som"],
@@ -222,6 +231,7 @@
     {
       "id": "R_TK_MN_02",
       "name": "Luật phụ Mất ngủ (mệt mỏi, cáu gắt hoặc khó tập trung ban ngày)",
+      "role": "support",
       "if": {
         "all": [],
         "any": ["cau_gat_ban_ngay", "met_moi"],

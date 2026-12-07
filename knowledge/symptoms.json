@@ -191,6 +191,13 @@
       "implies": []
     },
     {
+      "id": "lu_lan_dot_ngot",
+      "name": "Lú lẫn đột ngột",
+      "synonyms": ["đột nhiên lú lẫn", "bỗng không biết mình ở đâu", "lú lẫn đột ngột"],
+      "question": "Người bệnh có đột nhiên cảm thấy lú lẫn hoặc bỗng không biết mình đang ở đâu không?",
+      "implies": ["lu_lan"]
+    },
+    {
       "id": "o_nong",
       "name": "Ợ nóng",
       "synonyms": ["ợ nóng", "nóng rát giữa ngực", "nóng rát sau xương ức"],
@@ -314,14 +321,14 @@
       "name": "Đau đầu kiểu mạch đập",
       "synonyms": ["đau kiểu mạch đập", "kiểu mạch đập", "đau giật nhói", "đau nhói theo nhịp tim", "giật giật ở đầu"],
       "question": "Bạn có cảm giác đau giật nhói theo nhịp mạch đập ở vùng đầu không?",
-      "implies": []
+      "implies": ["dau_dau"]
     },
     {
       "id": "dau_nang_khi_van_dong",
       "name": "Đau đầu nặng hơn khi cử động",
       "synonyms": ["đau tăng khi đi lại", "nặng hơn khi cử động", "càng đi càng đau đầu"],
       "question": "Cơn đau đầu của bạn có nặng hơn khi đi lại hoặc cử động không?",
-      "implies": []
+      "implies": ["dau_dau"]
     },
     {
       "id": "so_anh_sang",
@@ -338,10 +345,17 @@
       "implies": []
     },
     {
-      "id": "roi_loan_thi_giac",
-      "name": "Rối loạn thị giác",
-      "synonyms": ["hoa mắt", "nhìn mờ", "nhìn đôi", "mất thị lực", "thấy chớp sáng", "nhìn đường ngoằn ngoèo"],
-      "question": "Bạn có thấy hoa mắt, nhìn mờ, nhìn đôi hoặc lóe sáng bất thường không?",
+      "id": "nhin_doi_mat_thi_luc",
+      "name": "Nhìn đôi, nhìn mờ hoặc mất thị lực",
+      "synonyms": ["nhìn đôi", "mất thị lực", "nhìn mờ"],
+      "question": "Bạn có bị nhìn đôi, nhìn mờ hoặc mất thị lực không?",
+      "implies": []
+    },
+    {
+      "id": "hoa_mat_tien_trieu",
+      "name": "Hoa mắt hoặc thấy chớp sáng (tiền triệu)",
+      "synonyms": ["hoa mắt", "thấy chớp sáng", "nhìn đường ngoằn ngoèo"],
+      "question": "Bạn có thấy hoa mắt, chớp sáng hoặc đường ngoằn ngoèo trước cơn đau đầu không?",
       "implies": []
     },
     {
@@ -377,7 +391,7 @@
       "name": "Cảm giác đè ép hoặc siết chặt quanh đầu",
       "synonyms": ["đè lên đầu", "siết chặt quanh đầu", "như bị siết chặt", "bị siết chặt", "nặng đầu như đeo vòng siết"],
       "question": "Bạn có cảm giác như có vật gì đè ép hoặc siết chặt quanh đầu không?",
-      "implies": []
+      "implies": ["dau_dau"]
     },
     {
       "id": "dau_cham_da_dau",
@@ -466,14 +480,14 @@
     {
       "id": "san_phu_noi_go",
       "name": "Sẩn phù nổi gồ trên da",
-      "synonyms": ["sẩn phù", "nổi gồ", "nổi mẩn đỏ", "mảng đỏ nổi gồ", "nổi cục trên da"],
+      "synonyms": ["sẩn phù", "sẩn gồ", "nổi sẩn gồ", "nổi gồ", "mảng đỏ nổi gồ", "nổi cục trên da"],
       "question": "Trên da có xuất hiện các nốt hoặc mảng nổi gồ lên (sẩn phù) nhiều kích thước không?",
       "implies": []
     },
     {
       "id": "da_cham_chich_rat",
       "name": "Da châm chích hoặc nóng rát",
-      "synonyms": ["châm chích trên da", "nóng rát trên da", "ngứa rát", "xót da"],
+      "synonyms": ["châm chích trên da", "châm chích", "nóng rát trên da", "ngứa rát", "xót da"],
       "question": "Vùng da phát ban có cảm giác châm chích hoặc nóng rát không?",
       "implies": []
     },
@@ -487,7 +501,7 @@
     {
       "id": "mun_tren_da",
       "name": "Nổi nốt mụn trên da",
-      "synonyms": ["nổi mụn", "mụn trên da", "mụn mặt", "mụn lưng", "mụn ngực"],
+      "synonyms": ["nổi mụn", "mụn trên da", "mụn đầu đen", "mụn đầu trắng", "mụn mủ", "mụn mặt", "mụn lưng", "mụn ngực"],
       "question": "Bạn có nổi nhiều nốt mụn trên mặt, ngực hoặc lưng không?",
       "implies": []
     },

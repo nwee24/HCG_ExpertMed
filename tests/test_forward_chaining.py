@@ -26,12 +26,17 @@ def _make_rule(
     cf: float = 0.7,
     priority: int = 5,
     status: str = "verified",
+    role: str | None = None,
 ) -> ProductionRule:
     """Tạo nhanh một ProductionRule phục vụ test."""
+    effective_role = role
+    if effective_role is None and target_type == "disease":
+        effective_role = "negative" if cf < 0.0 else "core"
     return ProductionRule.model_validate(
         {
             "id": rule_id,
             "name": f"Luật {rule_id}",
+            "role": effective_role,
             "if": {
                 "all": all_facts or [],
                 "any": any_facts or [],

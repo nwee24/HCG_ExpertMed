@@ -1,0 +1,21 @@
+# Nhật ký quyết định thiết kế (Decisions)
+
+1. **Độc lập bằng chứng ở `R_HH_VP_02` và `R_HH_VP_03`**:
+   - Vấn đề: Yêu cầu A5 đặt `R_HH_VP_03` dùng `[dau_nhuc_co_the, chan_an, met_kiet_suc]`, nhưng `R_HH_VP_02` cũ từng dùng 3 triệu chứng này.
+   - Quyết định & lý do: Tách `R_HH_VP_02` thành `core` (`ALL=['nghi_nhiem_trung_ho_hap_duoi'], ANY=['tho_kho_khe', 'lu_lan']`) và `R_HH_VP_03` thành `support` (`ANY=['dau_nhuc_co_the', 'chan_an', 'met_kiet_suc']`) để không trùng `symptom_id` trong cùng bệnh `viem_phoi`.
+
+2. **Tạo `app/explainer.py` tối thiểu ở bước hiện tại**:
+   - Vấn đề: Yêu cầu 1 nhắc `explainer (nêu rõ "luật lõi" / "luật phụ")`, trong khi `app/explainer.py` theo lộ trình nằm ở bước (f).
+   - Quyết định & lý do: Lưu `rule_role` trong `InferenceTraceStep`, hiển thị `luật lõi`/`luật phụ` trong `tools/review_rules.py`, cập nhật `docs/design.md` mục 3.4 & 4.3 (chưa dựng API/UI đầy đủ của bước (f)).
+
+3. **Tách triệu chứng thị giác cho `RF_08` và `RF_13`**:
+   - Vấn đề: `roi_loan_thi_giac` gộp cả aura migraine (`hoa mắt`) lẫn dấu hiệu cấp cứu (`nhìn đôi`, `mất thị lực`).
+   - Quyết định & lý do: Thay `roi_loan_thi_giac` bằng `nhin_doi_mat_thi_luc` (cho `RF_08`, `RF_13`) và `hoa_mat_tien_trieu` (cho `R_TK_MIG_02` `support`) để aura migraine không kích hoạt cảnh báo đỏ.
+
+4. **Rà lại điều kiện `ALL`/`ANY` cho 13 Red Flags**:
+   - Vấn đề: `RF_07` cũ dùng `ALL=['dau_dau', 'chan_thuong_dau']` trong khi câu trích NHS chỉ nêu `"have a head injury – for example, from a fall or accident"`.
+   - Quyết định & lý do: Đổi `RF_07` sang `ANY=['chan_thuong_dau']`; các flag còn lại (`RF_01`..`RF_06`, `RF_08`..`RF_13`) khớp đúng cấu trúc "và/hoặc" trong câu `evidence` nguyên văn.
+
+5. **Nguồn tài liệu Bộ Y tế cho nhóm `da`**:
+   - Vấn đề: Kiểm tra tài liệu Da liễu Bộ Y tế (`75/QĐ-BYT` trên `kcb.vn`) có đoạn nguyên văn triệu chứng hay không.
+   - Quyết định & lý do: Chỉ dùng nguồn NHS đã mở trực tiếp và chép nguyên văn; không thêm đoạn Bộ Y tế nếu không mở/đối chiếu được văn bản gốc để tránh bịa nguồn.

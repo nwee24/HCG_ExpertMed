@@ -127,10 +127,10 @@
     },
     {
       "id": "RF_07",
-      "name": "Cảnh báo chấn thương đầu kèm đau đầu",
+      "name": "Cảnh báo chấn thương đầu",
       "if": {
-        "all": ["dau_dau", "chan_thuong_dau"],
-        "any": [],
+        "all": [],
+        "any": ["chan_thuong_dau"],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Đau đầu mới xuất hiện hoặc kèm chấn thương đầu cần được kiểm tra cấp cứu ngay.",
@@ -150,7 +150,7 @@
       "name": "Cảnh báo chóng mặt quay cuồng kèm dấu hiệu thần kinh cấp",
       "if": {
         "all": ["chong_mat_quay_cuong"],
-        "any": ["roi_loan_thi_giac", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
+        "any": ["nhin_doi_mat_thi_luc", "giam_thinh_luc", "noi_kho", "yeu_liet_chi"],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Chóng mặt quay cuồng kèm nhìn đôi/mất thị lực, mất thính lực, nói khó hoặc yếu tê chi cần gọi cấp cứu 115 ngay.",
@@ -233,7 +233,7 @@
       "name": "Cảnh báo lú lẫn đột ngột",
       "if": {
         "all": [],
-        "any": ["lu_lan"],
+        "any": ["lu_lan_dot_ngot"],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Lú lẫn đột ngột (không nhận biết xung quanh) là dấu hiệu nguy hiểm cần gọi cấp cứu 115 ngay.",
@@ -253,7 +253,7 @@
       "name": "Cảnh báo mất thị lực, nhìn mờ hoặc nhìn đôi cấp tính",
       "if": {
         "all": [],
-        "any": ["roi_loan_thi_giac"],
+        "any": ["nhin_doi_mat_thi_luc"],
         "not": []
       },
       "message": "CẢNH BÁO CẤP CỨU 115: Mất thị lực, nhìn mờ hoặc nhìn đôi đột ngột là dấu hiệu cấp cứu cần gọi 115 hoặc đi cấp cứu ngay.",

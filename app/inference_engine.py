@@ -242,6 +242,7 @@ def forward_chain(
 
     used_draft = False
     step_count = 0
+    fired_core_diseases: set[str] = set()
     for lv in range(1, max_level + 1):
         level_rules = rules_by_level.get(lv, [])
         while step_count < max_iterations:
@@ -265,6 +266,8 @@ def forward_chain(
 
             cf_contribution = cf_premise * rule.cf
             target_id = rule.then.fact_id
+            if rule.then.type == "disease" and rule.role == "core" and cf_contribution > 0.0:
+                fired_core_diseases.add(target_id)
             cf_before = wm.get_cf(target_id, default=0.0)
             cf_after = combine_cf(cf_before, cf_contribution)
 
@@ -278,6 +281,7 @@ def forward_chain(
                 InferenceTraceStep(
                     rule_id=rule.id,
                     rule_name=rule.name,
+                    rule_role=rule.role,
                     cf_premise=cf_premise,
                     rule_cf=rule.cf,
                     cf_contribution=cf_contribution,
@@ -291,7 +295,9 @@ def forward_chain(
     diseases = [
         DiseaseCandidate(fact_id=fact.fact_id, cf=fact.cf)
         for fact in wm.facts.values()
-        if fact.fact_type == "disease" and fact.cf > 0.0
+        if fact.fact_type == "disease"
+        and fact.cf > 0.0
+        and fact.fact_id in fired_core_diseases
     ]
     diseases.sort(key=lambda item: (-item.cf, item.fact_id))
     return ForwardChainResult(

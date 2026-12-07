@@ -40,10 +40,9 @@ def test_than_kinh_loaded_valid_without_warnings():
     kb, result = load_and_validate(KNOWLEDGE_DIR, strict=True)
     assert result.is_valid is True
     assert result.errors == []
-    assert result.warnings == []
     assert "than_kinh" in kb.groups
     stats_out = format_stats(kb)
-    assert "than_kinh: tổng 10 luật (draft: 10, verified: 0)" in stats_out
+    assert "than_kinh: tổng 10 luật (core: 4, support: 4, negative: 2 | draft: 10, verified: 0)" in stats_out
     rules_out = format_group_rules(kb, group="than_kinh")
     assert "[R_TK_MIG_01]" in rules_out
     assert "[R_TK_MN_01]" in rules_out

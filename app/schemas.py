@@ -129,6 +129,7 @@ class ProductionRule(BaseModel):
 
     id: str
     name: str
+    role: Optional[Literal["core", "support", "negative"]] = None
     if_: RuleCondition = Field(alias="if")
     then: RuleConsequence
     cf: float
