@@ -155,3 +155,27 @@ python -m pytest -q
 - [docs/cau_hoi_van_dap.md](docs/cau_hoi_van_dap.md): Tổng hợp câu hỏi vấn đáp thường gặp và cách trả lời trung thực.
 - [docs/phan_tich_module_cu.md](docs/phan_tich_module_cu.md): So sánh và phân tích module tham khảo cũ.
 - [HANDOFF.md](HANDOFF.md): Danh sách công việc còn lại và hướng dẫn bàn giao cho nhóm.
+
+---
+
+## 9. Hướng dẫn deploy lên Render.com (máy nào cũng vào link được)
+
+Repo đã kèm sẵn [render.yaml](render.yaml) và [.python-version](.python-version). Khi nối với GitHub, mỗi lần `git push` Render sẽ tự cập nhật web.
+
+1. **Đẩy code mới lên GitHub:** `git push` nhánh `main`.
+2. **Tạo dịch vụ trên Render (`render.com`):**
+   - Đăng nhập bằng tài khoản GitHub → bấm **New +** → chọn **Blueprint** (đọc tự động file `render.yaml`) hoặc **Web Service** → chọn repo `HCG_ExpertMed`.
+   - Nếu tự tạo **Web Service**, điền:
+     - **Runtime:** Python 3 (`3.10.11`)
+     - **Build Command:** `pip install -r requirements.txt`
+     - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1` *(giữ `--workers 1` vì `SessionStore` lưu phiên trong RAM)*
+     - **Health Check Path:** `/api/health`
+3. **Đặt biến môi trường (mục Environment trên Render):**
+   - `EXPERTMED_INCLUDE_DRAFT` = `1` *(bắt buộc nếu vẫn đang dùng các luật `draft`)*
+   - `EXPERTMED_ADMIN_PASSWORD` = mật khẩu riêng đủ mạnh (nếu dùng Blueprint, Render tự sinh mật khẩu ngẫu nhiên; vào **Environment** để xem hoặc đổi)
+   - `EXPERTMED_CORS_ORIGINS` = `https://<ten-app-cua-ban>.onrender.com`
+4. **Giữ web thức 24/7 (tránh Render ngủ sau 15 phút):**
+   - Render gói miễn phí cho `750` giờ/tháng (đủ chạy liên tục 1 dịch vụ cả tháng).
+   - Tạo tài khoản miễn phí tại **UptimeRobot** (`uptimerobot.com`) → **Add New Monitor** (`HTTP(s)`) → dán link `https://<ten-app-cua-ban>.onrender.com/api/health` → chọn chu kỳ **10 phút** (hoặc 5 phút).
+5. **Lưu ý quan trọng khi dùng Render miễn phí:**
+   - Gói miễn phí dùng ổ đĩa tạm thời nên các thay đổi sửa/duyệt luật qua `/admin` trên web Render sẽ trở về bản Git khi server khởi động lại. Muốn lưu lâu dài, hãy duyệt/sửa ở máy cá nhân rồi `git push`.

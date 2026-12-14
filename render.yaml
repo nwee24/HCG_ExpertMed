@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: expertmed
+    runtime: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.11"
+      - key: EXPERTMED_INCLUDE_DRAFT
+        value: "1"
+      - key: EXPERTMED_ADMIN_PASSWORD
+        generateValue: true
+      - key: EXPERTMED_CORS_ORIGINS
+        sync: false
