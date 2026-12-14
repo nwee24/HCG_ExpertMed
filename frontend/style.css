@@ -168,6 +168,7 @@ p:last-child {
 }
 
 @media (min-width: 640px) {
+
   .header-inner,
   .app-container,
   .disclaimer-inner {
@@ -175,12 +176,14 @@ p:last-child {
     padding-left: var(--space-4);
     padding-right: var(--space-4);
   }
+
   .app-container {
     padding-top: var(--space-3);
   }
 }
 
 @media (min-width: 1024px) {
+
   .header-inner,
   .app-container,
   .disclaimer-inner {
@@ -188,9 +191,11 @@ p:last-child {
     padding-left: var(--space-5);
     padding-right: var(--space-5);
   }
+
   .header-inner {
     min-height: 52px;
   }
+
   .app-container {
     flex: 1 0 auto;
     padding-top: 12px;
@@ -199,6 +204,7 @@ p:last-child {
 }
 
 @media (min-width: 1024px) {
+
   .admin-page .header-inner,
   .admin-page .app-container,
   .admin-page .disclaimer-inner {
@@ -328,12 +334,15 @@ p:last-child {
     align-items: center;
     gap: 4px;
   }
+
   .nav-mobile-admin {
     display: none;
   }
+
   .theme-cycle-mobile {
     display: none;
   }
+
   .theme-segmented {
     display: inline-flex;
   }
@@ -441,6 +450,7 @@ p:last-child {
   .stepper-mobile-label {
     display: none;
   }
+
   .step-label {
     display: inline;
   }
@@ -501,10 +511,12 @@ p:last-child {
   .hero-card {
     padding: 12px 14px;
   }
+
   .hero-illustration {
     width: 80px;
     height: 56px;
   }
+
   .hero-desc {
     font-size: 14px;
     line-height: 20px;
@@ -523,6 +535,7 @@ p:last-child {
     max-height: 128px;
     margin-bottom: 12px;
   }
+
   .hero-illustration {
     width: 176px;
     height: 102px;
@@ -566,10 +579,24 @@ p:last-child {
     gap: 24px;
     align-items: start;
   }
+
   .summary-sidebar {
     display: block;
     position: sticky;
     top: 76px;
+  }
+  .workspace-grid.is-step-2 .summary-sidebar {
+    position: static;
+  }
+}
+
+.workspace-grid.is-step-2 .summary-sidebar {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .workspace-grid.is-step-2 #sidebarContent {
+    display: none;
   }
 }
 
@@ -718,6 +745,7 @@ textarea {
     padding: 20px 24px;
     margin-bottom: 16px;
   }
+
   input[type="text"],
   input[type="password"],
   input[type="search"],
@@ -837,12 +865,14 @@ select:focus {
     align-items: center;
     gap: 10px;
   }
+
   .mobile-sticky-bar .btn {
     min-height: 48px;
     padding: 0 14px;
     font-size: 15px;
     flex: 1;
   }
+
   .mobile-sticky-bar .btn-outline {
     flex: 0 0 auto;
   }
@@ -852,9 +882,11 @@ select:focus {
   .step1-actions {
     justify-content: flex-start;
   }
+
   .step2-actions {
     justify-content: flex-end;
   }
+
   .step3-actions {
     justify-content: space-between;
     align-items: center;
@@ -883,6 +915,7 @@ select:focus {
   .btn {
     min-height: 44px;
   }
+
   .btn-primary {
     min-height: 48px;
     padding: 0 24px;
@@ -1031,6 +1064,7 @@ select:focus {
   .group-tabs {
     overflow: visible;
   }
+
   .tab-btn {
     flex: 1 1 0;
     padding: 0 8px;
@@ -1088,6 +1122,104 @@ select:focus {
 
 .show-more-btn {
   margin-top: 12px;
+}
+
+/* Bước 2: Thẻ bổ sung triệu chứng còn thiếu ở cột phụ */
+.step2-add-hint {
+  margin: 0 0 12px;
+}
+
+.step2-search-box {
+  margin-bottom: 10px;
+}
+
+.step2-search-box input {
+  min-height: 44px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.step2-group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.step2-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+
+@media (max-width: 639px) {
+  .step2-tab-btn {
+    min-height: 44px;
+  }
+}
+
+.step2-tab-btn.is-active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--on-brand);
+}
+
+.step2-picker-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+
+.step2-add-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 420px) {
+  .step2-add-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step2-add-grid .chip {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  gap: 6px;
+}
+
+.step2-add-grid .chip .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.step2-add-grid .chip.is-selected,
+.step2-add-grid .chip.is-selected:disabled {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--on-brand);
+  cursor: default;
+  opacity: 0.92;
 }
 
 /* 9) Bước 2: Thẻ xác nhận 2 cột đồng đều chiều cao */
@@ -1257,6 +1389,7 @@ select:focus {
   .answer-btn {
     min-height: 60px;
   }
+
   .kbd-hint {
     display: inline-block;
   }
@@ -1268,7 +1401,7 @@ select:focus {
   flex-direction: column;
 }
 
-.step4-layout > .step4-title-group {
+.step4-layout>.step4-title-group {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1276,7 +1409,7 @@ select:focus {
   margin-bottom: var(--space-3);
 }
 
-.step4-layout > .step4-actions {
+.step4-layout>.step4-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1284,12 +1417,29 @@ select:focus {
 }
 
 @media (max-width: 1023px) {
-  .step4-layout > #priorityEmergencyNote { order: 1; }
-  .step4-layout > #thirdPersonStep4 { order: 2; }
-  .step4-layout > .step4-title-group { order: 3; }
-  .step4-layout > #insufficientCard { order: 4; }
-  .step4-layout > #diseasesContainer { order: 5; }
-  .step4-layout > .step4-actions { order: 6; }
+  .step4-layout>#priorityEmergencyNote {
+    order: 1;
+  }
+
+  .step4-layout>#thirdPersonStep4 {
+    order: 2;
+  }
+
+  .step4-layout>.step4-title-group {
+    order: 3;
+  }
+
+  .step4-layout>#insufficientCard {
+    order: 4;
+  }
+
+  .step4-layout>#diseasesContainer {
+    order: 5;
+  }
+
+  .step4-layout>.step4-actions {
+    order: 6;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1299,17 +1449,20 @@ select:focus {
     column-gap: 16px;
     align-items: center;
   }
-  .step4-layout > #priorityEmergencyNote,
-  .step4-layout > #thirdPersonStep4,
-  .step4-layout > #insufficientCard,
-  .step4-layout > #diseasesContainer {
+
+  .step4-layout>#priorityEmergencyNote,
+  .step4-layout>#thirdPersonStep4,
+  .step4-layout>#insufficientCard,
+  .step4-layout>#diseasesContainer {
     grid-column: 1 / -1;
   }
-  .step4-layout > .step4-title-group {
+
+  .step4-layout>.step4-title-group {
     grid-column: 1;
     margin-bottom: var(--space-3);
   }
-  .step4-layout > .step4-actions {
+
+  .step4-layout>.step4-actions {
     grid-column: 2;
     justify-self: end;
     margin-top: 0;
@@ -1425,6 +1578,7 @@ select:focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
+
   .diseases-rest-grid .disease-card {
     margin-bottom: 0;
   }
@@ -1577,13 +1731,29 @@ select:focus {
   animation: skeletonFade 1.2s ease-in-out infinite;
 }
 
-.skeleton-line.w-60 { width: 60%; }
-.skeleton-line.w-85 { width: 85%; }
-.skeleton-line.w-40 { width: 40%; margin-bottom: 0; }
+.skeleton-line.w-60 {
+  width: 60%;
+}
+
+.skeleton-line.w-85 {
+  width: 85%;
+}
+
+.skeleton-line.w-40 {
+  width: 40%;
+  margin-bottom: 0;
+}
 
 @keyframes skeletonFade {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 /* Badge */
@@ -1643,21 +1813,26 @@ select:focus {
     gap: 12px;
     flex-wrap: nowrap;
   }
+
   .admin-filter-group {
     flex: 1.1 1 200px;
     min-width: 165px;
   }
+
   .admin-filter-status {
     flex: 0.9 1 170px;
     min-width: 150px;
   }
+
   .admin-filter-search {
     flex: 1.3 1 220px;
     min-width: 190px;
   }
+
   .admin-filter-search .search-box {
     margin-bottom: 0;
   }
+
   .admin-toolbar-actions {
     display: flex;
     align-items: center;
@@ -1689,7 +1864,8 @@ table {
   line-height: 20px;
 }
 
-th, td {
+th,
+td {
   padding: 12px 14px;
   border-bottom: 1px solid var(--border);
   text-align: left;
@@ -1836,12 +2012,14 @@ dialog.info-dialog::backdrop {
     background: var(--surface-2);
     margin-top: auto;
   }
+
   .disclaimer-inner {
     justify-content: space-between;
     padding-top: 16px;
     padding-bottom: 16px;
     text-align: left;
   }
+
   .disclaimer-privacy-desktop {
     display: inline;
   }
@@ -1852,6 +2030,7 @@ dialog.info-dialog::backdrop {
   .btn-primary:hover:not(:disabled) {
     background: var(--brand-700);
   }
+
   .btn-secondary:hover:not(:disabled),
   .btn-outline:hover:not(:disabled),
   .answer-btn:hover:not(:disabled),
@@ -1860,17 +2039,22 @@ dialog.info-dialog::backdrop {
     border-color: var(--brand-600);
     color: var(--brand-700);
   }
+
   .btn-danger:hover:not(:disabled) {
     filter: brightness(0.92);
   }
+
   .sample-pill:hover,
+  .step2-tab-btn:not(.is-active):hover,
   .chip:not(.is-selected):hover {
     border-color: var(--brand-600);
     color: var(--brand-700);
   }
+
   .step-trigger[data-clickable="true"]:hover {
     background: var(--brand-50);
   }
+
   .rule-row:hover {
     background: var(--surface-2);
   }
@@ -1881,7 +2065,10 @@ dialog.info-dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
@@ -1893,6 +2080,7 @@ dialog.info-dialog::backdrop {
     color: #0F172A;
     padding-bottom: 0;
   }
+
   .site-header,
   .stepper,
   .summary-sidebar,
@@ -1900,13 +2088,17 @@ dialog.info-dialog::backdrop {
   .no-print {
     display: none !important;
   }
+
   .workspace-grid {
     display: block !important;
   }
-  .card, .alert-box {
+
+  .card,
+  .alert-box {
     box-shadow: none !important;
     break-inside: avoid;
   }
+
   .bottom-disclaimer {
     position: static;
     border-top: 1px solid #CBD5E1;

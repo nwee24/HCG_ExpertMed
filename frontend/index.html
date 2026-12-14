@@ -118,7 +118,7 @@
       </svg>
     </section>
 
-    <div class="workspace-grid">
+    <div id="workspaceGrid" class="workspace-grid">
       <!-- CỘT CHÍNH -->
       <main id="mainContent" class="main-col" tabindex="-1">
         <!-- Toast lỗi / thông báo -->
@@ -339,6 +339,22 @@
       <!-- CỘT PHỤ DÍNH (360px trên laptop, không thanh cuộn riêng) -->
       <aside id="summarySidebar" class="summary-sidebar no-print" aria-label="Thông tin hỗ trợ">
         <div id="sidebarContent"></div>
+        <section id="step2AddCard" class="sidebar-card step2-add-card hidden" aria-label="Bổ sung triệu chứng còn thiếu">
+          <div class="sidebar-head">
+            <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#stethoscope" /></svg>
+            <span>Bổ sung triệu chứng còn thiếu</span>
+          </div>
+          <p class="caption step2-add-hint">Bấm để thêm nhanh triệu chứng hệ thống chưa bắt được.</p>
+
+          <div class="search-box step2-search-box">
+            <svg class="icon search-icon" aria-hidden="true"><use href="/static/icons.svg#search" /></svg>
+            <input id="step2SymptomSearch" type="search" aria-label="Tìm triệu chứng bổ sung" placeholder="Tìm nhanh triệu chứng..." />
+          </div>
+
+          <div id="step2GroupTabs" class="step2-group-tabs" role="tablist" aria-label="Nhóm triệu chứng bổ sung"></div>
+
+          <div id="step2SymptomList" class="step2-picker-scroll" role="group" aria-label="Danh sách triệu chứng bổ sung"></div>
+        </section>
       </aside>
     </div>
   </div>

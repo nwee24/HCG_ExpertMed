@@ -14,16 +14,19 @@
   let allSymptoms = [];
   let allGroups = [];
   let activeGroupFilter = "all";
+  let step2ActiveGroupFilter = "all";
   let expandedGroups = new Set();
   let searchExpanded = false;
   let selectedIds = new Set();
   let pendingConfirmed = {};
+  let step2RedrawFn = null;
   let currentSessionId = null;
   let currentQuestionSymptomId = null;
   let activeStep = 1;
   let isLoadingRequest = false;
   let latestResultData = null;
 
+  const workspaceGrid = document.getElementById("workspaceGrid");
   const heroCard = document.getElementById("heroCard");
   const mobileStepLabel = document.getElementById("mobileStepLabel");
   const mobileStepCount = document.getElementById("mobileStepCount");
@@ -47,6 +50,10 @@
   ];
 
   const sidebarContent = document.getElementById("sidebarContent");
+  const step2AddCard = document.getElementById("step2AddCard");
+  const step2SymptomSearchEl = document.getElementById("step2SymptomSearch");
+  const step2GroupTabsEl = document.getElementById("step2GroupTabs");
+  const step2SymptomListEl = document.getElementById("step2SymptomList");
   const btnHowItWorks = document.getElementById("btnHowItWorks");
   const howItWorksDialog = document.getElementById("howItWorksDialog");
   const btnCloseHowDialog = document.getElementById("btnCloseHowDialog");
@@ -255,8 +262,8 @@
         const cls = isNeg
           ? "sidebar-pill is-negative"
           : isUncert
-          ? "sidebar-pill is-uncertain"
-          : "sidebar-pill";
+            ? "sidebar-pill is-uncertain"
+            : "sidebar-pill";
         const suffix = isNeg ? " (Không)" : isUncert ? " (50%)" : "";
         const pill = createEl("span", `${labelBase}${suffix}`, cls);
         if (sym) pill.title = sym.name;
@@ -327,6 +334,17 @@
       sec.classList.toggle("hidden", idx + 1 !== stepNumber);
     });
 
+    if (workspaceGrid) {
+      workspaceGrid.classList.toggle("is-step-2", stepNumber === 2);
+    }
+    if (step2AddCard) {
+      step2AddCard.classList.toggle("hidden", stepNumber !== 2);
+    }
+    if (stepNumber === 2) {
+      renderStep2AddTabs();
+      renderStep2AddChips();
+    }
+
     renderSidebar();
   }
 
@@ -377,11 +395,9 @@
     });
   }
 
-  function renderGroupTabs() {
-    clearChildren(groupTabsEl);
+  function buildGroupTabItems() {
     const symGroups = buildSymptomGroupLookup();
-
-    const tabs = [{ id: "all", label: "Tất cả", count: allSymptoms.length }].concat(
+    return [{ id: "all", label: "Tất cả", count: allSymptoms.length }].concat(
       allGroups.map((g) => {
         const count = allSymptoms.filter(
           (s) => symGroups[s.id] && symGroups[s.id].has(g.group_id)
@@ -393,6 +409,11 @@
         };
       })
     );
+  }
+
+  function renderGroupTabs() {
+    clearChildren(groupTabsEl);
+    const tabs = buildGroupTabItems();
 
     tabs.forEach((tab) => {
       const btn = createEl(
@@ -414,17 +435,23 @@
     });
   }
 
-  function createUniformSymptomChip(sym) {
-    const isSelected = selectedIds.has(sym.id);
+  function buildSymptomChipButton(sym, isSelected, onClick, isDisabled = false) {
     const chip = createEl("button", null, "chip" + (isSelected ? " is-selected" : ""));
     chip.type = "button";
     chip.title = sym.name;
+    chip.disabled = isDisabled;
     chip.setAttribute("aria-pressed", String(isSelected));
     if (isSelected) {
       chip.appendChild(createSpriteIcon("check"));
     }
     chip.appendChild(createEl("span", getSymptomShortName(sym), "chip-text"));
-    chip.addEventListener("click", () => {
+    chip.addEventListener("click", onClick);
+    return chip;
+  }
+
+  function createUniformSymptomChip(sym) {
+    const isSelected = selectedIds.has(sym.id);
+    return buildSymptomChipButton(sym, isSelected, () => {
       if (selectedIds.has(sym.id)) {
         selectedIds.delete(sym.id);
       } else {
@@ -439,7 +466,104 @@
       renderSymptomPicker();
       updateStep1Controls();
     });
-    return chip;
+  }
+
+  function expandConfirmedImplies(startId, cfVal = 1.0) {
+    const visited = new Set([startId]);
+    const queue = [startId];
+    while (queue.length > 0) {
+      const currId = queue.shift();
+      const sym = getSymptomById(currId);
+      if (!sym || !Array.isArray(sym.implies)) continue;
+      sym.implies.forEach((impliedId) => {
+        if (!getSymptomById(impliedId)) return;
+        const prev = pendingConfirmed[impliedId];
+        if (prev === undefined || prev < cfVal) {
+          pendingConfirmed[impliedId] = cfVal;
+        }
+        if (!visited.has(impliedId)) {
+          visited.add(impliedId);
+          queue.push(impliedId);
+        }
+      });
+    }
+  }
+
+  function renderStep2AddTabs() {
+    if (!step2GroupTabsEl) return;
+    clearChildren(step2GroupTabsEl);
+    const tabs = buildGroupTabItems();
+
+    tabs.forEach((tab) => {
+      const isActive = step2ActiveGroupFilter === tab.id;
+      const btn = createEl(
+        "button",
+        tab.label,
+        "step2-tab-btn" + (isActive ? " is-active" : "")
+      );
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.addEventListener("click", () => {
+        step2ActiveGroupFilter = tab.id;
+        renderStep2AddTabs();
+        renderStep2AddChips();
+      });
+      step2GroupTabsEl.appendChild(btn);
+    });
+  }
+
+  function renderStep2AddChips() {
+    if (!step2SymptomListEl) return;
+    clearChildren(step2SymptomListEl);
+    const query = (step2SymptomSearchEl ? step2SymptomSearchEl.value : "").trim().toLowerCase();
+    const symGroups = buildSymptomGroupLookup();
+
+    const filtered = allSymptoms.filter((s) => {
+      if (step2ActiveGroupFilter !== "all") {
+        if (!symGroups[s.id] || !symGroups[s.id].has(step2ActiveGroupFilter)) {
+          return false;
+        }
+      }
+      if (!query) return true;
+      return (
+        s.name.toLowerCase().includes(query) ||
+        (s.short_name || "").toLowerCase().includes(query) ||
+        s.id.toLowerCase().includes(query)
+      );
+    });
+
+    if (filtered.length === 0) {
+      step2SymptomListEl.appendChild(createEl("p", "Không tìm thấy triệu chứng phù hợp.", "caption"));
+      return;
+    }
+
+    const grid = createEl("div", null, "step2-add-grid");
+    filtered.forEach((sym) => {
+      const alreadyConfirmed = Object.prototype.hasOwnProperty.call(pendingConfirmed, sym.id);
+      const chip = buildSymptomChipButton(
+        sym,
+        alreadyConfirmed,
+        () => {
+          if (Object.prototype.hasOwnProperty.call(pendingConfirmed, sym.id)) return;
+          if (Object.keys(pendingConfirmed).length >= MAX_SELECTED_SYMPTOMS) {
+            showError(`Bạn chỉ chọn được tối đa ${MAX_SELECTED_SYMPTOMS} triệu chứng.`);
+            return;
+          }
+          showError("");
+          pendingConfirmed[sym.id] = 1.0;
+          expandConfirmedImplies(sym.id, 1.0);
+          if (typeof step2RedrawFn === "function") {
+            step2RedrawFn();
+          }
+          renderSidebar();
+          renderStep2AddChips();
+        },
+        alreadyConfirmed
+      );
+      grid.appendChild(chip);
+    });
+    step2SymptomListEl.appendChild(grid);
   }
 
   function renderChipSection(titleText, list, groupKey, isExpanded, onToggleExpand) {
@@ -563,6 +687,8 @@
       renderGroupTabs();
       renderSelectedTray();
       renderSymptomPicker();
+      renderStep2AddTabs();
+      renderStep2AddChips();
       renderSidebar();
     } catch (_err) {
       showError("Không tải được danh mục triệu chứng từ máy chủ. Vui lòng thử tải lại trang.");
@@ -634,6 +760,10 @@
 
   function renderStep2Confirmation(data) {
     pendingConfirmed = { ...(data.confirmed_symptoms || {}) };
+    step2ActiveGroupFilter = "all";
+    if (step2SymptomSearchEl) {
+      step2SymptomSearchEl.value = "";
+    }
     renderRedFlags(data.red_flags || []);
 
     const fillNotice = (el, iconId, text) => {
@@ -731,6 +861,7 @@
             "Thêm",
             () => {
               pendingConfirmed[it.symptom_id] = 1.0;
+              expandConfirmedImplies(it.symptom_id, 1.0);
               drawChips();
               renderSidebar();
             }
@@ -743,8 +874,13 @@
       if (unrec.length > 0) {
         unrecognizedText.textContent = unrec.join(", ");
       }
+      if (oosNoticeStep2 && data.out_of_scope_notice) {
+        oosNoticeStep2.classList.toggle("hidden", confirmedEntries.length > 0);
+      }
+      renderStep2AddChips();
     };
 
+    step2RedrawFn = drawChips;
     drawChips();
     setActiveStep(2);
   }
@@ -760,8 +896,8 @@
       pct >= 75
         ? "var(--match-high)"
         : pct >= 50
-        ? "var(--match-mid)"
-        : "var(--match-low)";
+          ? "var(--match-mid)"
+          : "var(--match-low)";
     const levelLabel = pct >= 75 ? "cao" : pct >= 50 ? "trung bình" : "thấp";
 
     const wrap = createEl("div", null, "match-ring-wrap");
@@ -948,8 +1084,8 @@
           step.role === "core"
             ? "badge badge-core"
             : step.role === "negative"
-            ? "badge badge-negative"
-            : "badge badge-support";
+              ? "badge badge-negative"
+              : "badge badge-support";
         const b = createEl("span", step.role_label, roleClass);
         b.style.marginLeft = "8px";
         li.appendChild(b);
@@ -1140,10 +1276,15 @@
     symptomTextEl.value = "";
     symptomSearchEl.value = "";
     activeGroupFilter = "all";
+    step2ActiveGroupFilter = "all";
+    if (step2SymptomSearchEl) {
+      step2SymptomSearchEl.value = "";
+    }
     expandedGroups.clear();
     searchExpanded = false;
     selectedIds.clear();
     pendingConfirmed = {};
+    step2RedrawFn = null;
     currentSessionId = null;
     currentQuestionSymptomId = null;
     latestResultData = null;
@@ -1212,6 +1353,9 @@
     searchExpanded = false;
     renderSymptomPicker();
   });
+  if (step2SymptomSearchEl) {
+    step2SymptomSearchEl.addEventListener("input", renderStep2AddChips);
+  }
 
   document.querySelectorAll(".sample-pill").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -83,3 +83,25 @@ def test_frontend_js_avoids_innerhtml():
     for js_name in ("app.js", "admin.js", "theme.js"):
         content = (FRONTEND_DIR / js_name).read_text(encoding="utf-8")
         assert "innerHTML" not in content, f"Phát hiện innerHTML trong {js_name}"
+
+
+def test_step2_quick_add_panel_present_and_bounded():
+    index_html = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
+    css = (FRONTEND_DIR / "style.css").read_text(encoding="utf-8")
+    app_js = (FRONTEND_DIR / "app.js").read_text(encoding="utf-8")
+
+    sidebar_pos = index_html.find('id="summarySidebar"')
+    content_pos = index_html.find('id="sidebarContent"')
+    add_card_pos = index_html.find('id="step2AddCard"')
+    assert sidebar_pos != -1 and content_pos != -1 and add_card_pos != -1
+    assert sidebar_pos < content_pos < add_card_pos
+    assert "Bổ sung triệu chứng còn thiếu" in index_html
+    assert 'id="step2SymptomSearch"' in index_html
+    assert 'id="step2GroupTabs"' in index_html
+    assert 'id="step2SymptomList"' in index_html
+
+    assert ".step2-picker-scroll" in css
+    assert "max-height: 280px" in css
+    assert "overflow-y: auto" in css
+    assert "expandConfirmedImplies" in app_js
+    assert "renderStep2AddChips" in app_js
